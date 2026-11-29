@@ -283,7 +283,7 @@ export function WritingEditorPane({
         }}
       />
 
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 pr-24 text-xs">
         <span className="font-semibold" style={{ color: 'var(--exam-text)' }}>
           Word count: <span className={wc >= minWords ? 'text-emerald-600' : ''}>{wc}</span>
         </span>
