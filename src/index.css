@@ -50,3 +50,109 @@ body {
   color: var(--color-ink-800);
   font-family: var(--font-sans);
 }
+
+/* ==========================================================================
+   Official CD IELTS (2023+ Inspera) Exam Shell Themes & Typography Scaling
+   ========================================================================== */
+.exam-shell {
+  --exam-bg: #ffffff;
+  --exam-pane-bg: #ffffff;
+  --exam-bar-bg: #ffffff;
+  --exam-subtle-bg: #f6f7f9;
+  --exam-header-band: #f1f3f6;
+  --exam-border: #d5d9e0;
+  --exam-border-strong: #9ca3af;
+  --exam-text: #111827;
+  --exam-text-muted: #4b5563;
+  --exam-accent: #1d4ed8;
+  --exam-accent-soft: #eff6ff;
+  --exam-input-bg: #ffffff;
+  --exam-input-border: #6b7280;
+  --exam-chip-bg: #ffffff;
+  --exam-chip-border: #94a3b8;
+  --exam-highlight-bg: #fef08a;
+  --exam-highlight-text: #111827;
+  --exam-q-answered: #111827;
+  background-color: var(--exam-bg);
+  color: var(--exam-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.exam-theme-high-contrast {
+  --exam-bg: #0b0d12;
+  --exam-pane-bg: #11141c;
+  --exam-bar-bg: #0b0d12;
+  --exam-subtle-bg: #181c26;
+  --exam-header-band: #1a202e;
+  --exam-border: #374151;
+  --exam-border-strong: #6b7280;
+  --exam-text: #f9fafb;
+  --exam-text-muted: #d1d5db;
+  --exam-accent: #60a5fa;
+  --exam-accent-soft: #1e293b;
+  --exam-input-bg: #0f131b;
+  --exam-input-border: #9ca3af;
+  --exam-chip-bg: #1e2433;
+  --exam-chip-border: #9ca3af;
+  --exam-highlight-bg: #ca8a04;
+  --exam-highlight-text: #ffffff;
+  --exam-q-answered: #f9fafb;
+}
+
+.exam-theme-yellow-on-black {
+  --exam-bg: #080808;
+  --exam-pane-bg: #101010;
+  --exam-bar-bg: #080808;
+  --exam-subtle-bg: #1a1a12;
+  --exam-header-band: #1f1f14;
+  --exam-border: #5c5722;
+  --exam-border-strong: #a3972c;
+  --exam-text: #fde047;
+  --exam-text-muted: #e5d16d;
+  --exam-accent: #facc15;
+  --exam-accent-soft: #26240e;
+  --exam-input-bg: #14140c;
+  --exam-input-border: #facc15;
+  --exam-chip-bg: #1d1c0d;
+  --exam-chip-border: #facc15;
+  --exam-highlight-bg: #fef08a;
+  --exam-highlight-text: #080808;
+  --exam-q-answered: #fde047;
+}
+
+.exam-text-standard {
+  --exam-font-size: 14px;
+  --exam-passage-size: 15px;
+  --exam-line-height: 1.7;
+}
+
+.exam-text-large {
+  --exam-font-size: 16px;
+  --exam-passage-size: 17.5px;
+  --exam-line-height: 1.78;
+}
+
+.exam-text-xlarge {
+  --exam-font-size: 18.5px;
+  --exam-passage-size: 20px;
+  --exam-line-height: 1.85;
+}
+
+.exam-highlight {
+  background-color: var(--exam-highlight-bg);
+  color: var(--exam-highlight-text);
+}
+
+.exam-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.exam-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+.exam-scroll::-webkit-scrollbar-track {
+  background-color: transparent;
+}

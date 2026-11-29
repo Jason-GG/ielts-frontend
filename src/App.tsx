@@ -55,12 +55,12 @@ function App() {
 
           <Route path="/self-study-camp" element={<SelfStudyCampPage />} />
 
-          {/* Interactive IELTS Practice & Mock Runner */}
-          <Route path="/practice/test/:testId" element={<ExamPracticePage />} />
-          <Route path="/practice/generated/:setId" element={<ExamPracticePage isGeneratedSet />} />
-
           <Route path="*" element={<NotFoundPage />} />
         </Route>
+
+        {/* Full-screen 100vh Official CD IELTS Exam Runner (outside marketing Layout) */}
+        <Route path="/practice/test/:testId" element={<ExamPracticePage />} />
+        <Route path="/practice/generated/:setId" element={<ExamPracticePage isGeneratedSet />} />
       </Routes>
     </AuthProvider>
   )
