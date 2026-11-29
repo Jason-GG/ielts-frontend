@@ -85,3 +85,36 @@ test('Demo WeChat login + Exam runner detail contract works through Vite proxy',
   assert.equal(detail.sections.length, 1)
   assert.ok(detail.total_questions > 0)
 })
+
+test('Listening Corpus v2 three-chapter catalog & UK/US audio proxy contract works through Vite proxy', async () => {
+  const [ch1Res, ch2Res, ch3Res, audioRes] = await Promise.all([
+    fetch(`${FRONTEND_BASE}/api/corpus/listening?chapter=chapter-1`),
+    fetch(`${FRONTEND_BASE}/api/corpus/listening?chapter=chapter-2`),
+    fetch(`${FRONTEND_BASE}/api/corpus/listening?chapter=chapter-3`),
+    fetch(`${FRONTEND_BASE}/api/corpus/audio?word=accommodation&accent=uk`),
+  ])
+
+  for (const r of [ch1Res, ch2Res, ch3Res, audioRes]) {
+    assert.equal(r.status, 200)
+  }
+
+  const ch1 = await ch1Res.json()
+  assert.equal(ch1.chapters.length, 3)
+  assert.ok(ch1.wordBooks.some((b) => b.id === 'high-frequency' && b.isHero === true))
+  assert.equal(ch1.specialtySeries.length, 4)
+
+  const ch2 = await ch2Res.json()
+  assert.ok(ch2.wordBooks.some((b) => b.id === 'ch2-synonym-sentence'))
+  assert.equal(ch2.specialtySeries[0].cards.length, 6)
+
+  const ch3 = await ch3Res.json()
+  assert.ok(ch3.wordBooks.some((b) => b.id === 'ch3-map-core'))
+  const sceneSeries = ch3.specialtySeries.find((s) => s.id === 'ch3-scenes')
+  const sentSeries = ch3.specialtySeries.find((s) => s.id === 'ch3-sentences')
+  assert.equal(sceneSeries.cards.length, 10)
+  assert.equal(sentSeries.cards.length, 10)
+
+  assert.match(audioRes.headers.get('content-type') || '', /audio\/mpeg/)
+  const audioBuf = await audioRes.arrayBuffer()
+  assert.ok(audioBuf.byteLength > 1000)
+})

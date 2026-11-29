@@ -7,6 +7,7 @@ import { ListeningBankPage } from './pages/bank/ListeningBankPage'
 import { ReadingBankAPage } from './pages/bank/ReadingBankAPage'
 import { ReadingBankGPage } from './pages/bank/ReadingBankGPage'
 import { WritingBankAPage, WritingBankGPage } from './pages/bank/WritingBankVariants'
+import { CorpusPracticePage } from './pages/corpus/CorpusPracticePage'
 import { ListeningCorpusPage } from './pages/corpus/ListeningCorpusPage'
 import { JijingListeningPage, JijingReadingPage, JijingWritingPage } from './pages/jijing/JijingVariants'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -61,6 +62,8 @@ function App() {
         {/* Full-screen 100vh Official CD IELTS Exam Runner (outside marketing Layout) */}
         <Route path="/practice/test/:testId" element={<ExamPracticePage />} />
         <Route path="/practice/generated/:setId" element={<ExamPracticePage isGeneratedSet />} />
+        {/* Full-width Distraction-Free Listening Corpus Practice Sub-Page */}
+        <Route path="/corpus/listening/practice/:bookId" element={<CorpusPracticePage />} />
       </Routes>
     </AuthProvider>
   )

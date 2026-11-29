@@ -31,6 +31,7 @@ interface AuthContextValue {
   loginWithDemoWechat: () => Promise<void>
   logout: () => Promise<void>
   updateMemberships: (memberships: UserMembership[]) => void
+  updateTargetBand: (band: number) => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -96,6 +97,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser((prev) => (prev ? { ...prev, memberships, is_vip: memberships.length > 0 } : prev))
   }, [])
 
+  const updateTargetBand = useCallback(async (band: number) => {
+    const res = await api.updateTargetBand(band)
+    setUser((prev) => (prev ? { ...prev, target_band: res.target_band } : prev))
+  }, [])
+
   return (
     <AuthContext.Provider
       value={{
@@ -115,6 +121,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         loginWithDemoWechat,
         logout,
         updateMemberships,
+        updateTargetBand,
       }}
     >
       {children}

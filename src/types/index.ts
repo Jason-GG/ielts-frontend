@@ -37,28 +37,101 @@ export interface BookGroup {
   tests: TestGroup[]
 }
 
+export interface CorpusChapter {
+  id: string
+  title: string
+  theme: string
+  tooltip: string
+  totalWords?: number
+  masteredWords?: number
+  learningWords?: number
+  progressPercent?: number
+}
+
 export interface WordBook {
   id: string
+  chapterId?: string
+  category?: string
+  seriesId?: string | null
+  seriesTitle?: string | null
   title: string
   tag: string
   bandTag?: string | null
   rationale: string
+  note?: string | null
   total: number
   seededCount?: number
   mastered: number
   learning: number
+  overTarget?: number
+  unlearned?: number
   targetAccuracy: number
   myAccuracy?: number | null
+  recentTestCount?: number
+  lastTestAt?: string | null
+  isHero?: boolean
+}
+
+export interface CorpusWordExtra {
+  question_mode?: 'ch2_paraphrase' | 'ch3_audio_choice'
+  exam_point?: string
+  audio_text?: string
+  prompt_en?: string
+  options?: string[]
+  correct_option?: string
+  explanation_zh?: string
+  context_hint?: string
+  scene?: string
+  options_zh?: string[]
+  correct_meaning_zh?: string
 }
 
 export interface CorpusWord {
   id: number
   book_id: string
+  book_title?: string
+  chapter_id?: string
   word: string
   phonetic?: string | null
   meaning_zh: string
   example_sentence?: string | null
   source_section_id?: number | null
+  extra_json?: CorpusWordExtra
+  progress_status?: 'unlearned' | 'learning' | 'over_target' | 'mastered'
+  correct_count?: number
+  wrong_count?: number
+  in_error_book?: boolean
+}
+
+export interface CorpusStatusCounts {
+  all: number
+  unlearned: number
+  learning: number
+  over_target: number
+  mastered: number
+}
+
+export interface CorpusTestRecordItem {
+  word_id: number
+  word: string
+  phonetic?: string | null
+  meaning_zh: string
+  example_sentence?: string | null
+  user_spelling: string
+  expected_answer?: string
+  is_correct: boolean
+}
+
+export interface CorpusTestRecord {
+  id: number | string
+  book_id: string
+  scope: 'resume' | 'all' | 'learned'
+  word_count: number
+  correct_count: number
+  accuracy: number
+  duration_seconds: number
+  created_at: string
+  items: CorpusTestRecordItem[]
 }
 
 export interface SpeakingQuestion {

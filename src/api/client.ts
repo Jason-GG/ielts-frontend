@@ -1,5 +1,9 @@
 import type {
   BookGroup,
+  CorpusChapter,
+  CorpusStatusCounts,
+  CorpusTestRecord,
+  CorpusTestRecordItem,
   CorpusWord,
   ExamTestDetail,
   MembershipTier,
@@ -108,6 +112,12 @@ export const api = {
     }),
 
   getMe: () => apiRequest<{ user: PlatformUser }>('/api/auth/me'),
+
+  updateTargetBand: (target_band: number) =>
+    apiRequest<{ status: string; target_band: number }>('/api/auth/target-band', {
+      method: 'PUT',
+      body: JSON.stringify({ target_band }),
+    }),
 
   logout: () => apiRequest<{ status: string }>('/api/auth/logout', { method: 'POST' }),
 
@@ -276,44 +286,101 @@ export const api = {
     const qs = new URLSearchParams({ chapter })
     if (search.trim()) qs.set('search', search.trim())
     return apiRequest<{
-      chapters: Array<{ id: string; title: string; theme: string; tooltip: string }>
+      chapters: CorpusChapter[]
       wordBooks: WordBook[]
       specialtySeries: SpecialtySeries[]
       studyGuideSteps: Array<{ step: number; title: string; body: string }>
       searchResults: CorpusWord[]
+      targetBand?: number | null
     }>(`/api/corpus/listening?${qs.toString()}`)
   },
 
-  getCorpusBookWords: (bookId: string, limit = 12) =>
-    apiRequest<{
-      book: { id: string; title: string; targetAccuracy: number; rationale: string }
+  getCorpusBookWords: (
+    bookId: string,
+    params:
+      | number
+      | {
+          limit?: number
+          offset?: number
+          status?: 'all' | 'unlearned' | 'learning' | 'over_target' | 'mastered'
+          scope?: 'resume' | 'all' | 'learned'
+          search?: string
+        } = 20,
+  ) => {
+    const qs = new URLSearchParams()
+    if (typeof params === 'number') {
+      qs.set('limit', String(params))
+    } else {
+      if (params.limit !== undefined) qs.set('limit', String(params.limit))
+      if (params.offset !== undefined) qs.set('offset', String(params.offset))
+      if (params.status) qs.set('status', params.status)
+      if (params.scope) qs.set('scope', params.scope)
+      if (params.search && params.search.trim()) qs.set('search', params.search.trim())
+    }
+    return apiRequest<{
+      book: {
+        id: string
+        chapterId: string
+        title: string
+        tag: string
+        targetAccuracy: number
+        rationale: string
+        totalWords: number
+      }
       words: CorpusWord[]
-    }>(`/api/corpus/books/${encodeURIComponent(bookId)}/words?limit=${limit}`),
+      total: number
+      counts: CorpusStatusCounts
+    }>(`/api/corpus/books/${encodeURIComponent(bookId)}/words?${qs.toString()}`)
+  },
 
   submitCorpusPractice: (
     bookId: string,
     mode: 'test' | 'learn',
-    items: Array<{ word_id: number; user_spelling: string; self_marked_known?: boolean }>,
+    items: Array<{
+      word_id: number
+      user_spelling: string
+      selected_option?: string | null
+      self_marked_known?: boolean
+    }>,
+    options?: {
+      scope?: 'resume' | 'all' | 'learned'
+      duration_seconds?: number
+      save_record?: boolean
+    },
   ) =>
     apiRequest<{
       book_id: string
       mode: string
+      scope: 'resume' | 'all' | 'learned'
+      record_id: number | null
+      created_at: string | null
+      duration_seconds: number
       correct: number
       total: number
       accuracy: number
       persisted: boolean
-      results: Array<{
-        word_id: number
-        word: string
-        phonetic?: string
-        meaning_zh: string
-        user_spelling: string
-        is_correct: boolean
-      }>
+      results: CorpusTestRecordItem[]
     }>(`/api/corpus/books/${encodeURIComponent(bookId)}/submit`, {
       method: 'POST',
-      body: JSON.stringify({ mode, items }),
+      body: JSON.stringify({
+        mode,
+        scope: options?.scope ?? 'resume',
+        duration_seconds: options?.duration_seconds ?? 0,
+        save_record: options?.save_record,
+        items,
+      }),
     }),
+
+  getCorpusBookRecords: (bookId: string, limit = 10) =>
+    apiRequest<{
+      book_id: string
+      book_title: string
+      targetAccuracy: number
+      records: CorpusTestRecord[]
+    }>(`/api/corpus/books/${encodeURIComponent(bookId)}/records?limit=${limit}`),
+
+  getCorpusAudioUrl: (word: string, accent: 'uk' | 'us' = 'uk') =>
+    `${API_BASE}/api/corpus/audio?word=${encodeURIComponent(word)}&accent=${accent}`,
 
   // Speaking
   getSpeakingQuestions: (params?: { module?: string; tag?: string; topic?: string; q?: string }) => {
