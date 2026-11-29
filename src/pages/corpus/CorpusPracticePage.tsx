@@ -960,7 +960,7 @@ export function CorpusPracticePage() {
               >
                 {SPEED_OPTIONS.map((r) => (
                   <option key={r} value={r}>
-                    {r.toFixed(r % 1 === 0 ? 1 : 2).replace(/0$/, '')}X
+                    {Number.isInteger(r) ? r.toFixed(1) : String(r)}X
                   </option>
                 ))}
               </select>
