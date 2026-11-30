@@ -72,8 +72,44 @@ export interface WordBook {
   isHero?: boolean
 }
 
+export interface ReadingSentenceCategory {
+  value: string
+  label: string
+  hint?: string
+}
+
+export interface ReadingSentencePhrase {
+  id: string
+  text: string
+  meaning_zh: string
+  category: string
+}
+
+export interface ReadingParagraphSentence {
+  id: string
+  text_en: string
+  text_zh: string
+  is_topic: boolean
+}
+
+export interface ReadingParagraphHeadingOption {
+  id: string
+  text_en: string
+  text_zh: string
+  is_correct: boolean
+}
+
 export interface CorpusWordExtra {
-  question_mode?: 'ch2_paraphrase' | 'ch3_audio_choice'
+  question_mode?:
+    | 'ch2_paraphrase'
+    | 'ch3_audio_choice'
+    | 'read_vocab_choice'
+    | 'read_paraphrase'
+    | 'read_tfng_exam'
+    | 'read_sentence_split'
+    | 'read_paragraph_heading'
+  pos?: string
+  source?: string
   exam_point?: string
   audio_text?: string
   prompt_en?: string
@@ -84,6 +120,22 @@ export interface CorpusWordExtra {
   scene?: string
   options_zh?: string[]
   correct_meaning_zh?: string
+  // F/NG judgment fields
+  passage_en?: string
+  passage_zh?: string
+  statement_en?: string
+  statement_zh?: string
+  key_evidence?: string
+  // Long sentence意群 split fields
+  sentence_en?: string
+  sentence_zh?: string
+  whole_sentence_hint?: string
+  categories?: ReadingSentenceCategory[]
+  phrases?: ReadingSentencePhrase[]
+  // Paragraph heading analysis fields
+  paragraph_hint?: string
+  sentences?: ReadingParagraphSentence[]
+  headings?: ReadingParagraphHeadingOption[]
 }
 
 export interface CorpusWord {
@@ -132,6 +184,103 @@ export interface CorpusTestRecord {
   duration_seconds: number
   created_at: string
   items: CorpusTestRecordItem[]
+}
+
+export interface ListeningTrainingOption {
+  id: string
+  text: string
+  pos: string
+  definition_zh: string
+  is_correct: boolean
+  error_reason?: string
+}
+
+export interface ListeningTrainingQuestion {
+  id: number
+  module_id: string
+  code: string
+  stem_source: string
+  word_limit: string
+  stem_content: string
+  stem_definition: string
+  prompt_question?: string
+  keywords: string[]
+  prediction_hint: string
+  options: ListeningTrainingOption[]
+  explanation_zh: string
+  audio_text?: string | null
+  progress_status?: 'new' | 'learning' | 'mastered'
+  correct_count?: number
+  wrong_count?: number
+  in_review?: boolean
+  last_selected_ids?: string[]
+  last_result_status?: number
+}
+
+export interface ListeningTrainingModule {
+  id: string
+  groupId: string
+  groupTitle: string
+  title: string
+  bandTag: string
+  priorityTag: string
+  trainingType: string
+  promptInstruction: string
+  rationale: string
+  targetAccuracy: number
+  totalCount: number
+  masteredCount: number
+  learningCount: number
+  newCount: number
+  todayReviewCount: number
+  progressPercent: number
+  myAccuracy?: number | null
+  recentRecordCount?: number
+  lastPracticedAt?: string | null
+}
+
+export interface ListeningTrainingGroup {
+  id: string
+  title: string
+  intro: string
+  modules: ListeningTrainingModule[]
+}
+
+export interface ListeningTrainingOptionVerdict {
+  id: string
+  text: string
+  pos: string
+  definition_zh: string
+  is_correct: boolean
+  error_reason?: string
+  state: 'correct' | 'wrong' | 'missed' | 'unselected'
+}
+
+export interface ListeningTrainingGradedItem {
+  question_id: number
+  code: string
+  stem_source: string
+  stem_content: string
+  selected_option_ids: string[]
+  correct_option_ids: string[]
+  result_status: 1 | 2 | 3
+  is_correct: boolean
+  explanation_zh: string
+  prediction_hint: string
+  option_verdicts: ListeningTrainingOptionVerdict[]
+}
+
+export interface ListeningTrainingRecord {
+  id: number | string
+  module_id: string
+  mode: 'learn' | 'exam'
+  question_count: number
+  correct_count: number
+  partial_count: number
+  accuracy: number
+  duration_seconds: number
+  created_at: string
+  items: ListeningTrainingGradedItem[]
 }
 
 export interface SpeakingQuestion {

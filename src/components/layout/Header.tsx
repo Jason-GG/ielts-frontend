@@ -1,12 +1,28 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { BookingModal } from '../membership/BookingModal'
 import { LoginModal } from '../membership/LoginModal'
 import { MembershipModal } from '../membership/MembershipModal'
 
-const NAV_ITEMS: { label: string; to: string; hot?: boolean; dropdown?: { label: string; to: string }[] }[] = [
+const NAV_ITEMS: {
+  label: string
+  to: string
+  matchPrefix?: string
+  hot?: boolean
+  dropdown?: { label: string; to: string }[]
+}[] = [
   { label: '首页', to: '/' },
-  { label: '雅思语料库', to: '/corpus/listening', hot: true },
+  {
+    label: '雅思语料库',
+    to: '/corpus/listening',
+    matchPrefix: '/corpus',
+    hot: true,
+    dropdown: [
+      { label: '听力语料库', to: '/corpus/listening' },
+      { label: '阅读语料库', to: '/corpus/reading' },
+      { label: '审题训练', to: '/corpus/listening-training' },
+    ],
+  },
   {
     label: '口语题库',
     to: '/speaking',
@@ -52,6 +68,7 @@ const NAV_ITEMS: { label: string; to: string; hot?: boolean; dropdown?: { label:
 ]
 
 export function Header() {
+  const location = useLocation()
   const {
     user,
     loginOpen,
@@ -99,9 +116,10 @@ export function Header() {
               <li key={item.label} className="group relative flex items-center">
                 <NavLink
                   to={item.to}
-                  className={({ isActive }) =>
-                    `flex h-full items-center gap-1.5 px-4 ${isActive ? 'font-semibold text-ink-900' : 'text-ink-600 hover:text-ink-900'}`
-                  }
+                  className={({ isActive }) => {
+                    const active = isActive || (item.matchPrefix ? location.pathname.startsWith(item.matchPrefix) : false)
+                    return `flex h-full items-center gap-1.5 px-4 ${active ? 'font-semibold text-ink-900' : 'text-ink-600 hover:text-ink-900'}`
+                  }}
                 >
                   {item.label}
                   {item.hot && (

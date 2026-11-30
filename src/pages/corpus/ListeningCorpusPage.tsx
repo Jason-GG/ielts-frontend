@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../../api/client'
 import { Breadcrumb } from '../../components/common/Breadcrumb'
 import { CircularAccuracyRing } from '../../components/corpus/CircularAccuracyRing'
+import { CorpusSubNav } from '../../components/corpus/CorpusSubNav'
 import {
   PreTestScopeModal,
   StudyGuideModal,
@@ -227,6 +228,7 @@ export function ListeningCorpusPage() {
   return (
     <div className="pb-6">
       <Breadcrumb current="刘夏来雅思听力语料库" />
+      <CorpusSubNav active="listening" />
 
       {/* 3 Horizontal Top Chapter Cards (Reference: ielts.itongzhuo.com) */}
       <div className="mb-5 grid gap-4 md:grid-cols-3">

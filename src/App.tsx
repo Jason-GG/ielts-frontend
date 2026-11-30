@@ -9,6 +9,10 @@ import { ReadingBankGPage } from './pages/bank/ReadingBankGPage'
 import { WritingBankAPage, WritingBankGPage } from './pages/bank/WritingBankVariants'
 import { CorpusPracticePage } from './pages/corpus/CorpusPracticePage'
 import { ListeningCorpusPage } from './pages/corpus/ListeningCorpusPage'
+import { ListeningTrainingPage } from './pages/corpus/ListeningTrainingPage'
+import { ListeningTrainingPracticePage } from './pages/corpus/ListeningTrainingPracticePage'
+import { ReadingCorpusPage } from './pages/corpus/ReadingCorpusPage'
+import { ReadingCorpusPracticePage } from './pages/corpus/ReadingCorpusPracticePage'
 import { JijingListeningPage, JijingReadingPage, JijingWritingPage } from './pages/jijing/JijingVariants'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { ExamPracticePage } from './pages/practice/ExamPracticePage'
@@ -50,6 +54,8 @@ function App() {
           <Route path="/sets/jijing-a" element={<JijingSetAPage />} />
 
           <Route path="/corpus/listening" element={<ListeningCorpusPage />} />
+          <Route path="/corpus/reading" element={<ReadingCorpusPage />} />
+          <Route path="/corpus/listening-training" element={<ListeningTrainingPage />} />
 
           <Route path="/speaking" element={<SpeakingBankPage />} />
           <Route path="/speaking/mock" element={<SpeakingMockPage />} />
@@ -62,8 +68,10 @@ function App() {
         {/* Full-screen 100vh Official CD IELTS Exam Runner (outside marketing Layout) */}
         <Route path="/practice/test/:testId" element={<ExamPracticePage />} />
         <Route path="/practice/generated/:setId" element={<ExamPracticePage isGeneratedSet />} />
-        {/* Full-width Distraction-Free Listening Corpus Practice Sub-Page */}
+        {/* Full-width Distraction-Free Corpus Practice & Exam Sub-Pages */}
         <Route path="/corpus/listening/practice/:bookId" element={<CorpusPracticePage />} />
+        <Route path="/corpus/reading/practice/:bookId" element={<ReadingCorpusPracticePage />} />
+        <Route path="/corpus/listening-training/practice/:moduleId" element={<ListeningTrainingPracticePage />} />
       </Routes>
     </AuthProvider>
   )

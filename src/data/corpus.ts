@@ -236,3 +236,82 @@ export const WRITING_RULES_SECTIONS = [
     ],
   },
 ]
+
+export const READING_CHAPTERS: CorpusChapter[] = [
+  {
+    id: 'read-chapter-1',
+    title: 'Chapter 1',
+    theme: '阅读核心词与场景词训练',
+    tooltip: '仅学习 5000 词即可覆盖 95% 的阅读词，3周即可提升阅读词汇量',
+    totalWords: 164,
+    masteredWords: 0,
+    learningWords: 0,
+    progressPercent: 0,
+  },
+  {
+    id: 'read-chapter-2',
+    title: 'Chapter 2',
+    theme: '替换与考点识别训练',
+    tooltip: '在雅思阅读中，很多学生会因为对替换或考点不够熟悉导致做题丢分，可通过《考点词替换训练》《同义替换训练》和《判断题考点识别（F/NG）》提升',
+    totalWords: 50,
+    masteredWords: 0,
+    learningWords: 0,
+    progressPercent: 0,
+  },
+  {
+    id: 'read-chapter-3',
+    title: 'Chapter 3',
+    theme: '意群拆分与段落结构分析',
+    tooltip: '阅读一遇到大量信息就看不懂往往是由于逐字逐句翻译的坏习惯，学会用意群理解信息与分析段落结构可以彻底解决',
+    totalWords: 18,
+    masteredWords: 0,
+    learningWords: 0,
+    progressPercent: 0,
+  },
+]
+
+export const READING_STUDY_GUIDE_STEPS = [
+  {
+    step: 1,
+    title: 'Chapter 1：先用测试模式筛出不认识的阅读核心词',
+    body: '核心词覆盖雅思阅读 85% 以上词汇，先做《看词识义测试》把不认识的词筛出来，再进入学习模式高效背诵，避免在已熟词上浪费时间。',
+  },
+  {
+    step: 2,
+    title: '按薄弱场景刷《10大场景词》与《核心语块》',
+    body: '遇到历史考古、科技发展、动植物、心理社会等低正确率话题文章时，针对性刷完对应场景词与固定搭配语块，大幅提升扫读定位速度。',
+  },
+  {
+    step: 3,
+    title: 'Chapter 2：攻克《同义替换》与《判断题 F/NG 考点识别》',
+    body: '目标分 ≤ 6 建议先刷《同义替换训练》再刷《考点词替换训练》；分不清 FALSE 和 NOT GIVEN 的考生，重点完成《判断题考点识别（F/NG）》专项。',
+  },
+  {
+    step: 4,
+    title: 'Chapter 3：用意群拆分长难句，攻克 List of Headings 标题题',
+    body: '摆脱逐字逐句翻译坏习惯，通过《长难句拆分训练》分清主干与次要修饰，再练《标题题段落结构分析》两步法（先找中心句，再匹配标题）。',
+  },
+]
+
+export const LISTENING_TRAINING_TIPS_GUIDE = [
+  {
+    step: 1,
+    title: '第一步：先看字数限制与空格前后语法',
+    body: '拿到填空题先圈出 ONE WORD ONLY / NO MORE THAN TWO WORDS 等字数要求，再看空格前后的冠词（a/an/the）、介词和单复数，立刻缩小词性范围。',
+  },
+  {
+    step: 2,
+    title: '第二步：排除词义重复与题干已出现陷阱',
+    body: '如果题干已经写了 cost / £ / years old / room，答案中绝不会再重复相同含义或已出现的单词。提前排除干扰项能显著提升听音反应速度。',
+  },
+  {
+    step: 3,
+    title: '第三步：选择题与配对题提前预判同义替换与考点',
+    body: '读选择题和配对题时，重点画出比较级、否定词、时间限定、态度观点词，并脑内预演可能的同义改写。',
+  },
+  {
+    step: 4,
+    title: '第四步：地图题“图片转文字”三要素预判',
+    body: '看地图题时先找到入口和指南针，再用刘夏来“方位 + 参照物 + 动作”三类文字信息提前预判每个待选字母的位置特征。',
+  },
+]

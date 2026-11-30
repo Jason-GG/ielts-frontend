@@ -118,3 +118,42 @@ test('Listening Corpus v2 three-chapter catalog & UK/US audio proxy contract wor
   const audioBuf = await audioRes.arrayBuffer()
   assert.ok(audioBuf.byteLength > 1000)
 })
+
+test('Reading Corpus (3 chapters) & Listening Audit Training (4 groups, 9 modules) contracts work through Vite proxy', async () => {
+  const [r1Res, r2Res, r3Res, ltRes, ltQRes] = await Promise.all([
+    fetch(`${FRONTEND_BASE}/api/corpus/reading?chapter=read-chapter-1`),
+    fetch(`${FRONTEND_BASE}/api/corpus/reading?chapter=read-chapter-2`),
+    fetch(`${FRONTEND_BASE}/api/corpus/reading?chapter=read-chapter-3`),
+    fetch(`${FRONTEND_BASE}/api/corpus/listening-training`),
+    fetch(`${FRONTEND_BASE}/api/corpus/listening-training/modules/lt-fill-p1-predict/questions?limit=5`),
+  ])
+
+  for (const r of [r1Res, r2Res, r3Res, ltRes, ltQRes]) {
+    assert.equal(r.status, 200)
+  }
+
+  const r1 = await r1Res.json()
+  assert.equal(r1.chapters.length, 3)
+  assert.ok(r1.wordBooks.some((b) => b.id === 'read-core-words'))
+  assert.equal(r1.specialtySeries[0].cards.length, 10)
+
+  const r2 = await r2Res.json()
+  assert.ok(r2.wordBooks.some((b) => b.id === 'read-ch2-exam-keyword'))
+  assert.ok(r2.wordBooks.some((b) => b.id === 'read-ch2-tfng'))
+
+  const r3 = await r3Res.json()
+  assert.ok(r3.wordBooks.some((b) => b.id === 'read-ch3-long-sentence'))
+  assert.ok(r3.wordBooks.some((b) => b.id === 'read-ch3-paragraph-heading'))
+
+  const lt = await ltRes.json()
+  assert.equal(lt.groups.length, 4)
+  assert.equal(
+    lt.groups.reduce((acc, g) => acc + g.modules.length, 0),
+    9,
+  )
+  assert.ok(lt.totalQuestions >= 60)
+
+  const ltQ = await ltQRes.json()
+  assert.equal(ltQ.module.id, 'lt-fill-p1-predict')
+  assert.ok(ltQ.questions.length >= 5)
+})

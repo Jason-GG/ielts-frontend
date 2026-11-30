@@ -6,6 +6,11 @@ import type {
   CorpusTestRecordItem,
   CorpusWord,
   ExamTestDetail,
+  ListeningTrainingGradedItem,
+  ListeningTrainingGroup,
+  ListeningTrainingModule,
+  ListeningTrainingQuestion,
+  ListeningTrainingRecord,
   MembershipTier,
   PlatformUser,
   ProgressStatus,
@@ -295,6 +300,19 @@ export const api = {
     }>(`/api/corpus/listening?${qs.toString()}`)
   },
 
+  getReadingCorpus: (chapter = 'read-chapter-1', search = '') => {
+    const qs = new URLSearchParams({ chapter })
+    if (search.trim()) qs.set('search', search.trim())
+    return apiRequest<{
+      chapters: CorpusChapter[]
+      wordBooks: WordBook[]
+      specialtySeries: SpecialtySeries[]
+      studyGuideSteps: Array<{ step: number; title: string; body: string }>
+      searchResults: CorpusWord[]
+      targetBand?: number | null
+    }>(`/api/corpus/reading?${qs.toString()}`)
+  },
+
   getCorpusBookWords: (
     bookId: string,
     params:
@@ -321,6 +339,7 @@ export const api = {
       book: {
         id: string
         chapterId: string
+        subject?: string
         title: string
         tag: string
         targetAccuracy: number
@@ -341,6 +360,7 @@ export const api = {
       user_spelling: string
       selected_option?: string | null
       self_marked_known?: boolean
+      structured_answer?: Record<string, unknown>
     }>,
     options?: {
       scope?: 'resume' | 'all' | 'learned'
@@ -378,6 +398,87 @@ export const api = {
       targetAccuracy: number
       records: CorpusTestRecord[]
     }>(`/api/corpus/books/${encodeURIComponent(bookId)}/records?limit=${limit}`),
+
+  // Listening Audit Training (雅思语料库-审题训练)
+  getListeningTraining: () =>
+    apiRequest<{
+      groups: ListeningTrainingGroup[]
+      totalQuestions: number
+      masteredQuestions: number
+      learningQuestions: number
+      progressPercent: number
+      tipsGuide: Array<{ step: number; title: string; body: string }>
+      targetBand?: number | null
+    }>('/api/corpus/listening-training'),
+
+  getListeningTrainingQuestions: (
+    moduleId: string,
+    params?: { scope?: 'resume' | 'all' | 'review' | 'completed'; limit?: number },
+  ) => {
+    const qs = new URLSearchParams()
+    if (params?.scope) qs.set('scope', params.scope)
+    if (params?.limit) qs.set('limit', String(params.limit))
+    const suffix = qs.toString() ? `?${qs.toString()}` : ''
+    return apiRequest<{
+      module: Omit<
+        ListeningTrainingModule,
+        'masteredCount' | 'learningCount' | 'newCount' | 'todayReviewCount' | 'progressPercent'
+      >
+      questions: ListeningTrainingQuestion[]
+      counts: { all: number; new: number; learning: number; mastered: number; review: number }
+    }>(`/api/corpus/listening-training/modules/${encodeURIComponent(moduleId)}/questions${suffix}`)
+  },
+
+  submitListeningTraining: (
+    moduleId: string,
+    payload: {
+      mode: 'learn' | 'exam'
+      duration_seconds: number
+      save_record?: boolean
+      items: Array<{ question_id: number; selected_option_ids: string[]; in_review?: boolean }>
+    },
+  ) =>
+    apiRequest<{
+      module_id: string
+      mode: 'learn' | 'exam'
+      record_id: number | null
+      created_at: string | null
+      duration_seconds: number
+      correct: number
+      partial: number
+      total: number
+      accuracy: number
+      persisted: boolean
+      results: ListeningTrainingGradedItem[]
+    }>(`/api/corpus/listening-training/modules/${encodeURIComponent(moduleId)}/submit`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  getListeningTrainingRecords: (moduleId: string, limit = 10) =>
+    apiRequest<{
+      module_id: string
+      module_title: string
+      targetAccuracy: number
+      records: ListeningTrainingRecord[]
+    }>(`/api/corpus/listening-training/modules/${encodeURIComponent(moduleId)}/records?limit=${limit}`),
+
+  toggleListeningTrainingReview: (moduleId: string, question_id: number, in_review: boolean) =>
+    apiRequest<{
+      module_id: string
+      question_id: number
+      in_review: boolean
+      persisted: boolean
+    }>(`/api/corpus/listening-training/modules/${encodeURIComponent(moduleId)}/review`, {
+      method: 'POST',
+      body: JSON.stringify({ question_id, in_review }),
+    }),
+
+  clearListeningTrainingProgress: (moduleId: string) =>
+    apiRequest<{ module_id: string; cleared: number; persisted: boolean }>(
+      `/api/corpus/listening-training/modules/${encodeURIComponent(moduleId)}/progress`,
+      { method: 'DELETE' },
+    ),
 
   getCorpusAudioUrl: (word: string, accent: 'uk' | 'us' = 'uk') =>
     `${API_BASE}/api/corpus/audio?word=${encodeURIComponent(word)}&accent=${accent}`,

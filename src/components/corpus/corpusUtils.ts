@@ -1,4 +1,10 @@
-import type { CorpusTestRecord, CorpusWord } from '../../types'
+import type {
+  CorpusTestRecord,
+  CorpusWord,
+  ListeningTrainingGradedItem,
+  ListeningTrainingQuestion,
+  ListeningTrainingRecord,
+} from '../../types'
 
 export type CorpusAccent = 'uk' | 'us'
 export type CorpusTestScope = 'resume' | 'all' | 'learned'
@@ -89,6 +95,83 @@ export function detectQuestionMode(
   return 'ch1_dictation'
 }
 
+export type ReadingQuestionMode =
+  | 'read_vocab_choice'
+  | 'read_paraphrase'
+  | 'read_tfng_exam'
+  | 'read_sentence_split'
+  | 'read_paragraph_heading'
+
+export function detectReadingQuestionMode(
+  bookId: string,
+  words: CorpusWord[],
+): ReadingQuestionMode {
+  const firstExtra = words[0]?.extra_json?.question_mode
+  if (
+    firstExtra === 'read_vocab_choice' ||
+    firstExtra === 'read_paraphrase' ||
+    firstExtra === 'read_tfng_exam' ||
+    firstExtra === 'read_sentence_split' ||
+    firstExtra === 'read_paragraph_heading'
+  ) {
+    return firstExtra
+  }
+  if (bookId === 'read-ch2-tfng') return 'read_tfng_exam'
+  if (bookId === 'read-ch2-exam-keyword' || bookId === 'read-ch2-synonym') return 'read_paraphrase'
+  if (bookId === 'read-ch3-long-sentence') return 'read_sentence_split'
+  if (bookId === 'read-ch3-paragraph-heading') return 'read_paragraph_heading'
+  return 'read_vocab_choice'
+}
+
+export function gradeListeningTrainingLocal(
+  question: ListeningTrainingQuestion,
+  selectedOptionIds: string[],
+): ListeningTrainingGradedItem {
+  const selectedSet = new Set(selectedOptionIds.map((x) => x.trim()).filter(Boolean))
+  const correctIds = question.options.filter((o) => o.is_correct).map((o) => o.id)
+  const correctSet = new Set(correctIds)
+
+  const exactMatch =
+    correctSet.size > 0 &&
+    selectedSet.size === correctSet.size &&
+    [...correctSet].every((id) => selectedSet.has(id))
+  const hasAnyCorrect = [...selectedSet].some((id) => correctSet.has(id))
+  const result_status: 1 | 2 | 3 = exactMatch ? 1 : hasAnyCorrect ? 3 : 2
+
+  return {
+    question_id: question.id,
+    code: question.code,
+    stem_source: question.stem_source,
+    stem_content: question.stem_content,
+    selected_option_ids: [...selectedSet].sort(),
+    correct_option_ids: [...correctSet].sort(),
+    result_status,
+    is_correct: result_status === 1,
+    explanation_zh: question.explanation_zh,
+    prediction_hint: question.prediction_hint,
+    option_verdicts: question.options.map((o) => {
+      const isSel = selectedSet.has(o.id)
+      const state =
+        isSel && o.is_correct
+          ? 'correct'
+          : isSel && !o.is_correct
+            ? 'wrong'
+            : !isSel && o.is_correct
+              ? 'missed'
+              : 'unselected'
+      return {
+        id: o.id,
+        text: o.text,
+        pos: o.pos,
+        definition_zh: o.definition_zh,
+        is_correct: o.is_correct,
+        error_reason: o.error_reason,
+        state,
+      }
+    }),
+  }
+}
+
 export function getWordAudioText(word: CorpusWord): string {
   const extraAudio = word.extra_json?.audio_text
   if (extraAudio && extraAudio.trim()) return extraAudio.trim()
@@ -121,8 +204,30 @@ export function buildTestRecordCsv(record: CorpusTestRecord, bookTitle: string, 
 }
 
 const GUEST_RECORDS_PREFIX = 'ielts_corpus_guest_records_v1_'
+const GUEST_TRAINING_RECORDS_PREFIX = 'ielts_corpus_guest_lt_records_v1_'
 const GUEST_BAND_KEY = 'ielts_corpus_guest_target_band'
 const DAILY_PLAN_PREFIX = 'ielts_corpus_daily_plan_'
+
+export function loadGuestTrainingRecords(moduleId: string): ListeningTrainingRecord[] {
+  try {
+    const raw = localStorage.getItem(`${GUEST_TRAINING_RECORDS_PREFIX}${moduleId}`)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed.slice(0, 10) : []
+  } catch {
+    return []
+  }
+}
+
+export function saveGuestTrainingRecord(moduleId: string, record: ListeningTrainingRecord): void {
+  try {
+    const prev = loadGuestTrainingRecords(moduleId)
+    const next = [record, ...prev].slice(0, 10)
+    localStorage.setItem(`${GUEST_TRAINING_RECORDS_PREFIX}${moduleId}`, JSON.stringify(next))
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export function loadGuestTestRecords(bookId: string): CorpusTestRecord[] {
   try {
