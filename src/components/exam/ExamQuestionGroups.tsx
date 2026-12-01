@@ -49,6 +49,7 @@ export interface HighlightCallbacks {
 interface ReadingPassagePaneProps extends HighlightCallbacks {
   sectionId: number
   partNumber: number
+  skillBadge?: string | null
   title: string
   subtitle?: string | null
   paragraphs: Array<{ label?: string | null; text: string }>
@@ -57,6 +58,7 @@ interface ReadingPassagePaneProps extends HighlightCallbacks {
 export function ReadingPassagePane({
   sectionId,
   partNumber,
+  skillBadge,
   title,
   subtitle,
   paragraphs,
@@ -75,17 +77,22 @@ export function ReadingPassagePane({
       }}
     >
       <div
-        className="mb-4 rounded border px-4 py-2.5 text-xs"
+        className="mb-4 flex flex-wrap items-center gap-2 rounded border px-4 py-2.5 text-xs"
         style={{
           backgroundColor: 'var(--exam-header-band)',
           borderColor: 'var(--exam-border)',
           color: 'var(--exam-text-muted)',
         }}
       >
+        {skillBadge && (
+          <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+            {skillBadge}
+          </span>
+        )}
         <span className="font-bold" style={{ color: 'var(--exam-text)' }}>
-          Part {partNumber}
+          Passage {partNumber}
         </span>
-        {subtitle ? <span className="ml-2">{subtitle}</span> : <span className="ml-2">Read the text and answer the questions on the right.</span>}
+        {subtitle ? <span>{subtitle}</span> : <span>Read the text and answer the questions on the right.</span>}
       </div>
 
       <h2 className="mb-4 text-xl font-bold tracking-tight" style={{ color: 'var(--exam-text)' }}>
@@ -179,7 +186,14 @@ export function WritingPromptPane({
           borderColor: 'var(--exam-border)',
         }}
       >
-        <div className="text-sm font-extrabold tracking-wide">{taskHeading}</div>
+        <div className="flex flex-wrap items-center gap-2">
+          {section.section_subject === 'writing' && (
+            <span className="rounded bg-amber-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+              Writing · 写作
+            </span>
+          )}
+          <div className="text-sm font-extrabold tracking-wide">{taskHeading}</div>
+        </div>
         {firstGroup?.instructions && (
           <p className="mt-1 text-xs" style={{ color: 'var(--exam-text-muted)' }}>
             {firstGroup.instructions}
@@ -708,10 +722,16 @@ export function ExamQuestionGroups({
       >
         {/* Official CD IELTS Group Header */}
         <div className="mb-3">
-          <h3 className="text-[15px] font-bold" style={{ color: 'var(--exam-text)' }}>
-            Questions {group.question_start}
-            {group.question_end > group.question_start ? `–${group.question_end}` : ''}
-          </h3>
+          {(() => {
+            const displayStart = group.questions[0]?.display_number ?? group.question_start
+            const displayEnd = group.questions[group.questions.length - 1]?.display_number ?? group.question_end
+            return (
+              <h3 className="text-[15px] font-bold" style={{ color: 'var(--exam-text)' }}>
+                Questions {displayStart}
+                {displayEnd > displayStart ? `–${displayEnd}` : ''}
+              </h3>
+            )
+          })()}
           {group.instructions && (
             <p className="mt-1 text-[13px] italic" style={{ color: 'var(--exam-text-muted)' }}>
               <HighlightableText
@@ -1380,17 +1400,34 @@ export function ExamQuestionGroups({
     <div className="space-y-6 px-5 py-5 pb-16 sm:px-7 sm:py-6 sm:pb-20">
       {/* Official CD IELTS Part Header Band */}
       <div
-        className="rounded border px-4 py-2.5 text-xs"
+        className="flex flex-wrap items-center gap-2 rounded border px-4 py-2.5 text-xs"
         style={{
           backgroundColor: 'var(--exam-header-band)',
           borderColor: 'var(--exam-border)',
           color: 'var(--exam-text-muted)',
         }}
       >
+        {section.section_subject && (
+          <span
+            className={`rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${
+              section.section_subject === 'listening'
+                ? 'bg-sky-600'
+                : section.section_subject === 'reading'
+                  ? 'bg-emerald-600'
+                  : 'bg-amber-600'
+            }`}
+          >
+            {section.section_subject === 'listening'
+              ? 'Listening · 听力'
+              : section.section_subject === 'reading'
+                ? 'Reading · 阅读'
+                : 'Writing · 写作'}
+          </span>
+        )}
         <span className="font-bold" style={{ color: 'var(--exam-text)' }}>
-          Part {section.section_number}
+          {section.jijing_part_label || `Part ${section.section_number}`}
         </span>
-        {section.title && <span className="ml-2">{section.title}</span>}
+        {section.title && <span>{section.title}</span>}
       </div>
 
       {fallbackScanUrls.length > 0 && (

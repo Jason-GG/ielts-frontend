@@ -129,7 +129,7 @@ export function ExamTopBar({
     setAudioCurrent(nextTime)
   }
 
-  const moduleLabel = getModuleLabelZh(exam)
+  const moduleLabel = getModuleLabelZh(exam, activeSection)
   const takerLabel = user ? `${user.username} · ${user.display_name}` : 'Candidate · Guest'
   const shortBook = exam.book_title
     ? exam.book_title.replace(/^剑桥雅思官方真题集\s*/i, '').trim()

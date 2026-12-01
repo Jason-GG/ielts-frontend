@@ -1,5 +1,12 @@
 import type { ExamSection, SubmitExamResponse } from '../../types'
-import { countWords, type FlatQuestionRef } from './examTypes'
+import { countWords, getSectionSkillMeta, isSectionWritingTask, type FlatQuestionRef } from './examTypes'
+
+const SKILL_BADGE_CLASSES: Record<string, string> = {
+  listening: 'bg-sky-600 text-white',
+  reading: 'bg-emerald-600 text-white',
+  writing: 'bg-amber-600 text-white',
+  speaking: 'bg-violet-600 text-white',
+}
 
 interface ExamBottomNavProps {
   sections: ExamSection[]
@@ -37,6 +44,8 @@ export function ExamBottomNav({
   canGoNext,
 }: ExamBottomNavProps) {
   const isCurrentFlagged = activeQuestionKey ? flaggedKeys.has(activeQuestionKey) : false
+  const activeSection = sections[activeSecIdx]
+  const activeSecIsWriting = activeSection ? isSectionWritingTask(activeSection, isWriting) : isWriting
 
   return (
     <footer
@@ -85,9 +94,15 @@ export function ExamBottomNav({
           const secQuestions = flatQuestions.filter((q) => q.sectionIdx === idx)
           const secAnsweredCount = secQuestions.filter((q) => String(answers[q.answerKey] || '').trim().length > 0).length
           const isActive = idx === activeSecIdx
+          const secIsWriting = isSectionWritingTask(sec, isWriting)
+          const skillMeta = sec.section_subject ? getSectionSkillMeta(sec.section_subject) : null
+          const skillBadgeClass = skillMeta ? SKILL_BADGE_CLASSES[skillMeta.subject] || 'bg-slate-700 text-white' : ''
+          const tabHeading = skillMeta
+            ? `${skillMeta.en}`
+            : `Part ${sec.section_number}`
 
           if (!isActive) {
-            // Official IELTS collapsed Part summary: "Part 2   0 of 10"
+            // Official IELTS collapsed Part summary: "Part 2   0 of 10" or "[Reading] 0 of 13"
             return (
               <button
                 key={sec.id}
@@ -100,9 +115,16 @@ export function ExamBottomNav({
                   color: 'var(--exam-text)',
                 }}
               >
-                <span className="font-bold">Part {sec.section_number}</span>
+                {skillMeta ? (
+                  <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold tracking-wide ${skillBadgeClass}`}>
+                    {skillMeta.en}
+                  </span>
+                ) : (
+                  <span className="font-bold">{tabHeading}</span>
+                )}
+                {skillMeta && <span className="font-semibold">{sec.section_subject_label || skillMeta.zh}</span>}
                 <span className="text-[11px] opacity-75">
-                  {isWriting && secQuestions.length === 1
+                  {secIsWriting && secQuestions.length === 1
                     ? `${countWords(answers[secQuestions[0].answerKey] || '')} words`
                     : `${secAnsweredCount} of ${secQuestions.length}`}
                 </span>
@@ -120,9 +142,18 @@ export function ExamBottomNav({
                 backgroundColor: 'var(--exam-pane-bg)',
               }}
             >
-              <span className="shrink-0 text-xs font-extrabold">Part {sec.section_number}</span>
+              {skillMeta ? (
+                <span className="inline-flex shrink-0 items-center gap-1.5">
+                  <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold tracking-wide ${skillBadgeClass}`}>
+                    {skillMeta.en}
+                  </span>
+                  <span className="text-xs font-extrabold">{sec.section_subject_label || skillMeta.zh}</span>
+                </span>
+              ) : (
+                <span className="shrink-0 text-xs font-extrabold">{tabHeading}</span>
+              )}
 
-              {isWriting && secQuestions.length === 1 ? (
+              {secIsWriting && secQuestions.length === 1 ? (
                 <button
                   type="button"
                   onClick={() => onSelectQuestion(secQuestions[0])}
@@ -132,7 +163,7 @@ export function ExamBottomNav({
                     backgroundColor: 'var(--exam-accent-soft)',
                   }}
                 >
-                  <span>Task {sec.section_number}</span>
+                  <span>{sec.jijing_part_label || `Task ${sec.section_number}`}</span>
                   <span className="text-[11px] opacity-80">
                     ({countWords(answers[secQuestions[0].answerKey] || '')} words)
                   </span>
@@ -202,7 +233,7 @@ export function ExamBottomNav({
 
       {/* Right: Review Flag Toggle for Active Question */}
       <div className="flex shrink-0 items-center gap-2 pl-2">
-        {activeQuestionKey && !isWriting && (
+        {activeQuestionKey && !activeSecIsWriting && (
           <button
             type="button"
             onClick={onToggleFlagCurrent}

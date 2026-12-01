@@ -2,6 +2,54 @@ import type { ExamQuestion, ExamQuestionGroup, ExamSection, ExamTestDetail } fro
 
 export type ExamContrast = 'default' | 'high-contrast' | 'yellow-on-black'
 export type ExamTextSize = 'standard' | 'large' | 'xlarge'
+export type ExamSkillSubject = 'listening' | 'reading' | 'writing' | 'speaking'
+
+export function resolveSectionSubject(
+  section?: ExamSection | null,
+  exam?: ExamTestDetail | null,
+): ExamSkillSubject {
+  const raw = (section?.section_subject || exam?.module || exam?.subject || '').toLowerCase()
+  if (raw.includes('listen') || raw.includes('听力')) return 'listening'
+  if (raw.includes('read') || raw.includes('阅读')) return 'reading'
+  if (raw.includes('writ') || raw.includes('写作')) return 'writing'
+  if (raw.includes('speak') || raw.includes('口语')) return 'speaking'
+  return 'reading'
+}
+
+export function getSectionSkillMeta(subject?: string | null): {
+  subject: ExamSkillSubject
+  en: string
+  zh: string
+  shortEn: string
+} {
+  const raw = (subject || '').toLowerCase()
+  if (raw.includes('listen') || raw.includes('听力')) {
+    return { subject: 'listening', en: 'Listening', zh: '听力', shortEn: 'L' }
+  }
+  if (raw.includes('read') || raw.includes('阅读')) {
+    return { subject: 'reading', en: 'Reading', zh: '阅读', shortEn: 'R' }
+  }
+  if (raw.includes('writ') || raw.includes('写作')) {
+    return { subject: 'writing', en: 'Writing', zh: '写作', shortEn: 'W' }
+  }
+  return { subject: 'speaking', en: 'Speaking', zh: '口语', shortEn: 'S' }
+}
+
+export function isSectionWritingTask(section: ExamSection, examIsWriting = false): boolean {
+  if (section.section_subject === 'writing') return true
+  if (section.section_subject === 'listening' || section.section_subject === 'reading') return false
+  const onlyQuestion =
+    section.groups.length === 1 && section.groups[0].questions.length === 1
+      ? section.groups[0].questions[0]
+      : null
+  if (!onlyQuestion) return false
+  if (examIsWriting) return true
+  return (
+    onlyQuestion.question_type === 'essay' ||
+    onlyQuestion.question_type === 'speaking_prompt' ||
+    (onlyQuestion.prompt_text || '').toUpperCase().includes('WRITING TASK')
+  )
+}
 
 export interface TextHighlight {
   id: string
@@ -41,6 +89,21 @@ export interface NoteSubgroup {
  */
 export function getExamDurationSeconds(exam: ExamTestDetail, isSingleSection: boolean): number {
   const mod = (exam.module || exam.subject || '').toLowerCase()
+  if (exam.is_mixed_exam || mod === 'mixed') {
+    const total = (exam.sections || []).reduce((acc, s) => {
+      const subj = (s.section_subject || '').toLowerCase()
+      if (subj === 'listening') return acc + 10 * 60
+      if (subj === 'reading') return acc + 20 * 60
+      if (subj === 'writing') {
+        const titleUpper = (s.title || '').toUpperCase()
+        const firstPromptUpper = (s.groups?.[0]?.questions?.[0]?.prompt_text || '').toUpperCase()
+        const isTask2 = s.section_number === 2 || titleUpper.includes('TASK 2') || firstPromptUpper.includes('TASK 2')
+        return acc + (isTask2 ? 40 * 60 : 20 * 60)
+      }
+      return acc + 15 * 60
+    }, 0)
+    return total > 0 ? total : 60 * 60
+  }
   if (mod.includes('listen') || mod.includes('听力')) {
     return isSingleSection ? 10 * 60 : 30 * 60
   }
@@ -65,8 +128,15 @@ export function getExamDurationSeconds(exam: ExamTestDetail, isSingleSection: bo
   return Math.max(15 * 60, exam.sections.length * 15 * 60)
 }
 
-export function getModuleLabelZh(exam: ExamTestDetail): string {
+export function getModuleLabelZh(exam: ExamTestDetail, activeSection?: ExamSection | null): string {
   const mod = (exam.module || exam.subject || '').toLowerCase()
+  if (exam.is_mixed_exam || mod === 'mixed') {
+    if (activeSection?.section_subject) {
+      const zh = activeSection.section_subject_label || getSectionSkillMeta(activeSection.section_subject).zh
+      return `综合 · ${zh}`
+    }
+    return '三科综合'
+  }
   if (mod.includes('listen') || mod.includes('听力')) return '听力'
   if (mod.includes('read') || mod.includes('阅读')) return '阅读'
   if (mod.includes('writ') || mod.includes('写作')) return '写作'

@@ -372,10 +372,70 @@ export interface ExamQuestionGroup {
   questions: ExamQuestion[]
 }
 
+export type JijingSkillSubject = 'listening' | 'reading' | 'writing'
+
+export interface JijingPartSkillItem {
+  id: number
+  rank: number
+  subject: JijingSkillSubject
+  title: string
+  part: string
+  scene: string
+  questionType: string
+  questionCount: number
+  testId: number | null
+  sectionId: number | null
+  hitFrequency: number
+  status: ProgressStatus
+}
+
+export interface JijingExamPart {
+  partNumber: number
+  label: string
+  title: string
+  hitFrequency: number
+  totalQuestions: number
+  listening: JijingPartSkillItem
+  reading: JijingPartSkillItem
+  writing: JijingPartSkillItem
+  completedSubjects: number
+  totalSubjects: number
+  status: ProgressStatus
+}
+
+export interface JijingPartsCatalogResponse {
+  totalParts: number
+  completedParts: number
+  totalItems: number
+  completedItems: number
+  updatedAt: string
+  parts: JijingExamPart[]
+}
+
+export interface ExamSubjectBreakdown {
+  subject: JijingSkillSubject
+  label: string
+  section_id: number
+  test_id: number
+  title: string
+  score: number
+  total_questions: number
+  band_score: number
+  word_count?: number | null
+  min_words?: number | null
+  evaluation_tier: string
+  evaluation_feedback: string
+}
+
 export interface ExamSection {
   id: number
   test_id?: number
   section_number: number
+  section_subject?: 'listening' | 'reading' | 'writing' | 'speaking'
+  section_subject_label?: string
+  jijing_item_id?: number
+  jijing_item_title?: string
+  jijing_part_label?: string
   title?: string | null
   exam_dates?: string | null
   audio_exists?: boolean
@@ -386,14 +446,16 @@ export interface ExamSection {
 
 export interface ExamTestDetail {
   id: number
+  part_number?: number
   book_id?: number
   book_number?: number
   book_code?: string
   book_title?: string
   test_number?: number
   title: string
-  module?: 'listening' | 'reading' | 'writing' | 'speaking'
+  module?: 'listening' | 'reading' | 'writing' | 'speaking' | 'mixed'
   subject?: string
+  is_mixed_exam?: boolean
   total_questions: number
   sections: ExamSection[]
   saved_draft?: {
@@ -414,7 +476,9 @@ export interface GradedQuestionResult {
 }
 
 export interface SubmitExamResponse {
-  attempt_id?: number
+  attempt_id?: number | null
+  attempt_ids?: number[]
+  part_number?: number
   set_id?: number
   submitted_at?: string
   test_id?: number
@@ -426,10 +490,13 @@ export interface SubmitExamResponse {
   evaluation_tier: string
   evaluation_feedback: string
   question_results: GradedQuestionResult[]
+  subject_breakdown?: ExamSubjectBreakdown[]
   sections_review?: Array<{
     id: number
     section_number: number
     title?: string
+    section_subject?: string
+    section_subject_label?: string
     transcript_html?: string | null
   }>
 }

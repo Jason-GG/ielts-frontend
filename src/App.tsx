@@ -13,7 +13,7 @@ import { ListeningTrainingPage } from './pages/corpus/ListeningTrainingPage'
 import { ListeningTrainingPracticePage } from './pages/corpus/ListeningTrainingPracticePage'
 import { ReadingCorpusPage } from './pages/corpus/ReadingCorpusPage'
 import { ReadingCorpusPracticePage } from './pages/corpus/ReadingCorpusPracticePage'
-import { JijingListeningPage, JijingReadingPage, JijingWritingPage } from './pages/jijing/JijingVariants'
+import { JijingHubPage, JijingListeningPage, JijingReadingPage, JijingWritingPage } from './pages/jijing/JijingVariants'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { ExamPracticePage } from './pages/practice/ExamPracticePage'
 import { SelfStudyCampPage } from './pages/SelfStudyCampPage'
@@ -42,6 +42,7 @@ function App() {
           <Route path="/bank/writing-g" element={<WritingBankGPage />} />
           <Route path="/bank/full-dictation" element={<FullDictationPage />} />
 
+          <Route path="/jijing" element={<JijingHubPage />} />
           <Route path="/jijing/listening" element={<JijingListeningPage />} />
           <Route path="/jijing/reading" element={<JijingReadingPage />} />
           <Route path="/jijing/writing" element={<JijingWritingPage />} />
@@ -68,6 +69,7 @@ function App() {
         {/* Full-screen 100vh Official CD IELTS Exam Runner (outside marketing Layout) */}
         <Route path="/practice/test/:testId" element={<ExamPracticePage />} />
         <Route path="/practice/generated/:setId" element={<ExamPracticePage isGeneratedSet />} />
+        <Route path="/practice/jijing/part/:partNumber" element={<ExamPracticePage isJijingPart />} />
         {/* Full-width Distraction-Free Corpus Practice & Exam Sub-Pages */}
         <Route path="/corpus/listening/practice/:bookId" element={<CorpusPracticePage />} />
         <Route path="/corpus/reading/practice/:bookId" element={<ReadingCorpusPracticePage />} />

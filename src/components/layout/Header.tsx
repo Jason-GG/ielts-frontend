@@ -45,8 +45,10 @@ const NAV_ITEMS: {
   },
   {
     label: '机经题库',
-    to: '/jijing/listening',
+    to: '/jijing',
+    matchPrefix: '/jijing',
     dropdown: [
+      { label: '三科综合 Part 模考', to: '/jijing' },
       { label: '听力', to: '/jijing/listening' },
       { label: '阅读', to: '/jijing/reading' },
       { label: '写作', to: '/jijing/writing' },

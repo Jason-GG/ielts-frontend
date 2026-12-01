@@ -577,6 +577,65 @@ export function ExamScoreModal({
         <div className="exam-scroll flex-1 overflow-y-auto p-6">
           {activeTab === 'score' ? (
             <div className="space-y-4">
+              {result.subject_breakdown && result.subject_breakdown.length > 0 && (
+                <div>
+                  <div className="mb-2 text-xs font-bold text-slate-700">三科分项成绩（Listening + Reading + Writing）：</div>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    {result.subject_breakdown.map((sb) => {
+                      const styleMap: Record<string, { border: string; bg: string; badge: string; en: string }> = {
+                        listening: {
+                          border: 'border-sky-200',
+                          bg: 'bg-sky-50/70',
+                          badge: 'bg-sky-600 text-white',
+                          en: 'Listening',
+                        },
+                        reading: {
+                          border: 'border-emerald-200',
+                          bg: 'bg-emerald-50/70',
+                          badge: 'bg-emerald-600 text-white',
+                          en: 'Reading',
+                        },
+                        writing: {
+                          border: 'border-amber-200',
+                          bg: 'bg-amber-50/70',
+                          badge: 'bg-amber-600 text-white',
+                          en: 'Writing',
+                        },
+                      }
+                      const st = styleMap[sb.subject] || styleMap.listening
+                      const isWritingSkill = sb.subject === 'writing'
+                      const wc = sb.word_count ?? 0
+                      const minW = sb.min_words ?? 150
+
+                      return (
+                        <div key={`${sb.subject}-${sb.section_id}`} className={`rounded-lg border p-3 ${st.border} ${st.bg}`}>
+                          <div className="flex items-center justify-between gap-1.5">
+                            <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${st.badge}`}>
+                              {st.en} · {sb.label}
+                            </span>
+                            {isWritingSkill ? (
+                              <span className={`text-[11px] font-bold ${wc >= minW ? 'text-emerald-700' : 'text-amber-700'}`}>
+                                {wc >= minW ? '✓ 字数达标' : '待补充字数'}
+                              </span>
+                            ) : (
+                              <span className="text-xs font-extrabold text-slate-900">Band {sb.band_score.toFixed(1)}</span>
+                            )}
+                          </div>
+                          <div className="mt-2 text-sm font-bold text-slate-900">
+                            {isWritingSkill
+                              ? `${wc} 词 / ≥ ${minW} 词`
+                              : `答对 ${sb.score} / ${sb.total_questions} 题`}
+                          </div>
+                          <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-slate-600" title={sb.title}>
+                            {sb.title}
+                          </p>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+
               <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-4 text-xs leading-relaxed text-slate-800">
                 <div className="font-bold text-blue-900">水平评估反馈（区间 {result.evaluation_tier}）</div>
                 <p className="mt-1">{result.evaluation_feedback}</p>

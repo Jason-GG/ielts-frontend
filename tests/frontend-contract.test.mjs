@@ -157,3 +157,32 @@ test('Reading Corpus (3 chapters) & Listening Audit Training (4 groups, 9 module
   assert.equal(ltQ.module.id, 'lt-fill-p1-predict')
   assert.ok(ltQ.questions.length >= 5)
 })
+
+test('Jijing Parts IELTS combined catalog & Part 1 multi-skill exam contract work through Vite proxy', async () => {
+  const [partsRes, part1Res] = await Promise.all([
+    fetch(`${FRONTEND_BASE}/api/jijing/parts`),
+    fetch(`${FRONTEND_BASE}/api/jijing/parts/1`),
+  ])
+  assert.equal(partsRes.status, 200)
+  assert.equal(part1Res.status, 200)
+
+  const parts = await partsRes.json()
+  assert.equal(parts.totalParts, 20)
+  assert.equal(parts.totalItems, 60)
+  assert.equal(parts.parts.length, 20)
+  assert.equal(parts.parts[0].partNumber, 1)
+  assert.equal(parts.parts[0].totalSubjects, 3)
+  assert.ok(parts.parts[0].listening.sectionId)
+  assert.ok(parts.parts[0].reading.sectionId)
+  assert.ok(parts.parts[0].writing.sectionId)
+
+  const part1 = await part1Res.json()
+  assert.equal(part1.module, 'mixed')
+  assert.equal(part1.is_mixed_exam, true)
+  assert.equal(part1.sections.length, 3)
+  assert.deepEqual(
+    part1.sections.map((s) => s.section_subject),
+    ['listening', 'reading', 'writing'],
+  )
+  assert.ok(part1.total_questions >= 20)
+})

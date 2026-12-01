@@ -22,6 +22,7 @@ import {
   flattenExamQuestions,
   getExamDurationSeconds,
   getModuleLabelZh,
+  resolveSectionSubject,
   type ExamContrast,
   type ExamNote,
   type ExamTextSize,
@@ -34,6 +35,7 @@ import type { ExamTestDetail, SubmitExamResponse } from '../../types'
 
 interface ExamPracticePageProps {
   isGeneratedSet?: boolean
+  isJijingPart?: boolean
 }
 
 function readStoredContrast(): ExamContrast {
@@ -56,14 +58,15 @@ function readStoredTextSize(): ExamTextSize {
   return 'standard'
 }
 
-export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePageProps) {
-  const { testId, setId } = useParams<{ testId?: string; setId?: string }>()
+export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false }: ExamPracticePageProps) {
+  const { testId, setId, partNumber } = useParams<{ testId?: string; setId?: string; partNumber?: string }>()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const { user, loginOpen, openLoginModal, closeLoginModal } = useAuth()
 
   const sectionIdParam = searchParams.get('sectionId')
   const numericSectionId = sectionIdParam ? Number(sectionIdParam) : null
+  const usesQuestionIdKey = isGeneratedSet || isJijingPart
 
   const [exam, setExam] = useState<ExamTestDetail | null>(null)
   const [activeSecIdx, setActiveSecIdx] = useState(0)
@@ -103,8 +106,15 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
   const pendingScrollIdRef = useRef<number | null>(null)
 
   const storageKey = useMemo(
-    () => `ielts_exam_annotations_${isGeneratedSet ? `gen_${setId}` : `test_${testId}_${numericSectionId ?? 'full'}`}`,
-    [isGeneratedSet, setId, testId, numericSectionId],
+    () =>
+      `ielts_exam_annotations_${
+        isJijingPart
+          ? `jijing_part_${partNumber}`
+          : isGeneratedSet
+            ? `gen_${setId}`
+            : `test_${testId}_${numericSectionId ?? 'full'}`
+      }`,
+    [isJijingPart, partNumber, isGeneratedSet, setId, testId, numericSectionId],
   )
 
   function showToast(msg: string) {
@@ -170,16 +180,18 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
       setNotes([])
     }
 
-    const promise = isGeneratedSet
-      ? api.getGeneratedSetDetail(Number(setId))
-      : api.getTestDetail(Number(testId), numericSectionId)
+    const promise = isJijingPart
+      ? api.getJijingPartExamDetail(Number(partNumber))
+      : isGeneratedSet
+        ? api.getGeneratedSetDetail(Number(setId))
+        : api.getTestDetail(Number(testId), numericSectionId)
 
     promise
       .then((data) => {
         if (cancelled) return
         setExam(data)
         setActiveSecIdx(0)
-        const flat = flattenExamQuestions(data.sections, isGeneratedSet)
+        const flat = flattenExamQuestions(data.sections, usesQuestionIdKey)
         setActiveQuestionKey(flat[0]?.answerKey ?? null)
         if (data.saved_draft?.answers_json) {
           setAnswers(data.saved_draft.answers_json)
@@ -199,7 +211,7 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
     return () => {
       cancelled = true
     }
-  }, [testId, setId, numericSectionId, isGeneratedSet, storageKey])
+  }, [testId, setId, partNumber, numericSectionId, isGeneratedSet, isJijingPart, usesQuestionIdKey, storageKey])
 
   // Save highlights/notes to sessionStorage
   useEffect(() => {
@@ -219,8 +231,8 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
   }, [exam, result, isPaused])
 
   const flatQuestions = useMemo(
-    () => (exam ? flattenExamQuestions(exam.sections, isGeneratedSet) : []),
-    [exam, isGeneratedSet],
+    () => (exam ? flattenExamQuestions(exam.sections, usesQuestionIdKey) : []),
+    [exam, usesQuestionIdKey],
   )
 
   const activeSection = exam?.sections[activeSecIdx] ?? exam?.sections[0]
@@ -246,14 +258,26 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
     return null
   }, [activeSection])
 
-  const activeTranscriptParagraphs = useMemo(() => {
-    if (!result?.sections_review || !activeSection) return []
-    const rev =
+  const activeTranscriptReview = useMemo(() => {
+    if (!result?.sections_review || !activeSection) return null
+    if (exam?.is_mixed_exam && activeSection.section_subject !== 'listening') {
+      const listeningRev = result.sections_review.find(
+        (s) => s.section_subject === 'listening' && Boolean(s.transcript_html),
+      )
+      if (listeningRev) return listeningRev
+    }
+    return (
       result.sections_review.find((s) => s.id === activeSection.id) ??
       result.sections_review[activeSecIdx] ??
-      result.sections_review[0]
-    return rev?.transcript_html ? extractSafeParagraphs(rev.transcript_html) : []
-  }, [result, activeSection, activeSecIdx])
+      result.sections_review[0] ??
+      null
+    )
+  }, [result, activeSection, activeSecIdx, exam?.is_mixed_exam])
+
+  const activeTranscriptParagraphs = useMemo(
+    () => (activeTranscriptReview?.transcript_html ? extractSafeParagraphs(activeTranscriptReview.transcript_html) : []),
+    [activeTranscriptReview],
+  )
 
   const resultByQuestionKey = useMemo(() => {
     const map: Record<string, SubmitExamResponse['question_results'][number]> = {}
@@ -370,7 +394,7 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
   }
 
   async function handleSaveAndExit() {
-    if (!exam || isGeneratedSet) {
+    if (!exam || usesQuestionIdKey) {
       handleExitBack()
       return
     }
@@ -399,15 +423,21 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
     setSubmitting(true)
     setError(null)
     try {
-      const res = isGeneratedSet
-        ? await api.submitGeneratedSet(exam.id, answers)
-        : await api.submitTestAttempt(exam.id, {
-            student_name: user?.display_name || 'Student',
-            mode: numericSectionId ? 'section_practice' : 'full_test',
-            section_id: numericSectionId,
-            duration_seconds: elapsed,
+      const res = isJijingPart
+        ? await api.submitJijingPartExam(Number(partNumber), {
             answers,
+            duration_seconds: elapsed,
+            student_name: user?.display_name || 'Student',
           })
+        : isGeneratedSet
+          ? await api.submitGeneratedSet(exam.id, answers)
+          : await api.submitTestAttempt(exam.id, {
+              student_name: user?.display_name || 'Student',
+              mode: numericSectionId ? 'section_practice' : 'full_test',
+              section_id: numericSectionId,
+              duration_seconds: elapsed,
+              answers,
+            })
       setResult(res)
       setSubmitConfirmOpen(false)
       setIsPaused(false)
@@ -469,10 +499,13 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
 
   function handleAddNote(content: string, quote?: string, highlightId?: string) {
     if (!activeSection) return
+    const secLabel = activeSection.section_subject_label
+      ? `${activeSection.section_subject_label} · ${activeSection.jijing_part_label || `Part ${activeSection.section_number}`}`
+      : `Part ${activeSection.section_number}`
     const nextNote: ExamNote = {
       id: `note_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       sectionId: activeSection.id,
-      sectionLabel: `Part ${activeSection.section_number}`,
+      sectionLabel: secLabel,
       quote,
       content,
       highlightId,
@@ -528,9 +561,10 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
     )
   }
 
-  const isListening = exam.module === 'listening' || exam.subject === 'listening'
-  const isWriting = exam.module === 'writing' || exam.subject === 'writing'
-  const isSpeaking = exam.module === 'speaking' || exam.subject === 'speaking'
+  const activeSubject = resolveSectionSubject(activeSection, exam)
+  const isListening = activeSubject === 'listening'
+  const isWriting = activeSubject === 'writing'
+  const isSpeaking = activeSubject === 'speaking'
 
   const singleEssayQuestion =
     (isWriting || isSpeaking) && activeSection.groups.length === 1 && activeSection.groups[0].questions.length === 1
@@ -544,10 +578,14 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
         : null
 
   const essayAnswerKey = singleEssayQuestion
-    ? isGeneratedSet
+    ? usesQuestionIdKey
       ? `qid_${singleEssayQuestion.id}`
       : String(singleEssayQuestion.question_number)
     : null
+
+  const activeSectionLabel = activeSection.section_subject_label
+    ? `${activeSection.section_subject_label} · ${activeSection.jijing_part_label || `Part ${activeSection.section_number}`}`
+    : `Part ${activeSection.section_number}`
 
   const highlightCallbacks = {
     highlights,
@@ -564,7 +602,7 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
         activeSection={activeSection}
         user={user}
         isListening={isListening}
-        isGeneratedSet={isGeneratedSet}
+        isGeneratedSet={usesQuestionIdKey}
         remainingSeconds={remainingSeconds}
         isPaused={isPaused}
         isOnline={isOnline}
@@ -634,6 +672,7 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
               <ReadingPassagePane
                 sectionId={activeSection.id}
                 partNumber={activeSection.section_number}
+                skillBadge={activeSection.section_subject === 'reading' ? 'Reading · 阅读' : null}
                 title={passageData.title}
                 subtitle={passageData.subtitle}
                 paragraphs={passageData.paragraphs}
@@ -643,7 +682,7 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
             right={
               <ExamQuestionGroups
                 section={activeSection}
-                isGeneratedSet={isGeneratedSet}
+                isGeneratedSet={usesQuestionIdKey}
                 answers={answers}
                 activeQuestionKey={activeQuestionKey}
                 result={result}
@@ -664,7 +703,7 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
             <div className="mx-auto max-w-4xl">
               <ExamQuestionGroups
                 section={activeSection}
-                isGeneratedSet={isGeneratedSet}
+                isGeneratedSet={usesQuestionIdKey}
                 answers={answers}
                 activeQuestionKey={activeQuestionKey}
                 result={result}
@@ -711,7 +750,7 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
         open={optionsOpen}
         contrast={contrast}
         textSize={textSize}
-        moduleLabel={getModuleLabelZh(exam)}
+        moduleLabel={getModuleLabelZh(exam, activeSection)}
         onChangeContrast={setContrast}
         onChangeTextSize={setTextSize}
         onClose={() => setOptionsOpen(false)}
@@ -735,7 +774,7 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
         notes={notes}
         highlights={highlights}
         pendingQuote={pendingQuote}
-        activeSectionLabel={`Part ${activeSection.section_number}`}
+        activeSectionLabel={activeSectionLabel}
         onClearPendingQuote={() => setPendingQuote(null)}
         onAddNote={handleAddNote}
         onDeleteNote={handleDeleteNote}
@@ -749,7 +788,9 @@ export function ExamPracticePage({ isGeneratedSet = false }: ExamPracticePagePro
         activeTab={scoreModalTab}
         onChangeTab={setScoreModalTab}
         result={result}
-        activeSectionTitle={activeSection.title || `Part ${activeSection.section_number}`}
+        activeSectionTitle={
+          activeTranscriptReview?.title || activeSection.title || activeSectionLabel
+        }
         transcriptParagraphs={activeTranscriptParagraphs}
         onRestart={handleRestartExam}
         onClose={() => setScoreModalOpen(false)}

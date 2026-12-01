@@ -6,6 +6,7 @@ import type {
   CorpusTestRecordItem,
   CorpusWord,
   ExamTestDetail,
+  JijingPartsCatalogResponse,
   ListeningTrainingGradedItem,
   ListeningTrainingGroup,
   ListeningTrainingModule,
@@ -206,6 +207,24 @@ export const api = {
     }),
 
   // Jijing & Sets
+  getJijingParts: () => apiRequest<JijingPartsCatalogResponse>('/api/jijing/parts'),
+
+  getJijingPartExamDetail: (partNumber: number) =>
+    apiRequest<ExamTestDetail>(`/api/jijing/parts/${partNumber}`),
+
+  submitJijingPartExam: (
+    partNumber: number,
+    payload: {
+      answers: Record<string, string>
+      duration_seconds?: number
+      student_name?: string
+    },
+  ) =>
+    apiRequest<SubmitExamResponse>(`/api/jijing/parts/${partNumber}/submit`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
   getJijingRanking: (subject: 'listening' | 'reading' | 'writing') =>
     apiRequest<{
       subject: string
