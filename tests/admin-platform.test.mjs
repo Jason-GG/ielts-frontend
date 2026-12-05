@@ -61,18 +61,20 @@ test('Header.tsx wires 教学管理平台 link to /admin and 我的作业 modal 
   assert.equal(hwModalSource.includes('buildStudentHomeworkLaunchUrl'), true)
 })
 
-test('admin.css defines exact reference design tokens scoped under .inst-admin-layout and .inst-admin-gate', () => {
+test('admin.css defines unified Apple Minimalist Editorial design tokens scoped under .inst-admin-layout and .inst-admin-gate', () => {
   const css = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'admin', 'admin.css'), 'utf8')
   for (const token of [
     '.inst-admin-layout',
     '.inst-admin-gate',
-    '--primary: #2B66FF',
-    '--primary-bg: #EEF3FF',
-    '--bg-sidebar: #FFFFFF',
-    '--bg-layout: #F4F6FA',
-    '--success: #1A9D6D',
-    '--warning: #D4940A',
-    '--danger: #D94040',
+    '--primary: #0071e3',
+    '--primary-bg: #f0f7ff',
+    '--bg-sidebar: #ffffff',
+    '--bg-layout: #f5f5f7',
+    '--text-primary: #1d1d1f',
+    '--border: #d2d2d7',
+    '--success: #1a7f37',
+    '--warning: #b45309',
+    '--danger: #d93025',
     '.ia-underline-tabs',
     '.ia-pill-tabs',
     '.ia-switch',

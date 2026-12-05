@@ -64,8 +64,8 @@ export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLog
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
           background: '#fff',
-          borderRadius: 16,
-          boxShadow: '0 20px 50px rgba(26, 29, 41, 0.10)',
+          borderRadius: 20,
+          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.08)',
           border: '1px solid var(--border-light)',
           overflow: 'hidden',
         }}
@@ -74,7 +74,7 @@ export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLog
         <div
           style={{
             padding: '36px 32px',
-            background: 'linear-gradient(155deg, #2D5CEC 0%, #1A3FA8 100%)',
+            background: 'linear-gradient(160deg, #1d1d1f 0%, #2d2d30 100%)',
             color: '#fff',
             display: 'flex',
             flexDirection: 'column',
@@ -89,11 +89,11 @@ export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLog
                   width: 36,
                   height: 36,
                   borderRadius: 10,
-                  background: 'rgba(255,255,255,0.18)',
+                  background: '#0071e3',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   fontSize: 18,
                 }}
               >

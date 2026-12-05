@@ -527,7 +527,7 @@ export function CorpusPracticePage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f6f7fb] text-sm text-ink-500">
+      <div className="flex min-h-screen items-center justify-center bg-surface-alt text-sm text-ink-500">
         正在加载《{bookId}》语料库词条与音频配置...
       </div>
     )
@@ -535,7 +535,7 @@ export function CorpusPracticePage() {
 
   if (errorMsg || !bookMeta || words.length === 0) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f6f7fb] p-6 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-surface-alt p-6 text-center">
         <div className="max-w-md rounded-2xl border border-ink-400/15 bg-white p-8 shadow-sm">
           <h2 className="text-lg font-bold text-ink-900">
             {errorMsg || (scopeParam === 'learned' ? '暂无已学习的单词可测试' : '当前词书暂无可练习词条')}
@@ -548,7 +548,7 @@ export function CorpusPracticePage() {
           <button
             type="button"
             onClick={() => navigate(backUrl)}
-            className="mt-5 rounded-full bg-[#232634] px-6 py-2 text-xs font-semibold text-white hover:bg-[#ff5a4e]"
+            className="mt-5 rounded-full bg-obsidian px-6 py-2 text-xs font-semibold text-white hover:bg-brand-600"
           >
             返回听力语料库
           </button>
@@ -565,13 +565,13 @@ export function CorpusPracticePage() {
     const passed = rec.accuracy >= bookMeta.targetAccuracy
 
     return (
-      <div className="min-h-screen bg-[#f6f7fb] pb-12">
+      <div className="min-h-screen bg-surface-alt pb-12">
         <header className="sticky top-0 z-20 border-b border-ink-400/15 bg-white/95 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
             <button
               type="button"
               onClick={() => navigate(backUrl)}
-              className="text-xs font-semibold text-ink-600 hover:text-[#ff5a4e]"
+              className="text-xs font-semibold text-ink-600 hover:text-brand-600"
             >
               ← 返回刘夏来雅思听力语料库
             </button>
@@ -590,7 +590,7 @@ export function CorpusPracticePage() {
                 a.click()
                 URL.revokeObjectURL(url)
               }}
-              className="rounded-full bg-[#232634] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-black"
+              className="rounded-full bg-obsidian px-3.5 py-1.5 text-xs font-medium text-white hover:bg-black"
             >
               导出 CSV
             </button>
@@ -644,7 +644,7 @@ export function CorpusPracticePage() {
                         setStarted(true)
                       }
                     }}
-                    className="rounded-full border border-[#ff5a4e] bg-[#fff5f4] px-4 py-2 text-xs font-semibold text-[#ff5a4e] hover:bg-[#ff5a4e] hover:text-white"
+                    className="rounded-full border border-brand-600 bg-brand-50 px-4 py-2 text-xs font-semibold text-brand-600 hover:bg-brand-600 hover:text-white"
                   >
                     重练本轮 {wrongCount} 个错词
                   </button>
@@ -652,7 +652,7 @@ export function CorpusPracticePage() {
                 <button
                   type="button"
                   onClick={() => navigate(backUrl)}
-                  className="rounded-full bg-[#ff5a4e] px-5 py-2 text-xs font-semibold text-white hover:bg-[#e84b40]"
+                  className="rounded-full bg-brand-600 px-5 py-2 text-xs font-semibold text-white hover:bg-brand-500"
                 >
                   返回语料库主页
                 </button>
@@ -667,7 +667,7 @@ export function CorpusPracticePage() {
                     type="checkbox"
                     checked={onlyWrongReport}
                     onChange={(e) => setOnlyWrongReport(e.target.checked)}
-                    className="accent-[#ff5a4e]"
+                    className="accent-brand-600"
                   />
                   仅看错词 ({wrongCount})
                 </label>
@@ -698,7 +698,7 @@ export function CorpusPracticePage() {
                                 accent,
                               })
                             }
-                            className="font-bold text-ink-900 hover:text-[#ff5a4e]"
+                            className="font-bold text-ink-900 hover:text-brand-600"
                           >
                             🔊 {it.expected_answer || it.word}
                           </button>
@@ -733,9 +733,9 @@ export function CorpusPracticePage() {
   const ch3Options = currentWord?.extra_json?.options_zh || []
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f6fa] text-ink-900">
+    <div className="flex min-h-screen flex-col bg-surface-alt text-ink-900">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-ink-400/15 bg-white shadow-2xs">
+      <header className="apple-glass-nav sticky top-0 z-30 border-b border-hairline/70">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
@@ -748,13 +748,13 @@ export function CorpusPracticePage() {
                   navigate(backUrl)
                 }
               }}
-              className="shrink-0 rounded-full border border-ink-400/20 px-3 py-1 text-xs font-medium text-ink-600 hover:border-[#ff5a4e] hover:text-[#ff5a4e]"
+              className="shrink-0 rounded-full border border-ink-400/20 px-3 py-1 text-xs font-medium text-ink-600 hover:border-brand-600 hover:text-brand-600"
             >
               ← 返回
             </button>
             <div className="min-w-0 truncate">
               <span className="text-sm font-extrabold text-ink-900">{bookMeta.title}</span>
-              <span className="ml-2 rounded-full bg-[#232634] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              <span className="ml-2 rounded-full bg-obsidian px-2.5 py-0.5 text-[11px] font-semibold text-white">
                 {questionMode === 'ch1_dictation'
                   ? mode === 'test'
                     ? `拼写测试 · ${CORPUS_SCOPE_LABELS[scopeParam]}`
@@ -787,7 +787,7 @@ export function CorpusPracticePage() {
                           setEditingPlan(false)
                         }
                       }}
-                      className="w-12 rounded border border-[#ff5a4e] bg-white px-1 text-center font-bold text-ink-900 focus:outline-none"
+                      className="w-12 rounded border border-brand-600 bg-white px-1 text-center font-bold text-ink-900 focus:outline-none"
                     />
                     <button
                       type="button"
@@ -797,7 +797,7 @@ export function CorpusPracticePage() {
                         saveDailyPlanCount(bookId, v)
                         setEditingPlan(false)
                       }}
-                      className="font-semibold text-[#ff5a4e]"
+                      className="font-semibold text-brand-600"
                     >
                       确定
                     </button>
@@ -809,7 +809,7 @@ export function CorpusPracticePage() {
                       setPlanDraft(String(dailyPlan))
                       setEditingPlan(true)
                     }}
-                    className="font-bold text-[#ff5a4e] hover:underline"
+                    className="font-bold text-brand-600 hover:underline"
                     title="点击修改今日计划学习词数"
                   >
                     {dailyPlan} 词 ✎
@@ -879,7 +879,7 @@ export function CorpusPracticePage() {
                         : attempts
                     void finishAndSubmitSession(currentMap, { openReport: true, saveRecord: true })
                   }}
-                  className="rounded-full bg-[#ff5a4e] px-3.5 py-1 font-semibold text-white hover:bg-[#e84b40]"
+                  className="rounded-full bg-brand-600 px-3.5 py-1 font-semibold text-white hover:bg-brand-500"
                 >
                   结束本轮测试
                 </button>
@@ -890,7 +890,7 @@ export function CorpusPracticePage() {
               <button
                 type="button"
                 onClick={() => setExitSummaryOpen(true)}
-                className="rounded-full bg-[#232634] px-3.5 py-1 font-semibold text-white hover:bg-[#ff5a4e]"
+                className="rounded-full bg-obsidian px-3.5 py-1 font-semibold text-white hover:bg-brand-600"
               >
                 退出并结算
               </button>
@@ -900,7 +900,7 @@ export function CorpusPracticePage() {
         {/* Slim Progress Track */}
         <div className="h-1 w-full bg-slate-100">
           <div
-            className="h-full bg-[#ff5a4e] transition-all duration-300"
+            className="h-full bg-brand-600 transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -916,7 +916,7 @@ export function CorpusPracticePage() {
                 type="button"
                 onClick={() => setAccent('uk')}
                 className={`rounded-full px-2.5 py-1 font-medium transition ${
-                  accent === 'uk' ? 'bg-[#ff5a4e] text-white' : 'text-ink-600'
+                  accent === 'uk' ? 'bg-brand-600 text-white' : 'text-ink-600'
                 }`}
               >
                 英音 UK
@@ -925,7 +925,7 @@ export function CorpusPracticePage() {
                 type="button"
                 onClick={() => setAccent('us')}
                 className={`rounded-full px-2.5 py-1 font-medium transition ${
-                  accent === 'us' ? 'bg-[#ff5a4e] text-white' : 'text-ink-600'
+                  accent === 'us' ? 'bg-brand-600 text-white' : 'text-ink-600'
                 }`}
               >
                 美音 US
@@ -939,7 +939,7 @@ export function CorpusPracticePage() {
                 <select
                   value={repeats}
                   onChange={(e) => setRepeats(Number(e.target.value))}
-                  className="rounded-lg border border-ink-400/25 bg-white px-2 py-1 text-xs font-medium text-ink-800 focus:border-[#ff5a4e] focus:outline-none"
+                  className="rounded-lg border border-ink-400/25 bg-white px-2 py-1 text-xs font-medium text-ink-800 focus:border-brand-600 focus:outline-none"
                 >
                   {REPEAT_OPTIONS.map((n) => (
                     <option key={n} value={n}>
@@ -956,7 +956,7 @@ export function CorpusPracticePage() {
               <select
                 value={speed}
                 onChange={(e) => setSpeed(Number(e.target.value))}
-                className="rounded-lg border border-ink-400/25 bg-white px-2 py-1 text-xs font-medium text-ink-800 focus:border-[#ff5a4e] focus:outline-none"
+                className="rounded-lg border border-ink-400/25 bg-white px-2 py-1 text-xs font-medium text-ink-800 focus:border-brand-600 focus:outline-none"
               >
                 {SPEED_OPTIONS.map((r) => (
                   <option key={r} value={r}>
@@ -976,7 +976,7 @@ export function CorpusPracticePage() {
                 step={0.05}
                 value={volume}
                 onChange={(e) => setVolume(Number(e.target.value))}
-                className="w-20 accent-[#ff5a4e]"
+                className="w-20 accent-brand-600"
               />
             </label>
 
@@ -987,7 +987,7 @@ export function CorpusPracticePage() {
                 <select
                   value={intervalOpt}
                   onChange={(e) => setIntervalOpt(e.target.value as CorpusIntervalOption)}
-                  className="rounded-lg border border-ink-400/25 bg-white px-2.5 py-1 text-xs font-medium text-ink-800 focus:border-[#ff5a4e] focus:outline-none"
+                  className="rounded-lg border border-ink-400/25 bg-white px-2.5 py-1 text-xs font-medium text-ink-800 focus:border-brand-600 focus:outline-none"
                 >
                   <option value="auto">根据单词长度调整（推荐）</option>
                   <option value="3">3s</option>
@@ -1003,7 +1003,7 @@ export function CorpusPracticePage() {
           <button
             type="button"
             onClick={() => setRulesOpen(true)}
-            className="text-ink-500 hover:text-[#ff5a4e]"
+            className="text-ink-500 hover:text-brand-600"
           >
             📝 了解书写规范
           </button>
@@ -1027,7 +1027,7 @@ export function CorpusPracticePage() {
       >
         {/* Pause Overlay */}
         {paused && (
-          <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#232634]/75 backdrop-blur-xs">
+          <div className="fixed inset-0 z-40 flex items-center justify-center bg-obsidian/75 backdrop-blur-xs">
             <div className="rounded-2xl bg-white p-8 text-center shadow-2xl">
               <div className="text-3xl">⏸</div>
               <h2 className="mt-2 text-lg font-bold text-ink-900">测试已暂停</h2>
@@ -1035,7 +1035,7 @@ export function CorpusPracticePage() {
               <button
                 type="button"
                 onClick={() => setPaused(false)}
-                className="mt-5 rounded-full bg-[#ff5a4e] px-7 py-2.5 text-xs font-bold text-white hover:bg-[#e84b40]"
+                className="mt-5 rounded-full bg-brand-600 px-7 py-2.5 text-xs font-bold text-white hover:bg-brand-500"
               >
                 ▶ 继续听写测试
               </button>
@@ -1046,7 +1046,7 @@ export function CorpusPracticePage() {
         {/* Pre-Start Ready Screen for Ch.1 Test Mode */}
         {questionMode === 'ch1_dictation' && mode === 'test' && !started && (
           <div className="w-full max-w-xl rounded-3xl border border-ink-400/15 bg-white p-8 text-center shadow-sm">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#fff5f4] text-3xl text-[#ff5a4e]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-3xl text-brand-600">
               🎧
             </div>
             <h1 className="mt-4 text-xl font-extrabold text-ink-900">
@@ -1066,7 +1066,7 @@ export function CorpusPracticePage() {
             <button
               type="button"
               onClick={() => setStarted(true)}
-              className="mt-6 rounded-full bg-[#ff5a4e] px-10 py-3 text-sm font-bold text-white shadow-md hover:bg-[#e84b40]"
+              className="mt-6 rounded-full bg-brand-600 px-10 py-3 text-sm font-bold text-white shadow-md hover:bg-brand-500"
             >
               点击开始播放并听写 ›
             </button>
@@ -1095,8 +1095,8 @@ export function CorpusPracticePage() {
                   }}
                   className={`flex h-20 w-20 items-center justify-center rounded-full text-3xl transition ${
                     isPlaying
-                      ? 'scale-105 bg-[#ff5a4e] text-white shadow-lg ring-8 ring-[#ff5a4e]/20'
-                      : 'bg-[#fff5f4] text-[#ff5a4e] hover:bg-[#ff5a4e] hover:text-white'
+                      ? 'scale-105 bg-brand-600 text-white shadow-lg ring-8 ring-brand-600/20'
+                      : 'bg-brand-50 text-brand-600 hover:bg-brand-600 hover:text-white'
                   }`}
                   title="点击播放发音 (Tab)"
                 >
@@ -1111,7 +1111,7 @@ export function CorpusPracticePage() {
                   <div className="mt-4 flex items-center gap-2 text-xs">
                     {wordCountdown !== null ? (
                       <>
-                        <span className="rounded-full bg-[#fff5f4] px-3 py-1 font-mono font-bold text-[#ff5a4e]">
+                        <span className="rounded-full bg-brand-50 px-3 py-1 font-mono font-bold text-brand-600">
                           ⏳ 剩余 {wordCountdown}s 自动下一词
                         </span>
                         <span className="text-ink-400">（按 Enter 立即切词）</span>
@@ -1137,7 +1137,7 @@ export function CorpusPracticePage() {
                   autoCorrect="off"
                   autoCapitalize="off"
                   spellCheck={false}
-                  className="w-full border-b-2 border-ink-400/35 bg-transparent pb-3 text-center font-mono text-3xl font-bold tracking-wide text-ink-900 placeholder:text-xl placeholder:font-normal placeholder:text-ink-300 focus:border-[#ff5a4e] focus:outline-none sm:text-4xl"
+                  className="w-full border-b-2 border-ink-400/35 bg-transparent pb-3 text-center font-mono text-3xl font-bold tracking-wide text-ink-900 placeholder:text-xl placeholder:font-normal placeholder:text-ink-300 focus:border-brand-600 focus:outline-none sm:text-4xl"
                 />
 
                 {/* Action buttons */}
@@ -1155,7 +1155,7 @@ export function CorpusPracticePage() {
                       <button
                         type="button"
                         onClick={handleCheckLearnSpelling}
-                        className="rounded-full bg-[#ff5a4e] px-8 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#e84b40]"
+                        className="rounded-full bg-brand-600 px-8 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-brand-500"
                       >
                         {feedback ? '下一词 (Enter) ›' : inputValue.trim() ? '核对拼写 (Enter)' : '不会 / 看答案 (Enter)'}
                       </button>
@@ -1164,7 +1164,7 @@ export function CorpusPracticePage() {
                     <button
                       type="button"
                       onClick={() => commitTestDictationWord(inputValue)}
-                      className="rounded-full bg-[#232634] px-8 py-2.5 text-sm font-bold text-white hover:bg-[#ff5a4e]"
+                      className="rounded-full bg-obsidian px-8 py-2.5 text-sm font-bold text-white hover:bg-brand-600"
                     >
                       下一词 (Enter) ›
                     </button>
@@ -1261,8 +1261,8 @@ export function CorpusPracticePage() {
                 onClick={() => playWord(currentWord, 1)}
                 className={`flex h-20 w-20 items-center justify-center rounded-full text-3xl transition ${
                   isPlaying
-                    ? 'scale-105 bg-[#ff5a4e] text-white shadow-lg ring-8 ring-[#ff5a4e]/20'
-                    : 'bg-[#fff5f4] text-[#ff5a4e] hover:bg-[#ff5a4e] hover:text-white'
+                    ? 'scale-105 bg-brand-600 text-white shadow-lg ring-8 ring-brand-600/20'
+                    : 'bg-brand-50 text-brand-600 hover:bg-brand-600 hover:text-white'
                 }`}
               >
                 🔊
@@ -1278,7 +1278,7 @@ export function CorpusPracticePage() {
 
               {currentWord.extra_json?.prompt_en && (
                 <div className="mt-3 text-base font-bold text-ink-900">
-                  题干线索：<span className="text-[#ff5a4e]">{currentWord.extra_json.prompt_en}</span>
+                  题干线索：<span className="text-brand-600">{currentWord.extra_json.prompt_en}</span>
                 </div>
               )}
             </div>
@@ -1300,7 +1300,7 @@ export function CorpusPracticePage() {
                         ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
                         : isWrongSelected
                           ? 'border-rose-400 bg-rose-50 text-rose-900'
-                          : 'border-ink-400/20 bg-slate-50/50 text-ink-800 hover:border-[#ff5a4e] hover:bg-[#fff5f4]'
+                          : 'border-ink-400/20 bg-slate-50/50 text-ink-800 hover:border-brand-600 hover:bg-brand-50'
                     }`}
                   >
                     <span
@@ -1327,7 +1327,7 @@ export function CorpusPracticePage() {
                 <button
                   type="button"
                   onClick={() => handleSelectChoice(null)}
-                  className="rounded-full border border-ink-400/25 px-5 py-1.5 text-xs font-medium text-ink-500 hover:border-[#ff5a4e] hover:text-[#ff5a4e]"
+                  className="rounded-full border border-ink-400/25 px-5 py-1.5 text-xs font-medium text-ink-500 hover:border-brand-600 hover:text-brand-600"
                 >
                   不熟悉，看答案
                 </button>
@@ -1347,7 +1347,7 @@ export function CorpusPracticePage() {
                   <button
                     type="button"
                     onClick={() => advanceToNextWord()}
-                    className="rounded-full bg-[#232634] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#ff5a4e]"
+                    className="rounded-full bg-obsidian px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
                   >
                     下一题 (Enter) ›
                   </button>
@@ -1371,7 +1371,7 @@ export function CorpusPracticePage() {
           <div className="w-full max-w-2xl rounded-3xl border border-ink-400/15 bg-white p-7 shadow-sm sm:p-10">
             <div className="flex flex-col items-center text-center">
               {currentWord.extra_json?.scene && (
-                <span className="mb-3 rounded-full bg-sky-50 px-3 py-0.5 text-[11px] font-semibold text-sky-700">
+                <span className="mb-3 rounded-full bg-brand-50 px-3 py-0.5 text-[11px] font-semibold text-brand-700">
                   {currentWord.extra_json.scene}
                 </span>
               )}
@@ -1380,8 +1380,8 @@ export function CorpusPracticePage() {
                 onClick={() => playWord(currentWord, 1)}
                 className={`flex h-20 w-20 items-center justify-center rounded-full text-3xl transition ${
                   isPlaying
-                    ? 'scale-105 bg-[#ff5a4e] text-white shadow-lg ring-8 ring-[#ff5a4e]/20'
-                    : 'bg-[#fff5f4] text-[#ff5a4e] hover:bg-[#ff5a4e] hover:text-white'
+                    ? 'scale-105 bg-brand-600 text-white shadow-lg ring-8 ring-brand-600/20'
+                    : 'bg-brand-50 text-brand-600 hover:bg-brand-600 hover:text-white'
                 }`}
               >
                 🔊
@@ -1425,7 +1425,7 @@ export function CorpusPracticePage() {
                         ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
                         : isWrongSelected
                           ? 'border-rose-400 bg-rose-50 text-rose-900'
-                          : 'border-ink-400/20 bg-slate-50/50 text-ink-800 hover:border-[#ff5a4e] hover:bg-[#fff5f4]'
+                          : 'border-ink-400/20 bg-slate-50/50 text-ink-800 hover:border-brand-600 hover:bg-brand-50'
                     }`}
                   >
                     <span
@@ -1450,7 +1450,7 @@ export function CorpusPracticePage() {
                 <button
                   type="button"
                   onClick={() => handleSelectChoice(null)}
-                  className="rounded-full border border-ink-400/25 px-5 py-1.5 text-xs font-medium text-ink-500 hover:border-[#ff5a4e] hover:text-[#ff5a4e]"
+                  className="rounded-full border border-ink-400/25 px-5 py-1.5 text-xs font-medium text-ink-500 hover:border-brand-600 hover:text-brand-600"
                 >
                   不熟悉，看答案
                 </button>
@@ -1470,7 +1470,7 @@ export function CorpusPracticePage() {
                   <button
                     type="button"
                     onClick={() => advanceToNextWord()}
-                    className="rounded-full bg-[#232634] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#ff5a4e]"
+                    className="rounded-full bg-obsidian px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
                   >
                     下一题 (Enter) ›
                   </button>
@@ -1543,7 +1543,7 @@ export function CorpusPracticePage() {
                   saveRecord: mode === 'test',
                 })
               }
-              className="rounded-full bg-[#ff5a4e] px-5 py-1.5 text-xs font-semibold text-white hover:bg-[#e84b40]"
+              className="rounded-full bg-brand-600 px-5 py-1.5 text-xs font-semibold text-white hover:bg-brand-500"
             >
               {submitting ? '保存中...' : '保存并查看总结'}
             </button>

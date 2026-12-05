@@ -197,18 +197,18 @@ export function TeacherModule({ institutionId, onToast, onDataMutated }: Teacher
   return (
     <div data-testid="teacher-module">
       <div className="ia-kpi-grid" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
-        <KpiCard label="教师总数" value={teachers.length} sub={`启用中 ${activeCount} 人`} accentColor="#2D5CEC" />
+        <KpiCard label="教师总数" value={teachers.length} sub={`启用中 ${activeCount} 人`} accentColor="#0071e3" />
         <KpiCard
           label="可授权教师"
           value={teachers.filter((t) => t.permissions.can_authorize).length}
           sub="拥有学员授权权限"
-          accentColor="#1A9D6D"
+          accentColor="#1a7f37"
         />
         <KpiCard
           label="套题管理权限"
           value={teachers.filter((t) => t.permissions.can_manage_papers).length}
           sub="可自定义组卷与发布模考"
-          accentColor="#D4940A"
+          accentColor="#b45309"
         />
       </div>
 

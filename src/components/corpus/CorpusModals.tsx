@@ -86,13 +86,13 @@ export function PreTestScopeModal({ open, book, onClose, onStart }: PreTestScope
                   }}
                   className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition ${
                     selected
-                      ? 'border-[#ff5a4e] bg-[#fff5f4]'
-                      : 'border-ink-400/20 bg-white hover:border-ink-400/40'
+                      ? 'border-brand-600 bg-brand-50'
+                      : 'border-hairline/80 bg-white hover:border-ink-400/50'
                   } ${opt.disabled ? 'cursor-not-allowed opacity-50' : ''}`}
                 >
                   <span
                     className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                      selected ? 'border-[#ff5a4e] bg-[#ff5a4e]' : 'border-ink-400/40'
+                      selected ? 'border-brand-600 bg-brand-600' : 'border-hairline'
                     }`}
                   >
                     {selected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
@@ -117,8 +117,8 @@ export function PreTestScopeModal({ open, book, onClose, onStart }: PreTestScope
                 onClick={() => setLimit(b.value)}
                 className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                   limit === b.value
-                    ? 'bg-[#232634] text-white'
-                    : 'border border-ink-400/20 bg-white text-ink-700 hover:bg-slate-50'
+                    ? 'bg-obsidian text-white'
+                    : 'border border-hairline/80 bg-white text-ink-700 hover:bg-surface-alt'
                 }`}
               >
                 {b.label}
@@ -146,8 +146,8 @@ export function PreTestScopeModal({ open, book, onClose, onStart }: PreTestScope
                 onClick={() => setInterval(val)}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                   interval === val
-                    ? 'bg-[#ff5a4e] text-white'
-                    : 'border border-ink-400/20 bg-white text-ink-600 hover:bg-slate-50'
+                    ? 'bg-brand-600 text-white'
+                    : 'border border-hairline/80 bg-white text-ink-600 hover:bg-surface-alt'
                 }`}
               >
                 {label}
@@ -156,18 +156,18 @@ export function PreTestScopeModal({ open, book, onClose, onStart }: PreTestScope
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-ink-400/15 pt-4">
+        <div className="flex items-center justify-end gap-2 border-t border-hairline/70 pt-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-ink-400/30 px-4 py-1.5 text-xs font-medium text-ink-600 hover:bg-slate-50"
+            className="rounded-full border border-hairline px-4 py-1.5 text-xs font-medium text-ink-700 hover:bg-surface-alt"
           >
             取消
           </button>
           <button
             type="button"
             onClick={() => onStart({ scope, limit, interval })}
-            className="rounded-full bg-[#ff5a4e] px-5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#e84b40]"
+            className="apple-pill-primary px-5 py-2 text-xs font-medium"
           >
             进入听写测试 ›
           </button>
@@ -258,7 +258,7 @@ export function TestRecordsModal({
               onClose()
               onStartTest(book.id)
             }}
-            className="mt-4 rounded-full bg-[#ff5a4e] px-5 py-2 text-xs font-semibold text-white hover:bg-[#e84b40]"
+            className="apple-pill-primary mt-4 px-5 py-2 text-xs font-medium"
           >
             立即开始首次测试
           </button>
@@ -280,14 +280,14 @@ export function TestRecordsModal({
                   onClick={() => setSelectedIdx(idx)}
                   className={`w-full rounded-xl border p-2.5 text-left transition ${
                     active
-                      ? 'border-[#ff5a4e] bg-[#fff5f4]'
-                      : 'border-ink-400/15 bg-white hover:border-ink-400/35'
+                      ? 'border-brand-600 bg-brand-50'
+                      : 'border-hairline/80 bg-white hover:border-ink-400/50'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-ink-900">
+                    <span className="text-xs font-semibold text-ink-900">
                       正确率{' '}
-                      <span className={rec.accuracy >= book.targetAccuracy ? 'text-emerald-600' : 'text-[#ff5a4e]'}>
+                      <span className={rec.accuracy >= book.targetAccuracy ? 'text-emerald-700' : 'text-rose-600'}>
                         {rec.accuracy}%
                       </span>
                     </span>
@@ -309,7 +309,7 @@ export function TestRecordsModal({
 
           {activeRecord && (
             <div className="min-w-0">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3.5">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-alt p-3.5">
                 <div className="flex items-center gap-4">
                   <CircularAccuracyRing
                     accuracy={activeRecord.accuracy}
@@ -332,19 +332,19 @@ export function TestRecordsModal({
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <label className="flex cursor-pointer items-center gap-1.5 rounded-full border border-ink-400/20 bg-white px-3 py-1 text-xs text-ink-700">
+                  <label className="flex cursor-pointer items-center gap-1.5 rounded-full border border-hairline bg-white px-3 py-1 text-xs text-ink-700">
                     <input
                       type="checkbox"
                       checked={onlyWrong}
                       onChange={(e) => setOnlyWrong(e.target.checked)}
-                      className="accent-[#ff5a4e]"
+                      className="accent-brand-600"
                     />
                     仅看错词 ({activeRecord.word_count - activeRecord.correct_count})
                   </label>
                   <button
                     type="button"
                     onClick={handleExportCsv}
-                    className="rounded-full border border-[#232634] bg-[#232634] px-3 py-1 text-xs font-medium text-white hover:bg-black"
+                    className="rounded-full bg-obsidian px-3.5 py-1 text-xs font-medium text-white transition hover:bg-ink-800"
                   >
                     导出 CSV
                   </button>
@@ -356,7 +356,7 @@ export function TestRecordsModal({
                   <div className="py-10 text-center text-xs text-emerald-600">本轮没有错词，表现超棒！</div>
                 ) : (
                   <table className="w-full text-left text-xs">
-                    <thead className="sticky top-0 border-b border-ink-400/15 bg-slate-50 text-[11px] text-ink-400">
+                    <thead className="sticky top-0 border-b border-hairline/70 bg-surface-alt text-[11px] text-ink-500">
                       <tr>
                         <th className="px-3 py-2">标准词条</th>
                         <th className="px-3 py-2">你的作答</th>
@@ -377,7 +377,7 @@ export function TestRecordsModal({
                                   accent: 'uk',
                                 })
                               }
-                              className="font-bold text-ink-900 hover:text-[#ff5a4e]"
+                              className="font-semibold text-ink-900 hover:text-brand-600"
                             >
                               🔊 {it.expected_answer || it.word}
                             </button>
@@ -433,7 +433,7 @@ export function WritingRulesModal({ open, onClose }: WritingRulesModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full bg-[#232634] px-5 py-1.5 text-xs font-semibold text-white hover:bg-black"
+            className="rounded-full bg-obsidian px-5 py-1.5 text-xs font-medium text-white transition hover:bg-ink-800"
           >
             我已了解
           </button>
@@ -484,10 +484,10 @@ export function TargetBandModal({ open, currentBand, onClose, onSave }: TargetBa
                 key={val}
                 type="button"
                 onClick={() => setBand(val)}
-                className={`rounded-xl border py-2.5 text-sm font-bold transition ${
+                className={`rounded-xl border py-2.5 text-sm font-semibold transition ${
                   active
-                    ? 'border-[#ff5a4e] bg-[#fff5f4] text-[#ff5a4e]'
-                    : 'border-ink-400/20 bg-white text-ink-700 hover:border-ink-400/40'
+                    ? 'border-brand-600 bg-brand-50 text-brand-700'
+                    : 'border-hairline/80 bg-white text-ink-700 hover:border-ink-400/50'
                 }`}
               >
                 {val.toFixed(1)} 分
@@ -495,7 +495,7 @@ export function TargetBandModal({ open, currentBand, onClose, onSave }: TargetBa
             )
           })}
         </div>
-        <div className="rounded-xl bg-slate-50 p-3 text-xs text-ink-600">
+        <div className="rounded-xl bg-surface-alt p-3 text-xs text-ink-600">
           {band <= 6.5
             ? '推荐策略：先刷《基础答案词》+《高频答案词》（目标 95%）+ 单复数/数字专项，稳拿 Part 1 & Part 4 填空分。'
             : '推荐策略：快速测完《高频答案词》（达标 95%）后，重点攻克《进阶答案词》《短语答案词》与 Chapter 2 同义替换训练。'}
@@ -512,7 +512,7 @@ export function TargetBandModal({ open, currentBand, onClose, onSave }: TargetBa
             type="button"
             disabled={saving}
             onClick={handleSubmit}
-            className="rounded-full bg-[#ff5a4e] px-5 py-1.5 text-xs font-semibold text-white hover:bg-[#e84b40] disabled:opacity-50"
+            className="apple-pill-primary px-5 py-1.5 text-xs font-medium disabled:opacity-50"
           >
             {saving ? '保存中...' : '保存目标分'}
           </button>
@@ -536,7 +536,7 @@ export function StudyGuideModal({ open, onClose, steps = STUDY_GUIDE_STEPS }: St
   return (
     <Modal open={open} onClose={onClose} title="高效刷词指南" widthClass="max-w-md">
       <div>
-        <p className="mb-1 text-xs font-semibold text-[#ff5a4e]">
+        <p className="mb-1 text-xs font-semibold text-brand-600">
           第 {cur.step} / {list.length} 步
         </p>
         <h4 className="mb-2 text-sm font-bold text-ink-900">{cur.title}</h4>
@@ -547,7 +547,7 @@ export function StudyGuideModal({ open, onClose, steps = STUDY_GUIDE_STEPS }: St
               <span
                 key={s.step}
                 className={`h-1.5 rounded-full transition-all ${
-                  idx === guideStep ? 'w-5 bg-[#ff5a4e]' : 'w-1.5 bg-slate-200'
+                  idx === guideStep ? 'w-5 bg-brand-600' : 'w-1.5 bg-hairline'
                 }`}
               />
             ))}
@@ -556,7 +556,7 @@ export function StudyGuideModal({ open, onClose, steps = STUDY_GUIDE_STEPS }: St
             <button
               type="button"
               onClick={() => setGuideStep((s) => s + 1)}
-              className="rounded-full bg-[#ff5a4e] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#e84b40]"
+              className="apple-pill-primary px-4 py-1.5 text-xs font-medium"
             >
               下一步
             </button>
@@ -567,7 +567,7 @@ export function StudyGuideModal({ open, onClose, steps = STUDY_GUIDE_STEPS }: St
                 onClose()
                 setGuideStep(0)
               }}
-              className="rounded-full bg-[#232634] px-4 py-1.5 text-xs font-semibold text-white hover:bg-black"
+              className="rounded-full bg-obsidian px-4 py-1.5 text-xs font-medium text-white transition hover:bg-ink-800"
             >
               开始刷词
             </button>

@@ -109,27 +109,27 @@ export function ListeningTrainingPage() {
       <CorpusSubNav active="listening-training" />
 
       {/* Top Hero Summary Banner */}
-      <div className="mb-6 overflow-hidden rounded-3xl bg-[#232634] p-6 text-white shadow-md">
+      <div className="mb-6 overflow-hidden rounded-3xl bg-obsidian p-6 text-white shadow-[0_12px_36px_rgba(0,0,0,0.08)]">
         <div className="flex flex-wrap items-center justify-between gap-5">
           <div className="max-w-2xl space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#ff5a4e] px-3 py-0.5 text-[11px] font-bold text-white">
+              <span className="rounded-full bg-brand-600 px-3 py-0.5 text-[11px] font-semibold text-white">
                 刘夏来雅思语料库 · 审题专项
               </span>
-              <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-slate-200">
+              <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-white/80">
                 4 大题型 · 9 大核心模块 · {totalQuestions || 60} 道精选审题真题
               </span>
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight">雅思听力审题训练</h1>
-            <p className="text-xs leading-relaxed text-slate-300">
+            <h1 className="text-2xl font-semibold tracking-[-0.02em]">雅思听力审题训练</h1>
+            <p className="text-xs leading-relaxed text-white/75">
               刷完听力语料库 C1 / C2 仍听丢答案？在放音前练出「答案词预判、考点识别、同义替换预演、地图方位转文字」四大考场审题硬实力，彻底告别听音慢半拍！
             </p>
           </div>
 
           <div className="flex items-center gap-4">
             <div className="rounded-2xl bg-white/10 px-5 py-3 text-center">
-              <div className="text-2xl font-extrabold text-[#ff8b82]">{progressPercent}%</div>
-              <div className="mt-0.5 text-[11px] text-slate-300">
+              <div className="text-2xl font-semibold text-[#2997ff]">{progressPercent}%</div>
+              <div className="mt-0.5 text-[11px] text-white/75">
                 已掌握 {masteredQuestions} / {totalQuestions} 题
                 {learningQuestions > 0 ? ` · 学习中 ${learningQuestions}` : ''}
               </div>
@@ -137,7 +137,7 @@ export function ListeningTrainingPage() {
             <button
               type="button"
               onClick={() => setTipsOpen(true)}
-              className="rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20"
+              className="rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-medium text-white transition hover:bg-white/20"
             >
               💡 审题与填空题技巧指南
             </button>
@@ -161,7 +161,7 @@ export function ListeningTrainingPage() {
           return (
             <section
               key={group.id}
-              className="overflow-hidden rounded-3xl border border-ink-400/15 bg-surface shadow-xs"
+              className="overflow-hidden rounded-3xl border border-hairline/80 bg-surface shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
             >
               {/* Collapsible Header */}
               <div
@@ -174,14 +174,14 @@ export function ListeningTrainingPage() {
                     toggleGroup(group.id)
                   }
                 }}
-                className="flex cursor-pointer items-start justify-between gap-4 border-b border-ink-400/10 bg-gradient-to-r from-slate-50/90 to-white px-6 py-5 transition hover:bg-slate-50"
+                className="flex cursor-pointer items-start justify-between gap-4 border-b border-hairline/60 bg-surface-alt/65 px-6 py-5 transition hover:bg-surface-alt"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="mt-1 h-6 w-1.5 shrink-0 rounded-full bg-[#ff5a4e]" />
+                  <div className="mt-1 h-6 w-1 shrink-0 rounded-full bg-brand-600" />
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <h2 className="text-lg font-extrabold text-ink-900">{group.title}</h2>
-                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-ink-600">
+                      <h2 className="text-lg font-semibold tracking-[-0.015em] text-ink-900">{group.title}</h2>
+                      <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-600 ring-1 ring-hairline/70">
                         {group.modules.length} 个训练模块 · 已掌握 {groupMastered}/{groupTotal} 题
                       </span>
                       {group.id === 'fill-blank' && (
@@ -191,7 +191,7 @@ export function ListeningTrainingPage() {
                             e.stopPropagation()
                             setTipsOpen(true)
                           }}
-                          className="rounded-full bg-[#fff1f0] px-2.5 py-0.5 text-[11px] font-semibold text-[#ff5a4e] hover:bg-[#ff5a4e] hover:text-white"
+                          className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-medium text-brand-700 transition hover:bg-brand-600 hover:text-white"
                         >
                           ? 填空题做题技巧指南
                         </button>
@@ -214,7 +214,7 @@ export function ListeningTrainingPage() {
 
               {/* Module Rows */}
               {isExpanded && (
-                <div className="divide-y divide-ink-400/10">
+                <div className="divide-y divide-hairline/60">
                   {group.modules.map((mod) => {
                     const isMust = mod.priorityTag === '必练'
                     const completedAll = mod.totalCount > 0 && mod.masteredCount >= mod.totalCount
@@ -223,27 +223,27 @@ export function ListeningTrainingPage() {
                     return (
                       <div
                         key={mod.id}
-                        className="flex flex-wrap items-center justify-between gap-4 px-6 py-5 transition hover:bg-slate-50/60"
+                        className="flex flex-wrap items-center justify-between gap-4 px-6 py-5 transition hover:bg-surface-alt/55"
                       >
                         <div className="min-w-[260px] flex-1 space-y-2">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="text-base font-extrabold text-ink-900">{mod.title}</h3>
+                            <h3 className="text-base font-semibold text-ink-900">{mod.title}</h3>
                             {mod.bandTag && (
-                              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-ink-600">
+                              <span className="rounded-full bg-surface-alt px-2.5 py-0.5 text-[11px] font-medium text-ink-600">
                                 {mod.bandTag}
                               </span>
                             )}
                             <span
-                              className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                                 isMust
-                                  ? 'bg-[#ff5a4e] text-white'
-                                  : 'bg-sky-50 text-sky-700 ring-1 ring-sky-200'
+                                  ? 'bg-brand-600 text-white'
+                                  : 'bg-brand-50 text-brand-700 ring-1 ring-brand-200'
                               }`}
                             >
                               {mod.priorityTag}
                             </span>
                             {mod.myAccuracy !== null && mod.myAccuracy !== undefined && (
-                              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
                                 最近正确率 {mod.myAccuracy}%
                               </span>
                             )}
@@ -253,14 +253,14 @@ export function ListeningTrainingPage() {
 
                           {/* Progress bar */}
                           <div className="max-w-xl">
-                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-alt">
                               <div
                                 className={`h-full rounded-full transition-all duration-300 ${
                                   completedAll
-                                    ? 'bg-emerald-500'
+                                    ? 'bg-emerald-600'
                                     : isMust
-                                      ? 'bg-[#ff5a4e]'
-                                      : 'bg-sky-500'
+                                      ? 'bg-brand-600'
+                                      : 'bg-brand-400'
                                 }`}
                                 style={{ width: `${mod.progressPercent}%` }}
                               />
@@ -278,7 +278,7 @@ export function ListeningTrainingPage() {
                               <button
                                 type="button"
                                 onClick={() => openRecords(mod)}
-                                className="font-semibold text-[#ff5a4e] hover:underline"
+                                className="font-medium text-brand-600 hover:underline"
                               >
                                 查看练习记录 {mod.recentRecordCount ? `(${mod.recentRecordCount})` : ''} ›
                               </button>
@@ -297,9 +297,9 @@ export function ListeningTrainingPage() {
                         </div>
 
                         <div className="flex shrink-0 flex-wrap items-center gap-3">
-                          <div className="rounded-xl bg-slate-50 px-3 py-1.5 text-xs text-ink-600">
+                          <div className="rounded-xl bg-surface-alt px-3 py-1.5 text-xs text-ink-600">
                             今日建议复习{' '}
-                            <strong className="text-sm font-extrabold text-[#ff5a4e]">
+                            <strong className="text-sm font-semibold text-brand-600">
                               {mod.todayReviewCount}
                             </strong>{' '}
                             题
@@ -308,18 +308,14 @@ export function ListeningTrainingPage() {
                           <button
                             type="button"
                             onClick={() => launchModule(mod, 'learn', 'resume')}
-                            className={`rounded-full px-5 py-2 text-xs font-bold text-white shadow-2xs transition ${
-                              isMust
-                                ? 'bg-[#ff5a4e] hover:bg-[#e84b40]'
-                                : 'bg-sky-600 hover:bg-sky-700'
-                            }`}
+                            className="apple-pill-primary px-5 py-2 text-xs font-medium"
                           >
                             开始学习
                           </button>
                           <button
                             type="button"
                             onClick={() => launchModule(mod, 'exam', 'all')}
-                            className="rounded-full bg-[#232634] px-4 py-2 text-xs font-bold text-white hover:bg-[#11131a]"
+                            className="apple-pill-outline px-4 py-2 text-xs font-medium"
                           >
                             计时审题测试
                           </button>
@@ -343,8 +339,8 @@ export function ListeningTrainingPage() {
       >
         <div className="space-y-3">
           {tipsGuide.map((item) => (
-            <div key={item.step} className="rounded-2xl border border-ink-400/15 bg-slate-50/70 p-4">
-              <div className="text-sm font-bold text-ink-900">{item.title}</div>
+            <div key={item.step} className="rounded-2xl border border-hairline/80 bg-surface-alt/70 p-4">
+              <div className="text-sm font-semibold text-ink-900">{item.title}</div>
               <p className="mt-1 text-xs leading-relaxed text-ink-600">{item.body}</p>
             </div>
           ))}
@@ -370,7 +366,7 @@ export function ListeningTrainingPage() {
             {recordsList.map((rec) => (
               <div
                 key={rec.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink-400/15 bg-slate-50/70 p-4"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-hairline/80 bg-surface-alt/70 p-4"
               >
                 <div className="flex items-center gap-3.5">
                   <CircularAccuracyRing
@@ -381,7 +377,7 @@ export function ListeningTrainingPage() {
                   />
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-[#232634] px-2 py-0.5 text-[10px] font-bold text-white">
+                      <span className="rounded-full bg-obsidian px-2 py-0.5 text-[10px] font-semibold text-white">
                         {rec.mode === 'exam' ? '计时测试' : '学习结算'}
                       </span>
                       <span className="text-xs font-semibold text-ink-700">
@@ -403,7 +399,7 @@ export function ListeningTrainingPage() {
                       setRecordsModule(null)
                       launchModule(target, 'learn', 'review')
                     }}
-                    className="rounded-full border border-[#ff5a4e]/35 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#ff5a4e] hover:bg-[#ff5a4e] hover:text-white"
+                    className="apple-pill-outline px-3.5 py-1.5 text-xs font-medium"
                   >
                     去复盘错题 ›
                   </button>
@@ -429,7 +425,7 @@ export function ListeningTrainingPage() {
             <button
               type="button"
               onClick={() => setClearTarget(null)}
-              className="rounded-full border border-ink-400/20 px-4 py-2 text-xs font-semibold text-ink-600"
+              className="rounded-full border border-hairline px-4 py-2 text-xs font-medium text-ink-700 hover:bg-surface-alt"
             >
               取消
             </button>
@@ -437,7 +433,7 @@ export function ListeningTrainingPage() {
               type="button"
               disabled={clearing}
               onClick={handleConfirmClear}
-              className="rounded-full bg-[#ff5a4e] px-5 py-2 text-xs font-bold text-white hover:bg-[#e84b40] disabled:opacity-50"
+              className="rounded-full bg-rose-600 px-5 py-2 text-xs font-medium text-white transition hover:bg-rose-700 disabled:opacity-50"
             >
               {clearing ? '清空中…' : '确定清空'}
             </button>

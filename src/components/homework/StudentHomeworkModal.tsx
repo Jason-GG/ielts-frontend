@@ -63,7 +63,7 @@ export function StudentHomeworkModal({ open, onClose }: StudentHomeworkModalProp
               type="button"
               onClick={() => setFilter(tab.key)}
               className={`rounded-full px-3 py-1 transition ${
-                filter === tab.key ? 'bg-brand-600 text-white shadow-sm' : 'text-ink-600 hover:text-ink-900'
+                filter === tab.key ? 'bg-obsidian text-white shadow-xs' : 'text-ink-600 hover:text-ink-900'
               }`}
             >
               {tab.label}
@@ -74,7 +74,7 @@ export function StudentHomeworkModal({ open, onClose }: StudentHomeworkModalProp
       </div>
 
       {loading && <div className="py-10 text-center text-sm text-ink-400">正在加载老师布置的作业...</div>}
-      {error && <div className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">{error}</div>}
+      {error && <div className="rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-600">{error}</div>}
 
       {!loading && !error && filtered.length === 0 && (
         <div className="py-10 text-center text-sm text-ink-400">
@@ -90,7 +90,7 @@ export function StudentHomeworkModal({ open, onClose }: StudentHomeworkModalProp
             return (
               <div
                 key={`${item.homework_id}-${item.id}`}
-                className="rounded-xl border border-ink-400/15 bg-white p-4 shadow-xs transition hover:border-brand-300"
+                className="rounded-2xl border border-hairline/80 bg-white p-4 shadow-[0_2px_10px_rgba(0,0,0,0.025)] transition hover:border-brand-300"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
@@ -103,7 +103,7 @@ export function StudentHomeworkModal({ open, onClose }: StudentHomeworkModalProp
                           item.status === 'graded'
                             ? 'bg-emerald-50 text-emerald-700'
                             : item.status === 'submitted'
-                              ? 'bg-blue-50 text-blue-700'
+                              ? 'bg-brand-50 text-brand-700'
                               : 'bg-amber-50 text-amber-700'
                         }`}
                       >
@@ -142,10 +142,8 @@ export function StudentHomeworkModal({ open, onClose }: StudentHomeworkModalProp
                   <Link
                     to={launchUrl}
                     onClick={onClose}
-                    className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-                      isDone
-                        ? 'border border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100'
-                        : 'bg-brand-600 text-white hover:bg-brand-700'
+                    className={`shrink-0 px-4 py-1.5 text-xs font-medium ${
+                      isDone ? 'apple-pill-outline' : 'apple-pill-primary'
                     }`}
                   >
                     {isDone ? '再次练习' : '开始练习'}

@@ -1,59 +1,60 @@
 /* ==========================================================================
    Teacher & Institution Management Platform Styles
    Scoped under .inst-admin-layout & .inst-admin-gate to avoid student leakage.
-   Design tokens modeled on ieltspartner.com institutionAdmin design system.
+   Unified to the site-wide Apple-Inspired Minimalist Editorial Theme.
    ========================================================================== */
 
 .inst-admin-layout,
 .inst-admin-gate {
-  --primary: #2B66FF;
-  --primary-hover: #477BFF;
-  --primary-active: #1D4ED8;
-  --primary-bg: #EEF3FF;
-  --primary-light: #DCE7FF;
-  --primary-ring: rgba(43, 102, 255, 0.16);
-  --primary-subtle: #F5F8FF;
+  --primary: #0071e3;
+  --primary-hover: #0077ed;
+  --primary-active: #0066cc;
+  --primary-bg: #f0f7ff;
+  --primary-light: #e0f0ff;
+  --primary-ring: rgba(0, 113, 227, 0.16);
+  --primary-subtle: #f5faff;
 
-  --success: #1A9D6D;
-  --success-bg: #EDF9F3;
-  --warning: #D4940A;
-  --warning-bg: #FFF8E6;
-  --danger: #D94040;
-  --danger-bg: #FFF0F0;
-  --info: #5B6B8A;
-  --info-bg: #F0F2F5;
+  --success: #1a7f37;
+  --success-bg: #edf9f2;
+  --warning: #b45309;
+  --warning-bg: #fff8e6;
+  --danger: #d93025;
+  --danger-bg: #fef2f2;
+  --info: #6e6e73;
+  --info-bg: #f5f5f7;
 
-  --text-primary: #1A1D29;
-  --text-secondary: #5B6B8A;
-  --text-tertiary: #6E7A90;
-  --text-disabled: #C8CEDB;
-  --text-inverse: #FFFFFF;
+  --text-primary: #1d1d1f;
+  --text-secondary: #424245;
+  --text-tertiary: #6e6e73;
+  --text-disabled: #aeaeb2;
+  --text-inverse: #ffffff;
 
-  --border: #D8DEE8;
-  --border-light: #E8EDF4;
-  --border-lighter: #F0F3F8;
-  --bg-layout: #F4F6FA;
-  --bg-container: #FFFFFF;
-  --bg-hover: #F8F9FC;
-  --bg-sidebar: #FFFFFF;
-  --bg-sidebar-hover: #F3F6FD;
+  --border: #d2d2d7;
+  --border-light: #e8e8ed;
+  --border-lighter: #f0f0f5;
+  --bg-layout: #f5f5f7;
+  --bg-container: #ffffff;
+  --bg-hover: #f5f5f7;
+  --bg-sidebar: #ffffff;
+  --bg-sidebar-hover: #f5f5f7;
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 11px;
-  --radius-xl: 14px;
-  --radius-full: 999px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
 
-  --shadow-xs: 0 1px 2px rgba(26, 29, 41, 0.04);
-  --shadow-sm: 0 1px 3px rgba(26, 29, 41, 0.06), 0 1px 2px rgba(26, 29, 41, 0.04);
-  --shadow-md: 0 4px 12px rgba(26, 29, 41, 0.07), 0 2px 4px rgba(26, 29, 41, 0.04);
-  --shadow-lg: 0 12px 28px rgba(26, 29, 41, 0.12), 0 4px 8px rgba(26, 29, 41, 0.06);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.10);
 
-  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   font-size: 14px;
   color: var(--text-primary);
   background: var(--bg-layout);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 .inst-admin-layout {
@@ -215,7 +216,7 @@
   margin: 8px 10px 10px;
   padding: 12px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #EEF3FF 0%, #FFFFFF 100%);
+  background: var(--primary-bg);
   border: 1px solid var(--primary-light);
   box-shadow: var(--shadow-xs);
 }
@@ -284,7 +285,9 @@
 .inst-admin-layout .ia-topbar {
   height: 56px;
   flex-shrink: 0;
-  background: var(--bg-container);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--border-light);
   display: flex;
   align-items: center;
@@ -650,6 +653,7 @@
 .inst-admin-gate .ia-btn-primary {
   background: var(--primary);
   color: #fff;
+  border-radius: var(--radius-full);
 }
 
 .inst-admin-layout .ia-btn-primary:hover,
@@ -686,7 +690,7 @@
 }
 
 .inst-admin-layout .ia-btn-danger:hover {
-  background: #c53030;
+  background: #b91c1c;
 }
 
 .inst-admin-layout .ia-btn-link {
@@ -829,7 +833,7 @@
 .inst-admin-layout .ia-modal-mask {
   position: fixed;
   inset: 0;
-  background: rgba(26, 29, 41, 0.45);
+  background: rgba(29, 29, 31, 0.45);
   z-index: 400;
   display: flex;
   align-items: center;
@@ -899,7 +903,7 @@
 .inst-admin-layout .ia-drawer-mask {
   position: fixed;
   inset: 0;
-  background: rgba(26, 29, 41, 0.38);
+  background: rgba(29, 29, 31, 0.38);
   z-index: 380;
   display: flex;
   justify-content: flex-end;
@@ -961,17 +965,17 @@
 }
 
 .inst-admin-layout .ia-toast-success {
-  background: #1A9D6D;
+  background: var(--success);
   color: #fff;
 }
 
 .inst-admin-layout .ia-toast-error {
-  background: #D94040;
+  background: var(--danger);
   color: #fff;
 }
 
 .inst-admin-layout .ia-toast-info {
-  background: #2D5CEC;
+  background: #1d1d1f;
   color: #fff;
 }
 
@@ -982,7 +986,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at top left, #EEF3FF 0%, #F4F6FA 55%, #E8EEFC 100%);
+  background: var(--bg-layout);
 }
 
 /* ========== ieltspartner.com Parity Primitives ========== */
@@ -1108,7 +1112,7 @@
   height: 21px;
   border-radius: 999px;
   border: none;
-  background: #CBD3E1;
+  background: var(--border);
   cursor: pointer;
   transition: background 0.2s ease;
   padding: 0;
@@ -1244,20 +1248,20 @@
 }
 
 .inst-admin-layout .ia-pool-banner-card.shared {
-  background: linear-gradient(135deg, #EEF4FF 0%, #F7FAFF 100%);
-  border-color: #D0E0FF;
+  background: var(--primary-bg);
+  border-color: var(--primary-light);
 }
 
 .inst-admin-layout .ia-pool-banner-card.exclusive {
-  background: linear-gradient(135deg, #EAF9F2 0%, #F5FCF8 100%);
-  border-color: #C4EDD9;
+  background: var(--bg-container);
+  border-color: var(--border);
 }
 
 /* Collapsible Dashed Accordion (▼ 已过期批次) */
 .inst-admin-layout .ia-dashed-accordion {
   border: 1px dashed var(--border);
   border-radius: var(--radius-md);
-  background: #FAFBFD;
+  background: var(--bg-layout);
   overflow: hidden;
   margin-top: 12px;
 }
@@ -1393,8 +1397,8 @@
   gap: 8px;
   padding: 5px 10px;
   border-radius: var(--radius-md);
-  background: #F4F7FE;
-  border: 1px solid #DCE7FF;
+  background: var(--bg-layout);
+  border: 1px solid var(--border-light);
   min-width: 250px;
 }
 

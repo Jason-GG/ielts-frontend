@@ -193,12 +193,12 @@ export function KpiCard({
 export function ProgressBar({ percent, tone = 'primary' }: { percent: number; tone?: 'primary' | 'success' | 'warning' | 'danger' }) {
   const color =
     tone === 'success'
-      ? '#1A9D6D'
+      ? '#1a7f37'
       : tone === 'warning'
-        ? '#D4940A'
+        ? '#b45309'
         : tone === 'danger'
-          ? '#D94040'
-          : '#2B66FF'
+          ? '#d93025'
+          : '#0071e3'
   const clamped = Math.min(100, Math.max(0, percent))
   return (
     <div className="ia-progress-track">
@@ -207,7 +207,7 @@ export function ProgressBar({ percent, tone = 'primary' }: { percent: number; to
   )
 }
 
-const CHART_COLORS = ['#2B66FF', '#1A9D6D', '#F59E0B', '#EC4899', '#8B5CF6', '#06B6D4']
+const CHART_COLORS = ['#0071e3', '#1d1d1f', '#1a7f37', '#6e6e73', '#2997ff', '#b45309']
 
 export function TrendLineChart({
   title,
@@ -268,15 +268,15 @@ export function TrendLineChart({
               const y = yFor(tick)
               return (
                 <g key={tick}>
-                  <line x1={padL} y1={y} x2={width - padR} y2={y} stroke="#EEF2F7" strokeWidth="1" />
-                  <text x={padL - 6} y={y + 4} textAnchor="end" fontSize="10" fill="#8C97AB">
+                  <line x1={padL} y1={y} x2={width - padR} y2={y} stroke="#e8e8ed" strokeWidth="1" />
+                  <text x={padL - 6} y={y + 4} textAnchor="end" fontSize="10" fill="#86868b">
                     {tick}%
                   </text>
                 </g>
               )
             })}
             {weeks.map((wk, idx) => (
-              <text key={wk} x={xFor(idx)} y={height - 8} textAnchor="middle" fontSize="11" fill="#6E7A90">
+              <text key={wk} x={xFor(idx)} y={height - 8} textAnchor="middle" fontSize="11" fill="#6e6e73">
                 {t(wk)}
               </text>
             ))}

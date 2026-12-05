@@ -121,7 +121,7 @@ function InlineSpeakingAudioPlayer({ audioUrl }: { audioUrl?: string | null }) {
             audioRef.current.currentTime = (pct / 100) * duration
           }
         }}
-        style={{ width: 95, accentColor: '#2B66FF', cursor: 'pointer' }}
+        style={{ width: 95, accentColor: '#0071e3', cursor: 'pointer' }}
         aria-label="录音进度"
       />
       <button
@@ -787,8 +787,8 @@ export function RecordModule({ institutionId, onOpenStudentDetail, onToast }: Re
                                 padding: '2px 8px',
                                 borderRadius: 6,
                                 fontSize: 12,
-                                background: rec.source_type === 'jijing' ? '#FFF4E5' : '#EEF3FF',
-                                color: rec.source_type === 'jijing' ? '#B4690E' : '#2B66FF',
+                                background: rec.source_type === 'jijing' ? 'var(--warning-bg)' : 'var(--primary-bg)',
+                                color: rec.source_type === 'jijing' ? 'var(--warning)' : 'var(--primary)',
                                 fontWeight: 600,
                               }}
                             >
@@ -1101,7 +1101,7 @@ export function RecordModule({ institutionId, onOpenStudentDetail, onToast }: Re
                               marginTop: 6,
                               padding: '8px 10px',
                               borderRadius: 6,
-                              background: '#F4F7FE',
+                              background: 'var(--primary-bg)',
                               fontSize: 12,
                               color: 'var(--text-secondary)',
                             }}

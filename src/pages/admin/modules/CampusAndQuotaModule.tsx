@@ -368,24 +368,24 @@ export function CampusAndQuotaModule({
     return (
       <div data-testid="campus-module">
         <div className="ia-kpi-grid" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
-          <KpiCard label="合作机构总数" value={campuses.length} sub="多租户独立数据与白标" accentColor="#2B66FF" />
+          <KpiCard label="合作机构总数" value={campuses.length} sub="多租户独立数据与白标" accentColor="#0071e3" />
           <KpiCard
             label="启用中机构"
             value={campuses.filter((c) => c.status === 'active').length}
             sub="正常使用教学管理平台"
-            accentColor="#1A9D6D"
+            accentColor="#1a7f37"
           />
           <KpiCard
             label="总学员规模"
             value={campuses.reduce((s, c) => s + c.student_count, 0)}
             sub={`共 ${campuses.reduce((s, c) => s + c.teacher_count, 0)} 位授课教师`}
-            accentColor="#D4940A"
+            accentColor="#b45309"
           />
           <KpiCard
             label="全平台授权额度"
             value={`${campuses.reduce((s, c) => s + c.license_used, 0)} / ${campuses.reduce((s, c) => s + c.license_total, 0)}`}
             sub="已用 / 总授权席位"
-            accentColor="#5B6B8A"
+            accentColor="#6e6e73"
           />
         </div>
 
@@ -662,45 +662,45 @@ export function CampusAndQuotaModule({
         <div className="ia-pool-split-banner" data-testid="license-pool-split-banner">
           <div className="ia-pool-banner-card shared">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: 15, fontWeight: 700, color: '#1D4ED8' }}>🌐 {t('共享账号')}</span>
-              <span style={{ fontSize: 12, color: '#3B6FD8', fontWeight: 600 }}>
+              <span style={{ fontSize: 15, fontWeight: 700, color: '#0066cc' }}>🌐 {t('共享账号')}</span>
+              <span style={{ fontSize: 12, color: '#0071e3', fontWeight: 600 }}>
                 {t(`活跃批次 ${poolSummary.shared.active_batches} 个`)}
               </span>
             </div>
-            <div style={{ fontSize: 30, fontWeight: 800, color: '#1E3A8A', lineHeight: 1.1 }}>
+            <div style={{ fontSize: 30, fontWeight: 700, color: '#1d1d1f', lineHeight: 1.1 }}>
               {poolSummary.shared.total}
-              <span style={{ fontSize: 13, fontWeight: 500, color: '#4B6FA8', marginLeft: 6 }}>{t('总席位')}</span>
+              <span style={{ fontSize: 13, fontWeight: 500, color: '#6e6e73', marginLeft: 6 }}>{t('总席位')}</span>
             </div>
-            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#334E7B', marginTop: 2 }}>
+            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#424245', marginTop: 2 }}>
               <span>
-                {t('已授权')} <strong style={{ color: '#1D4ED8' }}>{poolSummary.shared.authorized}</strong>
+                {t('已授权')} <strong style={{ color: '#0071e3' }}>{poolSummary.shared.authorized}</strong>
               </span>
               <span>
-                {t('未授权')} <strong style={{ color: '#1A9D6D' }}>{poolSummary.shared.unauthorized}</strong>
+                {t('未授权')} <strong style={{ color: '#1a7f37' }}>{poolSummary.shared.unauthorized}</strong>
               </span>
               <span>
-                {t('未启用')} <strong style={{ color: '#6E7A90' }}>{poolSummary.shared.unactivated}</strong>
+                {t('未启用')} <strong style={{ color: '#6e6e73' }}>{poolSummary.shared.unactivated}</strong>
               </span>
             </div>
           </div>
 
           <div className="ia-pool-banner-card exclusive">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: 15, fontWeight: 700, color: '#117A53' }}>🔒 {t('独占账号')}</span>
-              <span style={{ fontSize: 12, color: '#1A9D6D', fontWeight: 600 }}>
+              <span style={{ fontSize: 15, fontWeight: 700, color: '#1d1d1f' }}>🔒 {t('独占账号')}</span>
+              <span style={{ fontSize: 12, color: '#6e6e73', fontWeight: 600 }}>
                 {t(`活跃批次 ${poolSummary.exclusive.active_batches} 个`)}
               </span>
             </div>
-            <div style={{ fontSize: 30, fontWeight: 800, color: '#0F5C3F', lineHeight: 1.1 }}>
+            <div style={{ fontSize: 30, fontWeight: 700, color: '#1d1d1f', lineHeight: 1.1 }}>
               {poolSummary.exclusive.total}
-              <span style={{ fontSize: 13, fontWeight: 500, color: '#3C7F65', marginLeft: 6 }}>{t('总席位')}</span>
+              <span style={{ fontSize: 13, fontWeight: 500, color: '#6e6e73', marginLeft: 6 }}>{t('总席位')}</span>
             </div>
-            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#2B614C', marginTop: 2 }}>
+            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#424245', marginTop: 2 }}>
               <span>
-                {t('已授权')} <strong style={{ color: '#117A53' }}>{poolSummary.exclusive.authorized}</strong>
+                {t('已授权')} <strong style={{ color: '#1d1d1f' }}>{poolSummary.exclusive.authorized}</strong>
               </span>
               <span>
-                {t('未授权')} <strong style={{ color: '#1A9D6D' }}>{poolSummary.exclusive.unauthorized}</strong>
+                {t('未授权')} <strong style={{ color: '#1a7f37' }}>{poolSummary.exclusive.unauthorized}</strong>
               </span>
             </div>
           </div>
@@ -922,19 +922,19 @@ export function CampusAndQuotaModule({
   return (
     <div data-testid="mock-quota-module">
       <div className="ia-kpi-grid">
-        <KpiCard label="总模考次数额度" value={mqSummary.total} sub="全机构采购 / 分配次数总和" accentColor="#2B66FF" />
+        <KpiCard label="总模考次数额度" value={mqSummary.total} sub="全机构采购 / 分配次数总和" accentColor="#0071e3" />
         <KpiCard
           label="已消耗模考次数"
           value={mqSummary.used}
           sub={`消耗进度 ${computeCompletionPercent(mqSummary.used, mqSummary.total)}%`}
-          accentColor="#1A9D6D"
+          accentColor="#1a7f37"
         />
-        <KpiCard label="剩余可用次数" value={mqSummary.remaining} sub="优先扣减临近到期批次" accentColor="#D4940A" />
+        <KpiCard label="剩余可用次数" value={mqSummary.remaining} sub="优先扣减临近到期批次" accentColor="#b45309" />
         <KpiCard
           label="生效批次 / 临期批次"
           value={`${mqSummary.activeCount} / ${mqSummary.expiringCount}`}
           sub="30 天内到期将自动提醒"
-          accentColor={mqSummary.expiringCount > 0 ? '#D94040' : '#5B6B8A'}
+          accentColor={mqSummary.expiringCount > 0 ? '#d93025' : '#6e6e73'}
         />
       </div>
 

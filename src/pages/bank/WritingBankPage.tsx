@@ -51,9 +51,9 @@ export function WritingBankPage({ title, breadcrumb, variant, fallbackPapers }: 
   return (
     <div>
       <Breadcrumb current={breadcrumb} />
-      <h1 className="mb-4 text-xl font-semibold text-ink-900">{title}</h1>
+      <h1 className="mb-4 text-2xl font-semibold tracking-[-0.02em] text-ink-900">{title}</h1>
       {types.length > 0 && (
-        <div className="mb-4 rounded-xl border border-ink-400/15 bg-surface p-3 shadow-sm">
+        <div className="mb-4 rounded-2xl border border-hairline/80 bg-surface p-3.5 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
           <FilterChips
             label="题型"
             options={['全部', ...types]}
@@ -65,9 +65,9 @@ export function WritingBankPage({ title, breadcrumb, variant, fallbackPapers }: 
           />
         </div>
       )}
-      <div className="flex gap-6">
-        <div className="flex w-[975px] max-h-[720px] gap-0 overflow-hidden rounded-xl border border-ink-400/15 bg-surface shadow-sm">
-          <div className="w-[268px] shrink-0 overflow-y-auto border-r border-ink-400/15">
+      <div className="flex flex-col gap-6 lg:flex-row">
+        <div className="flex max-h-[720px] min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-hairline/80 bg-surface shadow-[0_2px_12px_rgba(0,0,0,0.03)] sm:flex-row">
+          <div className="w-full shrink-0 overflow-y-auto border-b border-hairline/70 sm:w-[260px] sm:border-b-0 sm:border-r">
             {filteredPapers.map((paper) => (
               <button
                 key={paper.id}
@@ -76,7 +76,7 @@ export function WritingBankPage({ title, breadcrumb, variant, fallbackPapers }: 
                   setSelectedId(paper.id)
                   setShowModel(false)
                 }}
-                className={`flex w-full items-center justify-between border-b border-ink-400/10 px-4 py-3 text-left text-sm transition ${
+                className={`flex w-full items-center justify-between border-b border-hairline/50 px-4 py-3 text-left text-sm transition ${
                   paper.id === selected?.id ? 'bg-brand-50 font-medium text-brand-700' : 'hover:bg-surface-alt'
                 }`}
               >
@@ -94,18 +94,18 @@ export function WritingBankPage({ title, breadcrumb, variant, fallbackPapers }: 
                   </h3>
                   {selected.status && <StatusPill status={selected.status} />}
                 </div>
-                <div className="mb-4 rounded-lg border border-ink-400/15 bg-surface-alt p-3 text-xs text-ink-600">
+                <div className="mb-4 rounded-xl border border-hairline/70 bg-surface-alt p-3.5 text-xs text-ink-600">
                   {selected.task}
                 </div>
                 <p className="whitespace-pre-line text-sm leading-relaxed text-ink-800">{selected.prompt}</p>
 
                 {selected.pageImageUrls && selected.pageImageUrls.length > 0 && (
-                  <div className="mt-4 rounded-lg border border-ink-400/15 bg-surface-alt/50 p-2">
-                    <p className="mb-1.5 text-[11px] text-ink-400">原卷图表 / 题面扫描页：</p>
+                  <div className="mt-4 rounded-xl border border-hairline/70 bg-surface-alt/50 p-2.5">
+                    <p className="mb-1.5 text-[11px] text-ink-500">原卷图表 / 题面扫描页：</p>
                     <img
                       src={selected.pageImageUrls[0]}
                       alt={selected.title}
-                      className="max-h-80 rounded border border-ink-400/15 object-contain"
+                      className="max-h-80 rounded-lg border border-hairline/70 object-contain"
                       onError={(e) => {
                         ;(e.currentTarget.parentElement as HTMLElement).style.display = 'none'
                       }}
@@ -113,7 +113,7 @@ export function WritingBankPage({ title, breadcrumb, variant, fallbackPapers }: 
                   </div>
                 )}
 
-                <div className="mt-6 flex gap-3">
+                <div className="mt-6 flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -125,14 +125,14 @@ export function WritingBankPage({ title, breadcrumb, variant, fallbackPapers }: 
                         )
                       }
                     }}
-                    className="rounded-lg bg-brand-600 px-5 py-2 text-sm font-medium text-white hover:bg-brand-700"
+                    className="apple-pill-primary px-6 py-2 text-sm font-medium"
                   >
                     写作文
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowModel((s) => !s)}
-                    className="rounded-lg border border-ink-400/30 px-5 py-2 text-sm text-ink-700 hover:bg-surface-alt"
+                    className="apple-pill-outline px-5 py-2 text-sm font-medium"
                   >
                     {showModel ? '收起解析' : '看范文与审题解析'}
                   </button>

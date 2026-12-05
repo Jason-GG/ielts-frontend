@@ -477,7 +477,7 @@ export function HomeworkDetailView({
 
                       {isExpanded && (
                         <tr>
-                          <td colSpan={9} style={{ background: '#F8FAFF', padding: '14px 18px' }}>
+                          <td colSpan={9} style={{ background: 'var(--bg-layout)', padding: '14px 18px' }}>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 10 }}>
                               <div className="ia-form-group" style={{ marginBottom: 0 }}>
                                 <label className="ia-form-label">{t('任务状态')}</label>

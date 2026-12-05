@@ -558,7 +558,7 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
     return (
       <div className="exam-shell flex h-screen w-screen flex-col items-center justify-center gap-3">
         <div className="inline-flex items-center gap-2">
-          <span className="rounded bg-[#d32f2f] px-2.5 py-1 text-sm font-black tracking-wider text-white">IELTS</span>
+          <span className="rounded-full bg-[#1d1d1f] px-3 py-1 text-sm font-bold tracking-wider text-white">IELTS</span>
           <span className="text-sm font-semibold">Computer-Delivered Exam</span>
         </div>
         <p className="text-xs text-slate-500">正在加载真题试卷与多媒体资源...</p>
@@ -859,7 +859,7 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
                   setGuestExitOpen(false)
                   openLoginModal()
                 }}
-                className="rounded bg-[#1d4ed8] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1e40af]"
+                className="rounded-full bg-[#0071e3] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#0077ed]"
               >
                 登录并保存
               </button>

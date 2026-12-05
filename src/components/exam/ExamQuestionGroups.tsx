@@ -288,7 +288,7 @@ export function WritingEditorPane({
         onChange={(e) => onChange(e.target.value)}
         spellCheck={false}
         placeholder={isSpeaking ? 'Type your speaking notes and key expressions here...' : 'Type your essay here...'}
-        className="exam-scroll min-h-[260px] flex-1 resize-none rounded border p-4 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/30"
+        className="exam-scroll min-h-[260px] flex-1 resize-none rounded border p-4 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30"
         style={{
           fontSize: 'var(--exam-font-size)',
           backgroundColor: 'var(--exam-input-bg)',
@@ -414,7 +414,7 @@ export function ExamQuestionGroups({
           placeholder={String(qLabel)}
           autoComplete="off"
           spellCheck={false}
-          className={`inline-block h-[27px] w-32 rounded-[3px] border px-2 text-center font-medium transition placeholder:font-bold placeholder:opacity-75 focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/30 sm:w-36 ${
+          className={`inline-block h-[27px] w-32 rounded-[3px] border px-2 text-center font-medium transition placeholder:font-bold placeholder:opacity-75 focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 sm:w-36 ${
             val ? 'text-left' : 'text-center'
           }`}
           style={{
@@ -552,7 +552,7 @@ export function ExamQuestionGroups({
         onDrop={handleDrop}
         className={`inline-flex min-h-[30px] items-center justify-between gap-1.5 rounded-[4px] border px-2.5 py-0.5 text-xs transition ${borderStyle} ${
           inlineMode ? 'min-w-[120px]' : 'min-w-[165px] max-w-[340px]'
-        } ${isSelectedTarget && !result ? 'ring-2 ring-[#1d4ed8]/30' : ''} ${result ? '' : 'cursor-pointer'}`}
+        } ${isSelectedTarget && !result ? 'ring-2 ring-[#0071e3]/30' : ''} ${result ? '' : 'cursor-pointer'}`}
         style={{
           borderColor,
           backgroundColor: bgColor,
@@ -650,7 +650,7 @@ export function ExamQuestionGroups({
                 }}
                 onClick={() => assignChipByClick(opt.key)}
                 className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-1.5 text-left text-xs shadow-xs transition ${
-                  result ? 'cursor-default' : 'cursor-grab active:cursor-grabbing hover:border-[#1d4ed8]'
+                  result ? 'cursor-default' : 'cursor-grab active:cursor-grabbing hover:border-[#0071e3]'
                 } ${isUsed ? 'opacity-50' : ''}`}
                 style={{
                   backgroundColor: 'var(--exam-chip-bg)',
@@ -948,7 +948,7 @@ export function ExamQuestionGroups({
                           checked={checked}
                           disabled={disabledOpt}
                           onChange={() => toggleMultiOption(opt.key)}
-                          className="mt-1 h-4 w-4 shrink-0 rounded-[2px] accent-[#1d4ed8]"
+                          className="mt-1 h-4 w-4 shrink-0 rounded-[2px] accent-[#0071e3]"
                         />
                         <span className="min-w-0 flex-1">
                           <span className="mr-1.5 font-bold">{opt.key}</span>
@@ -1071,7 +1071,7 @@ export function ExamQuestionGroups({
                               disabled={Boolean(result)}
                               checked={checked}
                               onChange={() => onAnswerChange(aKey, col.key)}
-                              className="h-4 w-4 cursor-pointer accent-[#1d4ed8]"
+                              className="h-4 w-4 cursor-pointer accent-[#0071e3]"
                             />
                           </td>
                         )
@@ -1360,7 +1360,7 @@ export function ExamQuestionGroups({
                                 onFocusQuestion(aKey)
                                 onAnswerChange(aKey, opt.key)
                               }}
-                              className="mt-1 h-4 w-4 shrink-0 accent-[#1d4ed8]"
+                              className="mt-1 h-4 w-4 shrink-0 accent-[#0071e3]"
                             />
                             <span className="min-w-0 flex-1">
                               {isTfng && norm ? (
@@ -1411,7 +1411,7 @@ export function ExamQuestionGroups({
           <span
             className={`rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${
               section.section_subject === 'listening'
-                ? 'bg-sky-600'
+                ? 'bg-[#0071e3]'
                 : section.section_subject === 'reading'
                   ? 'bg-emerald-600'
                   : 'bg-amber-600'

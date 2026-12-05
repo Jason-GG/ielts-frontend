@@ -51,7 +51,7 @@ export function ExamPauseOverlay({ open, remainingSeconds, elapsedSeconds, onRes
         <button
           type="button"
           onClick={onResume}
-          className="mt-6 w-full rounded-lg bg-[#2563eb] py-2.5 text-sm font-semibold text-white transition hover:bg-[#1d4ed8]"
+          className="mt-6 w-full rounded-full bg-[#0071e3] py-2.5 text-sm font-medium text-white transition hover:bg-[#0077ed]"
         >
           继续答题 (Resume)
         </button>
@@ -329,7 +329,7 @@ export function ExamSubmitConfirmModal({
             type="button"
             disabled={submitting}
             onClick={onConfirmSubmit}
-            className="rounded-md bg-[#111827] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#1d4ed8] disabled:opacity-50"
+            className="rounded-full bg-[#1d1d1f] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#0071e3] disabled:opacity-50"
           >
             {submitting ? '正在批改...' : '确认交卷'}
           </button>
@@ -438,7 +438,7 @@ export function ExamNotesDrawer({
               <button
                 type="submit"
                 disabled={!draft.trim()}
-                className="rounded bg-[#1d4ed8] px-3 py-1 text-xs font-semibold text-white hover:bg-[#1e40af] disabled:opacity-40"
+                className="rounded-full bg-[#0071e3] px-3.5 py-1 text-xs font-medium text-white transition hover:bg-[#0077ed] disabled:opacity-40"
               >
                 保存笔记
               </button>
@@ -535,7 +535,7 @@ export function ExamScoreModal({
         className="flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border bg-white text-slate-900 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between bg-gradient-to-r from-[#1e3a8a] to-[#1d4ed8] px-6 py-4 text-white">
+        <div className="flex items-center justify-between bg-gradient-to-r from-[#1d1d1f] to-[#2d2d30] px-6 py-4 text-white">
           <div>
             <div className="text-[11px] uppercase tracking-wider text-blue-200">IELTS Official Band Conversion</div>
             <div className="mt-0.5 flex items-baseline gap-2.5">
@@ -584,21 +584,21 @@ export function ExamScoreModal({
                     {result.subject_breakdown.map((sb) => {
                       const styleMap: Record<string, { border: string; bg: string; badge: string; en: string }> = {
                         listening: {
-                          border: 'border-sky-200',
-                          bg: 'bg-sky-50/70',
-                          badge: 'bg-sky-600 text-white',
+                          border: 'border-[#b8dcff]',
+                          bg: 'bg-[#f0f7ff]',
+                          badge: 'bg-[#0071e3] text-white',
                           en: 'Listening',
                         },
                         reading: {
-                          border: 'border-emerald-200',
-                          bg: 'bg-emerald-50/70',
-                          badge: 'bg-emerald-600 text-white',
+                          border: 'border-[#d2d2d7]',
+                          bg: 'bg-[#f5f5f7]',
+                          badge: 'bg-[#1d1d1f] text-white',
                           en: 'Reading',
                         },
                         writing: {
-                          border: 'border-amber-200',
-                          bg: 'bg-amber-50/70',
-                          badge: 'bg-amber-600 text-white',
+                          border: 'border-[#d2d2d7]',
+                          bg: 'bg-white',
+                          badge: 'bg-[#515154] text-white',
                           en: 'Writing',
                         },
                       }
@@ -679,7 +679,7 @@ export function ExamScoreModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md bg-[#1d4ed8] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#1e40af]"
+            className="rounded-full bg-[#0071e3] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#0077ed]"
           >
             回到试卷查看逐题解析
           </button>

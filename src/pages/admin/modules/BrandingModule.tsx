@@ -278,7 +278,7 @@ export function BrandingModule({ institutionId, onToast, onBrandingSaved }: Bran
             {/* Browser Tab Bar Preview */}
             <div
               style={{
-                background: '#E8EDF4',
+                background: '#e8e8ed',
                 borderRadius: '10px 10px 0 0',
                 padding: '8px 12px',
                 display: 'flex',
@@ -391,7 +391,7 @@ export function BrandingModule({ institutionId, onToast, onBrandingSaved }: Bran
                       marginTop: 10,
                       padding: 10,
                       borderRadius: 8,
-                      background: 'linear-gradient(135deg, #EEF3FF 0%, #FFFFFF 100%)',
+                      background: 'var(--primary-bg)',
                       border: '1px solid var(--primary-light)',
                     }}
                   >

@@ -211,7 +211,7 @@ export function ListeningCorpusPage() {
         </div>
         <div className="mb-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#ff5a4e] to-[#ff7d6b] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-brand-600 to-brand-400 transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -243,8 +243,8 @@ export function ListeningCorpusPage() {
               onClick={() => handleSelectChapter(c.id)}
               className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 text-left transition ${
                 active
-                  ? 'bg-[#232634] text-white shadow-lg ring-2 ring-[#ff5a4e]/40'
-                  : 'border border-ink-400/15 bg-surface text-ink-800 shadow-xs hover:border-[#ff5a4e]/40 hover:shadow-md'
+                  ? 'bg-obsidian text-white shadow-lg ring-2 ring-brand-600/40'
+                  : 'border border-ink-400/15 bg-surface text-ink-800 shadow-xs hover:border-brand-600/40 hover:shadow-md'
               }`}
             >
               <div>
@@ -252,7 +252,7 @@ export function ListeningCorpusPage() {
                   <div className="flex items-center gap-2">
                     <span
                       className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
-                        active ? 'bg-[#ff5a4e] text-white' : 'bg-slate-100 text-ink-600'
+                        active ? 'bg-brand-600 text-white' : 'bg-slate-100 text-ink-600'
                       }`}
                     >
                       {idx + 1}
@@ -260,11 +260,11 @@ export function ListeningCorpusPage() {
                     <span className="text-base font-extrabold tracking-tight">{c.title}</span>
                   </div>
                   {active ? (
-                    <span className="rounded-full bg-[#ff5a4e]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#ff8b82]">
+                    <span className="rounded-full bg-brand-600/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#80c0ff]">
                       当前训练
                     </span>
                   ) : (
-                    <span className="text-[11px] text-ink-400 group-hover:text-[#ff5a4e]">点击切换 ›</span>
+                    <span className="text-[11px] text-ink-400 group-hover:text-brand-600">点击切换 ›</span>
                   )}
                 </div>
                 <div className={`mt-2 text-sm font-semibold ${active ? 'text-white' : 'text-ink-900'}`}>
@@ -297,7 +297,7 @@ export function ListeningCorpusPage() {
                 >
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
-                      active ? 'bg-[#ff5a4e]' : 'bg-slate-400'
+                      active ? 'bg-brand-600' : 'bg-slate-400'
                     }`}
                     style={{ width: `${Math.max(active ? 4 : 0, pct)}%` }}
                   />
@@ -317,7 +317,7 @@ export function ListeningCorpusPage() {
               onClick={() => handleSelectMode('test')}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                 mode === 'test'
-                  ? 'bg-[#232634] text-white shadow-xs'
+                  ? 'bg-obsidian text-white shadow-xs'
                   : 'text-ink-600 hover:text-ink-900'
               }`}
             >
@@ -328,7 +328,7 @@ export function ListeningCorpusPage() {
               onClick={() => handleSelectMode('learn')}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                 mode === 'learn'
-                  ? 'bg-[#ff5a4e] text-white shadow-xs'
+                  ? 'bg-brand-600 text-white shadow-xs'
                   : 'text-ink-600 hover:text-ink-900'
               }`}
             >
@@ -354,7 +354,7 @@ export function ListeningCorpusPage() {
           <button
             type="button"
             onClick={() => setRulesOpen(true)}
-            className="inline-flex items-center gap-1 rounded-full border border-ink-400/20 bg-white px-3 py-1.5 text-xs font-medium text-ink-700 hover:border-[#ff5a4e]/40 hover:text-[#ff5a4e]"
+            className="inline-flex items-center gap-1 rounded-full border border-ink-400/20 bg-white px-3 py-1.5 text-xs font-medium text-ink-700 hover:border-brand-600/40 hover:text-brand-600"
           >
             📝 了解书写规范
           </button>
@@ -374,12 +374,12 @@ export function ListeningCorpusPage() {
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && refreshCorpus(chapter, search)}
             placeholder={`搜索 ${activeChapter.title} 单词或中文释义`}
-            className="w-56 rounded-full border border-ink-400/25 bg-slate-50 px-3.5 py-1.5 text-xs focus:border-[#ff5a4e] focus:bg-white focus:outline-none"
+            className="w-56 rounded-full border border-ink-400/25 bg-slate-50 px-3.5 py-1.5 text-xs focus:border-brand-600 focus:bg-white focus:outline-none"
           />
           <button
             type="button"
             onClick={() => refreshCorpus(chapter, search)}
-            className="rounded-full bg-[#232634] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-black"
+            className="rounded-full bg-obsidian px-3.5 py-1.5 text-xs font-medium text-white hover:bg-black"
           >
             搜索
           </button>
@@ -388,7 +388,7 @@ export function ListeningCorpusPage() {
 
       {/* Search Results Drawer */}
       {searchResults.length > 0 && (
-        <div className="mb-5 rounded-2xl border border-[#ff5a4e]/30 bg-surface p-4 shadow-sm">
+        <div className="mb-5 rounded-2xl border border-brand-600/30 bg-surface p-4 shadow-sm">
           <div className="mb-3 flex items-center justify-between text-xs">
             <span className="font-semibold text-ink-800">
               全局语料库搜索结果（共 {searchResults.length} 词）
@@ -399,7 +399,7 @@ export function ListeningCorpusPage() {
                 setSearch('')
                 setSearchResults([])
               }}
-              className="text-[#ff5a4e] hover:underline"
+              className="text-brand-600 hover:underline"
             >
               清除搜索
             </button>
@@ -433,7 +433,7 @@ export function ListeningCorpusPage() {
                     })
                   }}
                   title="播放英音"
-                  className="shrink-0 rounded-full bg-white px-2 py-1 text-[11px] text-ink-600 ring-1 ring-ink-400/20 hover:text-[#ff5a4e]"
+                  className="shrink-0 rounded-full bg-white px-2 py-1 text-[11px] text-ink-600 ring-1 ring-ink-400/20 hover:text-brand-600"
                 >
                   🔊
                 </button>
@@ -449,15 +449,15 @@ export function ListeningCorpusPage() {
           {/* HOT! Full-Width Hero Card (高频答案词) */}
           {heroBook && (
             <div>
-              <div className="relative overflow-hidden rounded-2xl border border-[#ff5a4e]/30 bg-gradient-to-r from-[#fff8f7] via-white to-[#fff5f0] p-6 shadow-sm">
-                <div className="absolute left-0 top-0 rounded-br-xl bg-[#ff5a4e] px-3 py-1 text-[11px] font-extrabold tracking-wider text-white">
+              <div className="relative overflow-hidden rounded-2xl border border-brand-600/30 bg-gradient-to-r from-brand-50/60 via-white to-white p-6 shadow-sm">
+                <div className="absolute left-0 top-0 rounded-br-xl bg-brand-600 px-3 py-1 text-[11px] font-extrabold tracking-wider text-white">
                   HOT! 明星词书
                 </div>
                 <div className="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-xl font-extrabold text-ink-900">{heroBook.title}</h3>
-                      <span className="rounded-full bg-[#ff5a4e]/10 px-2.5 py-0.5 text-xs font-semibold text-[#ff5a4e]">
+                      <span className="rounded-full bg-brand-600/10 px-2.5 py-0.5 text-xs font-semibold text-brand-600">
                         {heroBook.tag}
                       </span>
                       <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-ink-600">
@@ -499,7 +499,7 @@ export function ListeningCorpusPage() {
                       <button
                         type="button"
                         onClick={() => launchBook(heroBook)}
-                        className="rounded-full bg-[#ff5a4e] px-7 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#e84b40]"
+                        className="rounded-full bg-brand-600 px-7 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-500"
                       >
                         {mode === 'test' ? '开始测试' : '开始学习'}
                       </button>
@@ -507,7 +507,7 @@ export function ListeningCorpusPage() {
                         <button
                           type="button"
                           onClick={() => toggleWordList(heroBook.id)}
-                          className="font-medium text-ink-600 hover:text-[#ff5a4e]"
+                          className="font-medium text-ink-600 hover:text-brand-600"
                         >
                           {expandedBookId === heroBook.id ? '收起词表详情 ▲' : '展开词表详情 ▼'}
                         </button>
@@ -571,7 +571,7 @@ export function ListeningCorpusPage() {
                                 <button
                                   type="button"
                                   onClick={() => setBandModalOpen(true)}
-                                  className="mt-1 text-[11px] font-medium text-[#ff5a4e] hover:underline"
+                                  className="mt-1 text-[11px] font-medium text-brand-600 hover:underline"
                                 >
                                   去填写目标分 ›
                                 </button>
@@ -594,7 +594,7 @@ export function ListeningCorpusPage() {
                       <button
                         type="button"
                         onClick={() => launchBook(book)}
-                        className="w-full rounded-full bg-[#232634] py-2 text-xs font-semibold text-white transition hover:bg-[#ff5a4e]"
+                        className="w-full rounded-full bg-obsidian py-2 text-xs font-semibold text-white transition hover:bg-brand-600"
                       >
                         {mode === 'test' ? '开始测试' : '开始学习'}
                       </button>
@@ -602,7 +602,7 @@ export function ListeningCorpusPage() {
                         <button
                           type="button"
                           onClick={() => toggleWordList(book.id)}
-                          className="text-ink-500 hover:text-[#ff5a4e]"
+                          className="text-ink-500 hover:text-brand-600"
                         >
                           {expandedBookId === book.id ? '收起词表 ▲' : '展开词表详情 ▼'}
                         </button>
@@ -658,13 +658,13 @@ export function ListeningCorpusPage() {
           {/* 错词本 Banner */}
           {errorBook && (
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-dashed border-[#ff5a4e]/45 bg-[#fff5f4] px-5 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-dashed border-brand-600/45 bg-brand-50/70 px-5 py-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-[#d93b30]">
+                    <span className="text-sm font-bold text-brand-700">
                       ⚡ {errorBook.title} · 当前待消灭 {errorBook.total} 词
                     </span>
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-[#ff5a4e] ring-1 ring-[#ff5a4e]/25">
+                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-brand-600 ring-1 ring-brand-600/25">
                       目标正确率 {errorBook.targetAccuracy}%
                     </span>
                   </div>
@@ -674,7 +674,7 @@ export function ListeningCorpusPage() {
                   <button
                     type="button"
                     onClick={() => toggleWordList(errorBook.id)}
-                    className="rounded-full border border-[#ff5a4e]/35 bg-white px-3.5 py-1.5 text-xs font-medium text-[#d93b30] hover:bg-[#ff5a4e]/5"
+                    className="rounded-full border border-brand-600/35 bg-white px-3.5 py-1.5 text-xs font-medium text-brand-700 hover:bg-brand-600/5"
                   >
                     {expandedBookId === errorBook.id ? '收起错词表 ▲' : '展开词表详情 ▼'}
                   </button>
@@ -694,7 +694,7 @@ export function ListeningCorpusPage() {
                   <button
                     type="button"
                     onClick={() => launchBook(errorBook)}
-                    className="rounded-full bg-[#ff5a4e] px-5 py-1.5 text-xs font-semibold text-white hover:bg-[#e84b40]"
+                    className="rounded-full bg-brand-600 px-5 py-1.5 text-xs font-semibold text-white hover:bg-brand-500"
                   >
                     {mode === 'test' ? '开始测试' : '开始学习'}
                   </button>
@@ -717,9 +717,9 @@ export function ListeningCorpusPage() {
             <section className="rounded-2xl border border-ink-400/15 bg-surface p-5 shadow-xs">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
-                  <span className="h-4 w-1 rounded-full bg-[#ff5a4e]" />
+                  <span className="h-4 w-1 rounded-full bg-brand-600" />
                   专项答案词
-                  <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-[#ff5a4e]">
+                  <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-medium text-brand-600">
                     #高频易错必刷
                   </span>
                 </h3>
@@ -733,13 +733,13 @@ export function ListeningCorpusPage() {
                         onClick={() => setSeriesTab(series.id)}
                         className={`rounded-full px-3.5 py-1.5 font-medium transition ${
                           active
-                            ? 'bg-[#232634] text-white shadow-xs'
+                            ? 'bg-obsidian text-white shadow-xs'
                             : 'bg-slate-100 text-ink-600 hover:bg-slate-200'
                         }`}
                       >
                         {series.title}
                         {series.id === 'plural' && (
-                          <span className={`ml-1 text-[10px] ${active ? 'text-[#ff8b82]' : 'text-[#ff5a4e]'}`}>
+                          <span className={`ml-1 text-[10px] ${active ? 'text-[#80c0ff]' : 'text-brand-600'}`}>
                             HOT
                           </span>
                         )}
@@ -790,15 +790,15 @@ export function ListeningCorpusPage() {
           {ch2ExamPointBook && (
             <section>
               <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-ink-900">
-                <span className="h-4 w-1 rounded-full bg-[#ff5a4e]" />
+                <span className="h-4 w-1 rounded-full bg-brand-600" />
                 考点词替换训练
                 <span className="text-xs font-normal text-ink-400">听音频原句 · 识别考点类型 · 3 选 1 英语同义替换</span>
               </h3>
-              <div className="rounded-2xl border border-[#ff5a4e]/25 bg-gradient-to-r from-[#fff9f5] via-white to-white p-5 shadow-xs">
+              <div className="rounded-2xl border border-brand-600/25 bg-gradient-to-r from-brand-50/50 via-white to-white p-5 shadow-xs">
                 <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#ff5a4e] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                      <span className="rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
                         核心必修
                       </span>
                       <h4 className="text-lg font-extrabold text-ink-900">{ch2ExamPointBook.title}</h4>
@@ -829,7 +829,7 @@ export function ListeningCorpusPage() {
                       <button
                         type="button"
                         onClick={() => launchBook(ch2ExamPointBook)}
-                        className="rounded-full bg-[#ff5a4e] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#e84b40]"
+                        className="rounded-full bg-brand-600 px-6 py-2.5 text-xs font-bold text-white hover:bg-brand-500"
                       >
                         开始考点替换训练 ›
                       </button>
@@ -837,7 +837,7 @@ export function ListeningCorpusPage() {
                         <button
                           type="button"
                           onClick={() => toggleWordList(ch2ExamPointBook.id)}
-                          className="text-ink-500 hover:text-[#ff5a4e]"
+                          className="text-ink-500 hover:text-brand-600"
                         >
                           {expandedBookId === ch2ExamPointBook.id ? '收起词表 ▲' : '展开词表详情 ▼'}
                         </button>
@@ -916,7 +916,7 @@ export function ListeningCorpusPage() {
                       <button
                         type="button"
                         onClick={() => toggleWordList(book.id)}
-                        className="text-ink-500 hover:text-[#ff5a4e]"
+                        className="text-ink-500 hover:text-brand-600"
                       >
                         {expandedBookId === book.id ? '收起词表 ▲' : '展开词表 ▼'}
                       </button>
@@ -937,7 +937,7 @@ export function ListeningCorpusPage() {
                     <button
                       type="button"
                       onClick={() => launchBook(book)}
-                      className="rounded-full bg-[#232634] px-5 py-1.5 text-xs font-semibold text-white hover:bg-[#ff5a4e]"
+                      className="rounded-full bg-obsidian px-5 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
                     >
                       开始替换训练 ›
                     </button>
@@ -1020,7 +1020,7 @@ export function ListeningCorpusPage() {
           {/* 1) 核心词 + 地图题核心词 + 核心语块训练 */}
           <section>
             <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-ink-900">
-              <span className="h-4 w-1 rounded-full bg-[#ff5a4e]" />
+              <span className="h-4 w-1 rounded-full bg-brand-600" />
               核心辨音词书
               <span className="text-xs font-normal text-ink-400">听音识词 · 可点开 💡 语境提示 · 4 选 1 中文词义</span>
             </h3>
@@ -1063,7 +1063,7 @@ export function ListeningCorpusPage() {
                     <button
                       type="button"
                       onClick={() => launchBook(book)}
-                      className="w-full rounded-full bg-[#ff5a4e] py-2 text-xs font-semibold text-white hover:bg-[#e84b40]"
+                      className="w-full rounded-full bg-brand-600 py-2 text-xs font-semibold text-white hover:bg-brand-500"
                     >
                       开始听音识词 ›
                     </button>
@@ -1071,7 +1071,7 @@ export function ListeningCorpusPage() {
                       <button
                         type="button"
                         onClick={() => toggleWordList(book.id)}
-                        className="text-ink-500 hover:text-[#ff5a4e]"
+                        className="text-ink-500 hover:text-brand-600"
                       >
                         {expandedBookId === book.id ? '收起词表 ▲' : '展开词表详情 ▼'}
                       </button>
@@ -1111,18 +1111,18 @@ export function ListeningCorpusPage() {
           {ch3SceneSeries && (
             <section className="rounded-2xl border border-ink-400/15 bg-surface p-5 shadow-xs">
               <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-ink-900">
-                <span className="h-4 w-1 rounded-full bg-sky-500" />
+                <span className="h-4 w-1 rounded-full bg-brand-600" />
                 雅思听力场景词（10 大高频场景）
               </h3>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {ch3SceneSeries.cards.map((card, idx) => (
                   <div
                     key={card.id}
-                    className="flex flex-col justify-between rounded-xl border border-ink-400/15 bg-slate-50/60 p-3.5 transition hover:border-[#ff5a4e]/45 hover:bg-white hover:shadow-sm"
+                    className="flex flex-col justify-between rounded-xl border border-ink-400/15 bg-slate-50/60 p-3.5 transition hover:border-brand-600/45 hover:bg-white hover:shadow-sm"
                   >
                     <div>
                       <div className="flex items-center justify-between text-[11px] text-ink-400">
-                        <span className="font-semibold text-sky-600">Scene {idx + 1}</span>
+                        <span className="font-semibold text-brand-600">Scene {idx + 1}</span>
                         <span>{card.count} 词</span>
                       </div>
                       <h4 className="mt-1.5 text-sm font-bold text-ink-900">{card.title}</h4>
@@ -1137,7 +1137,7 @@ export function ListeningCorpusPage() {
                       <button
                         type="button"
                         onClick={() => toggleWordList(card.id)}
-                        className="text-ink-500 hover:text-[#ff5a4e]"
+                        className="text-ink-500 hover:text-brand-600"
                       >
                         {expandedBookId === card.id ? '收起' : '词表'}
                       </button>
@@ -1151,7 +1151,7 @@ export function ListeningCorpusPage() {
                             total: card.count,
                           })
                         }
-                        className="font-semibold text-[#ff5a4e] hover:underline"
+                        className="font-semibold text-brand-600 hover:underline"
                       >
                         听音选义 ›
                       </button>
@@ -1296,7 +1296,7 @@ function SpecialtyDrillCard({
   onStart: () => void
 }) {
   return (
-    <div className="flex flex-col justify-between rounded-xl border border-ink-400/15 bg-slate-50/50 p-4 transition hover:border-[#ff5a4e]/45 hover:bg-white hover:shadow-sm">
+    <div className="flex flex-col justify-between rounded-xl border border-ink-400/15 bg-slate-50/50 p-4 transition hover:border-brand-600/45 hover:bg-white hover:shadow-sm">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -1325,7 +1325,7 @@ function SpecialtyDrillCard({
 
       <div className="mt-3 flex items-center justify-between border-t border-ink-400/10 pt-2.5 text-xs">
         <div className="flex items-center gap-2.5 text-[11px]">
-          <button type="button" onClick={onToggleWords} className="text-ink-500 hover:text-[#ff5a4e]">
+          <button type="button" onClick={onToggleWords} className="text-ink-500 hover:text-brand-600">
             {expanded ? '收起词表' : '词表'}
           </button>
           <button type="button" onClick={onOpenRecords} className="text-brand-600 hover:underline">
@@ -1335,7 +1335,7 @@ function SpecialtyDrillCard({
         <button
           type="button"
           onClick={onStart}
-          className="rounded-full bg-[#232634] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#ff5a4e]"
+          className="rounded-full bg-obsidian px-3 py-1 text-[11px] font-semibold text-white hover:bg-brand-600"
         >
           {mode === 'test' ? '测试 ›' : '学习 ›'}
         </button>

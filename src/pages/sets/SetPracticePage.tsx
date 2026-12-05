@@ -55,24 +55,24 @@ export function SetPracticePage({ title, breadcrumb, category, showWarning }: Se
   return (
     <div>
       <Breadcrumb current={breadcrumb} />
-      <h1 className="mb-2 text-xl font-semibold text-ink-900">{title}</h1>
+      <h1 className="mb-2 text-2xl font-semibold tracking-[-0.02em] text-ink-900">{title}</h1>
       {showWarning && (
-        <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
+        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-800">
           三科全真模考必须三科题目都完成后才可查看完整模考总分报告！点击单科名称可直接开始该科套题训练。
         </p>
       )}
       {loading ? (
-        <div className="rounded-xl border border-ink-400/15 bg-surface p-8 text-center text-sm text-ink-400">
+        <div className="rounded-2xl border border-hairline/80 bg-surface p-8 text-center text-sm text-ink-500">
           正在加载套题模考目录...
         </div>
       ) : (
         <div className="flex flex-col gap-4">
           {books.map((book) => (
-            <div key={book.id} className="rounded-xl border border-ink-400/15 bg-surface p-4 shadow-sm">
-              <h3 className="mb-3 text-sm font-bold text-ink-900">{book.title}</h3>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+            <div key={book.id} className="rounded-2xl border border-hairline/80 bg-surface p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+              <h3 className="mb-3 text-sm font-semibold text-ink-900">{book.title}</h3>
+              <div className="grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
                 {book.tests.map((test) => (
-                  <div key={test.id} className="rounded-lg border border-ink-400/15 bg-surface-alt/40 p-3">
+                  <div key={test.id} className="rounded-xl border border-hairline/70 bg-surface-alt/55 p-3.5">
                     <div className="mb-2 font-semibold text-ink-800">{test.title}</div>
                     <div className="flex flex-col gap-1.5">
                       {test.subjects.map((subj) => (

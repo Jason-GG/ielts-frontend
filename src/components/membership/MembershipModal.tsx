@@ -65,10 +65,10 @@ export function MembershipModal({ open, onClose }: MembershipModalProps) {
         {tiers.map((tier) => {
           const currentTerm = selectedTerms[tier.id] || tier.plans[0]?.term
           return (
-            <div key={tier.id} className="flex flex-col justify-between rounded-xl border border-ink-400/15 p-4">
+            <div key={tier.id} className="flex flex-col justify-between rounded-2xl border border-hairline/80 bg-white p-5">
               <div>
                 <h4 className="text-sm font-semibold text-ink-900">{tier.name}</h4>
-                <p className="mt-1 text-xs text-ink-600">{tier.description}</p>
+                <p className="mt-1 text-xs text-ink-500">{tier.description}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {tier.plans.map((plan) => {
                     const active = plan.term === currentTerm
@@ -77,14 +77,14 @@ export function MembershipModal({ open, onClose }: MembershipModalProps) {
                         key={plan.term}
                         type="button"
                         onClick={() => setSelectedTerms((prev) => ({ ...prev, [tier.id]: plan.term }))}
-                        className={`rounded-lg border px-3 py-2 text-center transition ${
+                        className={`rounded-xl border px-3 py-2 text-center transition ${
                           active
-                            ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-500'
-                            : 'border-brand-200 hover:border-brand-400'
+                            ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600/30'
+                            : 'border-hairline hover:border-brand-400'
                         }`}
                       >
                         <div className="text-xs text-ink-600">{plan.term}</div>
-                        <div className="text-sm font-bold text-brand-700">{plan.price}</div>
+                        <div className="text-sm font-semibold text-ink-900">{plan.price}</div>
                         {plan.note && <div className="text-[11px] text-ink-400">{plan.note}</div>}
                       </button>
                     )
@@ -95,7 +95,7 @@ export function MembershipModal({ open, onClose }: MembershipModalProps) {
                 type="button"
                 disabled={busyTier === tier.id}
                 onClick={() => handleSubscribe(tier)}
-                className="mt-4 w-full rounded-lg bg-brand-600 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50"
+                className="apple-pill-primary mt-4 w-full py-2 text-sm font-medium disabled:opacity-50"
               >
                 {busyTier === tier.id ? '处理中...' : user ? `立即开通 (${currentTerm})` : '登录后开通'}
               </button>

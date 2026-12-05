@@ -72,28 +72,28 @@ export function SpeakingBankPage() {
   return (
     <div>
       <Breadcrumb current="口语题库" />
-      <div className="flex gap-6">
+      <div className="flex flex-col gap-6 lg:flex-row">
         <div className="min-w-0 flex-1">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
             <div className="flex gap-2">
-              <button type="button" className="rounded-lg bg-brand-600 px-3 py-1.5 text-white">
+              <button type="button" className="rounded-full bg-obsidian px-4 py-1.5 text-xs font-medium text-white">
                 题库&素材
               </button>
-              <button type="button" className="rounded-lg bg-surface px-3 py-1.5 text-ink-600">
-                答题元素 <span className="text-[10px] text-brand-500">Beta</span>
+              <button type="button" className="rounded-full border border-hairline/80 bg-surface px-4 py-1.5 text-xs text-ink-600 hover:bg-surface-alt">
+                答题元素 <span className="text-[10px] text-brand-600">Beta</span>
               </button>
-              <button type="button" className="rounded-lg bg-surface px-3 py-1.5 text-ink-600">
-                答题结构 <span className="text-[10px] text-brand-500">Beta</span>
+              <button type="button" className="rounded-full border border-hairline/80 bg-surface px-4 py-1.5 text-xs text-ink-600 hover:bg-surface-alt">
+                答题结构 <span className="text-[10px] text-brand-600">Beta</span>
               </button>
             </div>
             <input
               value={searchKw}
               onChange={(e) => setSearchKw(e.target.value)}
               placeholder="搜索口语话题关键词..."
-              className="w-56 rounded-full border border-ink-400/25 bg-surface px-4 py-1.5 text-xs focus:border-brand-500 focus:outline-none"
+              className="w-56 rounded-full border border-hairline bg-surface px-4 py-1.5 text-xs focus:border-brand-600 focus:outline-none"
             />
           </div>
-          <div className="mb-4 rounded-xl border border-ink-400/15 bg-surface p-4 shadow-sm">
+          <div className="mb-4 rounded-2xl border border-hairline/80 bg-surface p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
             <FilterChips label="模块" options={moduleOptions} value={moduleFilter} onChange={setModuleFilter} />
             <FilterChips label="新旧" options={SPEAKING_TAGS} value={tagFilter} onChange={setTagFilter} />
             <FilterChips label="主题" options={SPEAKING_TOPICS} value={topicFilter} onChange={setTopicFilter} />
@@ -102,10 +102,10 @@ export function SpeakingBankPage() {
             {questions.map((q) => (
               <div
                 key={q.id}
-                className="relative flex items-start justify-between gap-3 rounded-xl border border-ink-400/15 bg-surface p-3.5 text-sm shadow-sm transition hover:border-brand-300"
+                className="relative flex items-start justify-between gap-3 rounded-2xl border border-hairline/80 bg-surface p-4 text-sm shadow-[0_2px_10px_rgba(0,0,0,0.025)] transition hover:border-brand-300"
               >
                 {q.isNew && (
-                  <span className="absolute -top-2 -left-2 rounded bg-accent-500 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="absolute -top-2 -left-2 rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-semibold text-white">
                     新题
                   </span>
                 )}
@@ -140,32 +140,32 @@ export function SpeakingBankPage() {
             ))}
           </div>
         </div>
-        <aside className="flex w-[280px] shrink-0 flex-col gap-4">
-          <div className="rounded-xl border border-ink-400/15 bg-surface p-4 shadow-sm">
+        <aside className="flex w-full shrink-0 flex-col gap-4 lg:w-[280px]">
+          <div className="rounded-2xl border border-hairline/80 bg-surface p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
             <h4 className="mb-1 text-sm font-semibold text-ink-900">口语全真模考</h4>
-            <p className="text-xs text-ink-600">今日报名 301 · 7 日 2,552</p>
-            <p className="mt-1 text-lg font-bold text-brand-600">¥18.8/节</p>
+            <p className="text-xs text-ink-500">今日报名 301 · 7 日 2,552</p>
+            <p className="mt-1.5 text-xl font-semibold tracking-tight text-ink-900">¥18.8/节</p>
             <p className="text-[11px] text-ink-400">每 30 天仅可购买一节</p>
             <Link
               to="/speaking/mock"
-              className="mt-3 block rounded-full bg-brand-600 py-1.5 text-center text-xs font-semibold text-white hover:bg-brand-700"
+              className="apple-pill-primary mt-3.5 w-full py-2 text-center text-xs font-medium"
             >
               了解真人口语模考
             </Link>
           </div>
-          <div className="rounded-xl border border-dashed border-ink-400/30 p-4 text-center text-xs text-ink-400">
+          <div className="rounded-2xl border border-dashed border-hairline bg-surface p-4 text-center text-xs text-ink-500">
             移动口语题库 — 微信扫码即可打开
           </div>
         </aside>
       </div>
       {selected.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-4 rounded-full bg-brand-700 px-6 py-3 text-sm text-white shadow-lg">
+        <div className="fixed bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-4 rounded-full bg-obsidian px-6 py-3 text-sm text-white shadow-xl">
           <span>已选 {selected.length} 题</span>
-          {buildError && <span className="text-xs text-amber-200">{buildError}</span>}
+          {buildError && <span className="text-xs text-amber-300">{buildError}</span>}
           <button
             type="button"
             onClick={handleBuildSet}
-            className="rounded-full bg-accent-500 px-4 py-1 text-xs font-semibold text-white hover:bg-accent-600"
+            className="apple-pill-primary px-4 py-1 text-xs font-medium"
           >
             生成练习集
           </button>

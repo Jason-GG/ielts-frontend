@@ -442,7 +442,7 @@ export function ExamTopBar({
       {/* Left: Brand logo + Candidate ID & Test Name + Countdown */}
       <div className="flex min-w-0 items-center gap-2.5 lg:gap-3.5">
         <div className="flex shrink-0 items-center gap-1.5 select-none" title="点对点 IELTS Computer-Delivered Mode">
-          <span className="inline-flex h-7 items-center rounded bg-[#d32f2f] px-2 text-xs font-black tracking-wider text-white">
+          <span className="inline-flex h-7 items-center rounded-full bg-[#1d1d1f] px-2.5 text-xs font-bold tracking-wider text-white">
             IELTS
           </span>
         </div>
@@ -539,7 +539,7 @@ export function ExamTopBar({
                     ? '暂停播放'
                     : '播放听力音频'
             }
-            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1d4ed8] text-white transition hover:bg-[#1e40af] disabled:opacity-40 ${
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0071e3] text-white transition hover:bg-[#0077ed] disabled:opacity-40 ${
               autoplayBlocked ? 'animate-pulse ring-2 ring-amber-400 ring-offset-1' : ''
             }`}
           >
@@ -563,7 +563,7 @@ export function ExamTopBar({
             step={0.5}
             value={audioDuration > 0 ? Math.min(audioCurrent, audioDuration) : 0}
             onChange={(e) => handleSeek(Number(e.target.value))}
-            className="h-1.5 min-w-[70px] flex-1 cursor-pointer accent-[#1d4ed8]"
+            className="h-1.5 min-w-[70px] flex-1 cursor-pointer accent-[#0071e3]"
           />
 
           <span className="shrink-0 font-mono text-[11px] tabular-nums opacity-85">
@@ -624,7 +624,7 @@ export function ExamTopBar({
                 setVolume(v)
                 if (v > 0 && muted) setMuted(false)
               }}
-              className="h-1.5 w-14 cursor-pointer accent-[#1d4ed8]"
+              className="h-1.5 w-14 cursor-pointer accent-[#0071e3]"
             />
           </div>
 
@@ -658,7 +658,7 @@ export function ExamTopBar({
               data-audio-unlock-ignore="true"
               disabled={submitting}
               onClick={onRequestSubmit}
-              className="rounded bg-[#111827] px-3 py-1 text-xs font-semibold text-white transition hover:bg-[#1d4ed8] disabled:opacity-50"
+              className="rounded bg-[#1d1d1f] px-3 py-1 text-xs font-semibold text-white transition hover:bg-[#0071e3] disabled:opacity-50"
             >
               {submitting ? '批改中...' : '交卷'}
             </button>
@@ -682,7 +682,7 @@ export function ExamTopBar({
             <button
               type="button"
               onClick={onOpenScoreModal}
-              className="rounded bg-[#1d4ed8] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#1e40af]"
+              className="rounded bg-[#0071e3] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#0077ed]"
             >
               成绩报告
             </button>
@@ -777,7 +777,7 @@ export function ExamTopBar({
             <line x1="8" y1="17" x2="13" y2="17" />
           </svg>
           {notesBadgeCount > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#1d4ed8] px-1 text-[10px] font-bold text-white">
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0071e3] px-1 text-[10px] font-bold text-white">
               {notesBadgeCount}
             </span>
           )}
@@ -805,7 +805,7 @@ export function ExamTopBar({
             type="button"
             data-audio-unlock-ignore="true"
             onClick={startPlayFromUserAction}
-            className="rounded bg-[#1d4ed8] px-2.5 py-0.5 text-[11px] font-semibold text-white transition hover:bg-[#1e40af]"
+            className="rounded bg-[#0071e3] px-2.5 py-0.5 text-[11px] font-semibold text-white transition hover:bg-[#0077ed]"
           >
             立即播放听力
           </button>

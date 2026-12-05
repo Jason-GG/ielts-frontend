@@ -18,7 +18,7 @@ interface CorpusWordListPanelProps {
 }
 
 const STATUS_BADGE: Record<Exclude<StatusFilter, 'all'>, { label: string; cls: string }> = {
-  unlearned: { label: '未学习', cls: 'bg-slate-100 text-slate-600' },
+  unlearned: { label: '未学习', cls: 'bg-surface-alt text-ink-600' },
   learning: { label: '学习中', cls: 'bg-amber-50 text-amber-700 border border-amber-200' },
   over_target: { label: '超标', cls: 'bg-rose-50 text-rose-600 border border-rose-200' },
   mastered: { label: '已掌握', cls: 'bg-emerald-50 text-emerald-700 border border-emerald-200' },
@@ -91,8 +91,8 @@ export function CorpusWordListPanel({
   }
 
   return (
-    <div className="mt-3 overflow-hidden rounded-2xl border border-ink-400/20 bg-surface shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-400/15 bg-slate-50/80 px-4 py-3">
+    <div className="mt-3 overflow-hidden rounded-2xl border border-hairline/80 bg-surface shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline/70 bg-surface-alt/80 px-4 py-3">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-xs font-bold text-ink-800">《{bookTitle}》词表详情</span>
           {(['all', 'unlearned', 'learning', 'over_target', 'mastered'] as StatusFilter[]).map((key) => {
@@ -107,8 +107,8 @@ export function CorpusWordListPanel({
                 }}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                   active
-                    ? 'bg-[#232634] text-white shadow-xs'
-                    : 'bg-white text-ink-600 ring-1 ring-ink-400/20 hover:bg-slate-100'
+                    ? 'bg-obsidian text-white shadow-xs'
+                    : 'bg-white text-ink-600 ring-1 ring-hairline hover:bg-surface-alt'
                 }`}
               >
                 {CORPUS_STATUS_LABELS[key]}
@@ -121,18 +121,18 @@ export function CorpusWordListPanel({
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-full border border-ink-400/20 bg-white p-0.5 text-[11px]">
+          <div className="inline-flex rounded-full border border-hairline bg-white p-0.5 text-[11px]">
             <button
               type="button"
               onClick={() => setAccent('uk')}
-              className={`rounded-full px-2 py-0.5 font-medium ${accent === 'uk' ? 'bg-[#ff5a4e] text-white' : 'text-ink-600'}`}
+              className={`rounded-full px-2 py-0.5 font-medium ${accent === 'uk' ? 'bg-brand-600 text-white' : 'text-ink-600'}`}
             >
               英音
             </button>
             <button
               type="button"
               onClick={() => setAccent('us')}
-              className={`rounded-full px-2 py-0.5 font-medium ${accent === 'us' ? 'bg-[#ff5a4e] text-white' : 'text-ink-600'}`}
+              className={`rounded-full px-2 py-0.5 font-medium ${accent === 'us' ? 'bg-brand-600 text-white' : 'text-ink-600'}`}
             >
               美音
             </button>
@@ -147,7 +147,7 @@ export function CorpusWordListPanel({
               }
             }}
             placeholder="筛选单词/中文..."
-            className="w-36 rounded-full border border-ink-400/25 bg-white px-3 py-1 text-xs focus:border-[#ff5a4e] focus:outline-none"
+            className="w-36 rounded-full border border-hairline bg-white px-3 py-1 text-xs focus:border-brand-600 focus:outline-none"
           />
           <button
             type="button"
@@ -155,14 +155,14 @@ export function CorpusWordListPanel({
               setAppliedSearch(search)
               setPage(0)
             }}
-            className="rounded-full bg-ink-800 px-2.5 py-1 text-xs text-white hover:bg-ink-900"
+            className="rounded-full bg-obsidian px-2.5 py-1 text-xs text-white hover:bg-ink-800"
           >
             筛选
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-ink-400/25 bg-white px-2.5 py-1 text-xs text-ink-600 hover:bg-slate-100"
+            className="rounded-full border border-hairline bg-white px-2.5 py-1 text-xs text-ink-600 hover:bg-surface-alt"
           >
             收起 ▲
           </button>
@@ -178,7 +178,7 @@ export function CorpusWordListPanel({
             <button
               type="button"
               onClick={() => setStatus('all')}
-              className="ml-2 font-medium text-[#ff5a4e] hover:underline"
+              className="ml-2 font-medium text-brand-600 hover:underline"
             >
               查看全部词条
             </button>
@@ -188,7 +188,7 @@ export function CorpusWordListPanel({
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-ink-400/15 bg-slate-50/50 text-[11px] text-ink-400">
+              <tr className="border-b border-hairline/70 bg-surface-alt/60 text-[11px] text-ink-500">
                 <th className="w-12 px-4 py-2.5 font-medium">序号</th>
                 <th className="px-3 py-2.5 font-medium">单词 / 音标</th>
                 <th className="w-24 px-3 py-2.5 font-medium">发音</th>
@@ -203,7 +203,7 @@ export function CorpusWordListPanel({
                 const badge = STATUS_BADGE[st] || STATUS_BADGE.unlearned
                 const isPlaying = playingId === w.id
                 return (
-                  <tr key={w.id} className="hover:bg-slate-50/70">
+                  <tr key={w.id} className="hover:bg-surface-alt/70">
                     <td className="px-4 py-2.5 text-ink-400">{page * PAGE_SIZE + idx + 1}</td>
                     <td className="px-3 py-2.5">
                       <div className="font-bold text-ink-900">{w.word}</div>
@@ -217,8 +217,8 @@ export function CorpusWordListPanel({
                           title="播放英音"
                           className={`rounded-full px-2 py-0.5 text-[11px] transition ${
                             isPlaying
-                              ? 'bg-[#ff5a4e] text-white'
-                              : 'bg-slate-100 text-ink-600 hover:bg-[#ff5a4e]/15 hover:text-[#ff5a4e]'
+                              ? 'bg-brand-600 text-white'
+                              : 'bg-surface-alt text-ink-600 hover:bg-brand-50 hover:text-brand-700'
                           }`}
                         >
                           🔊 英
@@ -227,7 +227,7 @@ export function CorpusWordListPanel({
                           type="button"
                           onClick={() => handlePlay(w, 'us')}
                           title="播放美音"
-                          className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-ink-600 transition hover:bg-brand-100 hover:text-brand-700"
+                          className="rounded-full bg-surface-alt px-2 py-0.5 text-[11px] text-ink-600 transition hover:bg-brand-50 hover:text-brand-700"
                         >
                           美
                         </button>
@@ -262,8 +262,8 @@ export function CorpusWordListPanel({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-400/15 bg-slate-50/50 px-4 py-2.5 text-xs">
-        <span className="text-ink-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline/70 bg-surface-alt/50 px-4 py-2.5 text-xs">
+        <span className="text-ink-500">
           共 {total} 词 · 第 {page + 1} / {totalPages} 页
         </span>
         <div className="flex items-center gap-2">
@@ -271,7 +271,7 @@ export function CorpusWordListPanel({
             type="button"
             disabled={page <= 0}
             onClick={() => setPage((p) => Math.max(0, p - 1))}
-            className="rounded-full border border-ink-400/25 bg-white px-3 py-1 text-ink-700 disabled:opacity-40"
+            className="rounded-full border border-hairline bg-white px-3 py-1 text-ink-700 hover:bg-surface-alt disabled:opacity-40"
           >
             上一页
           </button>
@@ -279,14 +279,14 @@ export function CorpusWordListPanel({
             type="button"
             disabled={page + 1 >= totalPages}
             onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-            className="rounded-full border border-ink-400/25 bg-white px-3 py-1 text-ink-700 disabled:opacity-40"
+            className="rounded-full border border-hairline bg-white px-3 py-1 text-ink-700 hover:bg-surface-alt disabled:opacity-40"
           >
             下一页
           </button>
           <button
             type="button"
             onClick={() => onStartPractice(bookId)}
-            className="rounded-full bg-[#ff5a4e] px-3.5 py-1 font-medium text-white hover:bg-[#e84b40]"
+            className="apple-pill-primary px-3.5 py-1 font-medium"
           >
             去刷本词书 ›
           </button>

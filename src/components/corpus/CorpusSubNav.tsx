@@ -42,23 +42,23 @@ export function CorpusSubNav({ active }: { active: CorpusSectionKey }) {
             to={tab.to}
             className={`group flex items-center justify-between rounded-2xl border px-4 py-3 transition ${
               isActive
-                ? 'border-[#ff5a4e]/40 bg-gradient-to-r from-[#fff5f4] to-white shadow-sm ring-1 ring-[#ff5a4e]/25'
-                : 'border-ink-400/15 bg-surface hover:border-[#ff5a4e]/35 hover:bg-slate-50/70'
+                ? 'border-brand-600/35 bg-brand-50/70 shadow-xs ring-1 ring-brand-600/20'
+                : 'border-hairline/80 bg-surface hover:border-brand-600/35 hover:bg-surface-alt/70'
             }`}
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span
-                  className={`truncate text-sm font-bold ${
-                    isActive ? 'text-[#ff5a4e]' : 'text-ink-900 group-hover:text-[#ff5a4e]'
+                  className={`truncate text-sm font-semibold ${
+                    isActive ? 'text-brand-600' : 'text-ink-900 group-hover:text-brand-600'
                   }`}
                 >
                   {tab.title}
                 </span>
                 {tab.badge && (
                   <span
-                    className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
-                      isActive ? 'bg-[#ff5a4e] text-white' : 'bg-rose-50 text-[#ff5a4e]'
+                    className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none ${
+                      isActive ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700'
                     }`}
                   >
                     {tab.badge}
@@ -68,8 +68,8 @@ export function CorpusSubNav({ active }: { active: CorpusSectionKey }) {
               <p className="mt-0.5 truncate text-[11px] text-ink-500">{tab.subtitle}</p>
             </div>
             <span
-              className={`ml-2 shrink-0 text-xs font-semibold ${
-                isActive ? 'text-[#ff5a4e]' : 'text-ink-400 group-hover:text-[#ff5a4e]'
+              className={`ml-2 shrink-0 text-xs font-medium ${
+                isActive ? 'text-brand-600' : 'text-ink-400 group-hover:text-brand-600'
               }`}
             >
               {isActive ? '当前' : '进入 ›'}

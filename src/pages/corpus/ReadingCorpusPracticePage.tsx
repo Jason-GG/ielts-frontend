@@ -373,7 +373,7 @@ export function ReadingCorpusPracticePage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f5f7fa] text-sm text-ink-600">
+      <div className="flex min-h-screen items-center justify-center bg-surface-alt text-sm text-ink-600">
         正在加载刘夏来阅读语料库训练题集…
       </div>
     )
@@ -381,14 +381,14 @@ export function ReadingCorpusPracticePage() {
 
   if (errorMsg || words.length === 0) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#f5f7fa] p-6 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface-alt p-6 text-center">
         <div className="rounded-2xl border border-ink-400/15 bg-white p-8 shadow-sm">
           <h2 className="text-lg font-bold text-ink-900">{errorMsg || '当前词书暂无可练习内容'}</h2>
           <p className="mt-2 text-xs text-ink-500">请返回刘夏来雅思阅读语料库选择其他词书或范围。</p>
           <button
             type="button"
             onClick={() => navigate(backUrl)}
-            className="mt-5 rounded-full bg-[#ff5a4e] px-6 py-2 text-xs font-bold text-white"
+            className="mt-5 rounded-full bg-brand-600 px-6 py-2 text-xs font-bold text-white"
           >
             返回阅读语料库
           </button>
@@ -407,7 +407,7 @@ export function ReadingCorpusPracticePage() {
     const displayedItems = onlyWrongReport ? rec.items.filter((i) => !i.is_correct) : rec.items
 
     return (
-      <div className="min-h-screen bg-[#f5f7fa] px-4 py-8">
+      <div className="min-h-screen bg-surface-alt px-4 py-8">
         <div className="mx-auto max-w-4xl space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-ink-400/15 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-5">
@@ -454,14 +454,14 @@ export function ReadingCorpusPracticePage() {
                   setHeadingSelections({})
                   setElapsedSeconds(0)
                 }}
-                className="rounded-full bg-[#ff5a4e] px-5 py-2 text-xs font-bold text-white hover:bg-[#e84b40]"
+                className="rounded-full bg-brand-600 px-5 py-2 text-xs font-bold text-white hover:bg-brand-500"
               >
                 再练一轮
               </button>
               <button
                 type="button"
                 onClick={() => navigate(backUrl)}
-                className="rounded-full bg-[#232634] px-5 py-2 text-xs font-bold text-white hover:bg-[#11131a]"
+                className="rounded-full bg-obsidian px-5 py-2 text-xs font-bold text-white hover:bg-ink-800"
               >
                 返回阅读语料库
               </button>
@@ -536,9 +536,9 @@ export function ReadingCorpusPracticePage() {
   const progressPct = Math.round(((currentIdx + 1) / Math.max(1, words.length)) * 100)
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f7fa]">
+    <div className="flex min-h-screen flex-col bg-surface-alt">
       {/* Distraction-free Top Exam/Practice Header */}
-      <header className="sticky top-0 z-30 border-b border-ink-400/15 bg-white/95 backdrop-blur">
+      <header className="apple-glass-nav sticky top-0 z-30 border-b border-hairline/70">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
@@ -553,7 +553,7 @@ export function ReadingCorpusPracticePage() {
                 <h1 className="text-sm font-extrabold text-ink-900 sm:text-base">{bookMeta?.title}</h1>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                    mode === 'test' ? 'bg-[#232634] text-white' : 'bg-[#ff5a4e]/15 text-[#ff5a4e]'
+                    mode === 'test' ? 'bg-obsidian text-white' : 'bg-brand-600/15 text-brand-600'
                   }`}
                 >
                   {mode === 'test' ? '计时测评模式' : '学习精练模式'}
@@ -576,7 +576,7 @@ export function ReadingCorpusPracticePage() {
                   type="button"
                   onClick={() => setAccent('uk')}
                   className={`rounded-full px-2.5 py-0.5 font-semibold ${
-                    accent === 'uk' ? 'bg-[#ff5a4e] text-white' : 'text-ink-600'
+                    accent === 'uk' ? 'bg-brand-600 text-white' : 'text-ink-600'
                   }`}
                 >
                   英音
@@ -585,7 +585,7 @@ export function ReadingCorpusPracticePage() {
                   type="button"
                   onClick={() => setAccent('us')}
                   className={`rounded-full px-2.5 py-0.5 font-semibold ${
-                    accent === 'us' ? 'bg-[#ff5a4e] text-white' : 'text-ink-600'
+                    accent === 'us' ? 'bg-brand-600 text-white' : 'text-ink-600'
                   }`}
                 >
                   美音
@@ -597,7 +597,7 @@ export function ReadingCorpusPracticePage() {
               type="button"
               disabled={submitting}
               onClick={handleFinishAndSubmit}
-              className="rounded-full bg-[#ff5a4e] px-4 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#e84b40] disabled:opacity-50"
+              className="rounded-full bg-brand-600 px-4 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-brand-500 disabled:opacity-50"
             >
               {submitting ? '交卷中…' : mode === 'test' ? '交卷查看成绩' : '结束学习并结算'}
             </button>
@@ -605,7 +605,7 @@ export function ReadingCorpusPracticePage() {
         </div>
         <div className="h-1 w-full bg-slate-100">
           <div
-            className="h-full bg-gradient-to-r from-[#ff5a4e] to-[#ff7d6b] transition-all duration-300"
+            className="h-full bg-gradient-to-r from-brand-600 to-brand-400 transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -621,7 +621,7 @@ export function ReadingCorpusPracticePage() {
                 const d = attempts[w.id]
                 const isCur = idx === currentIdx
                 let cls = 'bg-white text-ink-600 border-ink-400/20'
-                if (isCur) cls = 'bg-[#232634] text-white border-[#232634]'
+                if (isCur) cls = 'bg-obsidian text-white border-obsidian'
                 else if (d?.checked && d.is_correct) cls = 'bg-emerald-50 text-emerald-700 border-emerald-300'
                 else if (d?.checked && !d.is_correct) cls = 'bg-rose-50 text-rose-600 border-rose-300'
                 else if (d || headingSelections[w.id]) cls = 'bg-amber-50 text-amber-800 border-amber-300'
@@ -666,7 +666,7 @@ export function ReadingCorpusPracticePage() {
                     <button
                       type="button"
                       onClick={() => playAudio(currentWord)}
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fff1f0] text-lg text-[#ff5a4e] hover:bg-[#ff5a4e] hover:text-white"
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-lg text-brand-600 hover:bg-brand-600 hover:text-white"
                       title="播放发音"
                     >
                       🔊
@@ -695,12 +695,12 @@ export function ReadingCorpusPracticePage() {
                     const isSelected = currentDraft?.selected_option === opt
                     const isCorrectOpt = opt === (extra.correct_meaning_zh || currentWord.meaning_zh)
                     let btnCls =
-                      'border-ink-400/20 bg-white text-ink-800 hover:border-[#ff5a4e]/50 hover:bg-[#fff8f7]'
+                      'border-ink-400/20 bg-white text-ink-800 hover:border-brand-600/50 hover:bg-brand-50/70'
                     if (currentDraft?.checked) {
                       if (isCorrectOpt) btnCls = 'border-emerald-500 bg-emerald-50 text-emerald-800 font-bold'
                       else if (isSelected && !isCorrectOpt) btnCls = 'border-rose-500 bg-rose-50 text-rose-700'
                     } else if (isSelected) {
-                      btnCls = 'border-[#ff5a4e] bg-[#fff3f2] text-[#ff5a4e] font-bold'
+                      btnCls = 'border-brand-600 bg-brand-50 text-brand-600 font-bold'
                     }
 
                     return (
@@ -724,7 +724,7 @@ export function ReadingCorpusPracticePage() {
                     <button
                       type="button"
                       onClick={() => handleMarkUnknown(currentWord)}
-                      className="text-xs font-semibold text-ink-400 underline-offset-2 hover:text-[#ff5a4e] hover:underline"
+                      className="text-xs font-semibold text-ink-400 underline-offset-2 hover:text-brand-600 hover:underline"
                     >
                       不认识 / 模糊，直接看释义并记入错词本
                     </button>
@@ -775,7 +775,7 @@ export function ReadingCorpusPracticePage() {
                     <button
                       type="button"
                       onClick={() => playAudio(currentWord)}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#ff5a4e] shadow-2xs hover:bg-[#ff5a4e] hover:text-white"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-brand-600 shadow-2xs hover:bg-brand-600 hover:text-white"
                       title="播放发音"
                     >
                       🔊
@@ -794,12 +794,12 @@ export function ReadingCorpusPracticePage() {
                     const isSelected = currentDraft?.selected_option === opt
                     const isCorrectOpt = opt === extra.correct_option
                     let btnCls =
-                      'border-ink-400/20 bg-white text-ink-800 hover:border-[#ff5a4e]/50 hover:bg-[#fff8f7]'
+                      'border-ink-400/20 bg-white text-ink-800 hover:border-brand-600/50 hover:bg-brand-50/70'
                     if (currentDraft?.checked) {
                       if (isCorrectOpt) btnCls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold'
                       else if (isSelected && !isCorrectOpt) btnCls = 'border-rose-500 bg-rose-50 text-rose-700'
                     } else if (isSelected) {
-                      btnCls = 'border-[#ff5a4e] bg-[#fff3f2] text-[#ff5a4e] font-bold'
+                      btnCls = 'border-brand-600 bg-brand-50 text-brand-600 font-bold'
                     }
                     return (
                       <button
@@ -878,15 +878,15 @@ export function ReadingCorpusPracticePage() {
                     )}
                   </div>
 
-                  <div className="rounded-2xl border border-[#ff5a4e]/25 bg-[#fff9f8] p-4">
-                    <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#ff5a4e]">
+                  <div className="rounded-2xl border border-brand-600/25 bg-brand-50/60 p-4">
+                    <div className="mb-2 text-xs font-bold uppercase tracking-wider text-brand-600">
                       Statement 题目陈述
                     </div>
                     <p className="text-sm font-semibold leading-relaxed text-ink-900">
                       {extra.statement_en}
                     </p>
                     {(showTranslation || currentDraft?.checked) && extra.statement_zh && (
-                      <p className="mt-2.5 border-t border-[#ff5a4e]/15 pt-2 text-xs text-ink-500">
+                      <p className="mt-2.5 border-t border-brand-600/15 pt-2 text-xs text-ink-500">
                         {extra.statement_zh}
                       </p>
                     )}
@@ -902,12 +902,12 @@ export function ReadingCorpusPracticePage() {
                       const isSelected = currentDraft?.selected_option === opt
                       const isCorrectOpt = opt === extra.correct_option
                       let cls =
-                        'border-ink-400/20 bg-white text-ink-800 hover:border-[#ff5a4e] hover:bg-[#fff6f5]'
+                        'border-ink-400/20 bg-white text-ink-800 hover:border-brand-600 hover:bg-brand-50/70'
                       if (currentDraft?.checked) {
                         if (isCorrectOpt) cls = 'border-emerald-500 bg-emerald-50 text-emerald-800'
                         else if (isSelected && !isCorrectOpt) cls = 'border-rose-500 bg-rose-50 text-rose-700'
                       } else if (isSelected) {
-                        cls = 'border-[#ff5a4e] bg-[#ff5a4e] text-white'
+                        cls = 'border-brand-600 bg-brand-600 text-white'
                       }
                       return (
                         <button
@@ -971,8 +971,8 @@ export function ReadingCorpusPracticePage() {
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-2xl bg-[#232634] p-5 text-white">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#ff8b82]">
+                <div className="mt-4 rounded-2xl bg-obsidian p-5 text-white">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#80c0ff]">
                     IELTS Academic Complex Sentence
                   </div>
                   <p className="mt-2 text-base font-medium leading-relaxed">{extra.sentence_en}</p>
@@ -995,7 +995,7 @@ export function ReadingCorpusPracticePage() {
                     <button
                       type="button"
                       onClick={() => resetSentenceSplit(currentWord.id)}
-                      className="font-semibold text-ink-500 hover:text-[#ff5a4e]"
+                      className="font-semibold text-ink-500 hover:text-brand-600"
                     >
                       ↺ 重置拆解
                     </button>
@@ -1015,8 +1015,8 @@ export function ReadingCorpusPracticePage() {
                             onClick={() => setActivePhraseId(isPicked ? null : phrase.id)}
                             className={`rounded-xl border px-3.5 py-2 text-left text-xs font-semibold shadow-2xs transition ${
                               isPicked
-                                ? 'border-[#ff5a4e] bg-[#ff5a4e] text-white'
-                                : 'border-ink-400/20 bg-white text-ink-800 hover:border-[#ff5a4e]/60'
+                                ? 'border-brand-600 bg-brand-600 text-white'
+                                : 'border-ink-400/20 bg-white text-ink-800 hover:border-brand-600/60'
                             }`}
                           >
                             <div>{phrase.text}</div>
@@ -1058,14 +1058,14 @@ export function ReadingCorpusPracticePage() {
                         }}
                         className={`min-h-[96px] rounded-2xl border-2 p-3.5 transition ${
                           activePhraseId
-                            ? 'cursor-pointer border-[#ff5a4e]/50 bg-[#fff8f7]'
+                            ? 'cursor-pointer border-brand-600/50 bg-brand-50/70'
                             : 'border-ink-400/15 bg-slate-50/50'
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-extrabold text-ink-900">{cat.label}</span>
                           {activePhraseId && (
-                            <span className="text-[10px] font-semibold text-[#ff5a4e]">点击放入此处</span>
+                            <span className="text-[10px] font-semibold text-brand-600">点击放入此处</span>
                           )}
                         </div>
                         {cat.hint && <p className="mt-0.5 text-[11px] text-ink-400">{cat.hint}</p>}
@@ -1110,7 +1110,7 @@ export function ReadingCorpusPracticePage() {
                     <button
                       type="button"
                       onClick={() => checkSentenceSplit(currentWord)}
-                      className="rounded-full bg-[#ff5a4e] px-7 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#e84b40]"
+                      className="rounded-full bg-brand-600 px-7 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-brand-500"
                     >
                       核对意群拆解
                     </button>
@@ -1132,7 +1132,7 @@ export function ReadingCorpusPracticePage() {
                           (extra.categories || []).find((c) => c.value === p.category)?.label || p.category
                         return (
                           <div key={p.id} className="text-ink-700">
-                            <span className="mr-2 rounded bg-white px-2 py-0.5 font-bold text-[#ff5a4e]">
+                            <span className="mr-2 rounded bg-white px-2 py-0.5 font-bold text-brand-600">
                               {catLabel}
                             </span>
                             <span className="font-medium">{p.text}</span>
@@ -1175,7 +1175,7 @@ export function ReadingCorpusPracticePage() {
                     <button
                       type="button"
                       onClick={() => resetParagraphQuestion(currentWord.id)}
-                      className="font-semibold text-ink-500 hover:text-[#ff5a4e]"
+                      className="font-semibold text-ink-500 hover:text-brand-600"
                     >
                       ↺ 重做本题
                     </button>
@@ -1191,7 +1191,7 @@ export function ReadingCorpusPracticePage() {
                 {/* Step 1: Select Topic Sentence(s) */}
                 <div className="mt-5">
                   <div className="mb-3 flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#ff5a4e] text-xs font-bold text-white">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
                       1
                     </span>
                     <h2 className="text-sm font-extrabold text-ink-900">
@@ -1205,8 +1205,8 @@ export function ReadingCorpusPracticePage() {
                       const step1Checked = Boolean(step1CheckedMap[currentWord.id])
                       let badge: { label: string; cls: string } | null = null
                       let cardCls = chosen
-                        ? 'border-[#ff5a4e] bg-[#fff5f4]'
-                        : 'border-ink-400/20 bg-slate-50/50 hover:border-[#ff5a4e]/40'
+                        ? 'border-brand-600 bg-brand-50'
+                        : 'border-ink-400/20 bg-slate-50/50 hover:border-brand-600/40'
 
                       if (step1Checked) {
                         if (chosen && s.is_topic) {
@@ -1253,7 +1253,7 @@ export function ReadingCorpusPracticePage() {
                         type="button"
                         disabled={(topicSelections[currentWord.id] || []).length === 0}
                         onClick={() => checkParagraphStep1(currentWord)}
-                        className="rounded-full bg-[#232634] px-6 py-2 text-xs font-bold text-white hover:bg-[#ff5a4e] disabled:opacity-40"
+                        className="rounded-full bg-obsidian px-6 py-2 text-xs font-bold text-white hover:bg-brand-600 disabled:opacity-40"
                       >
                         核对中心句并进入第 2 关
                       </button>
@@ -1265,7 +1265,7 @@ export function ReadingCorpusPracticePage() {
                 {(step1CheckedMap[currentWord.id] || mode === 'test') && (
                   <div className="mt-6 border-t border-ink-400/15 pt-5">
                     <div className="mb-3 flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#232634] text-xs font-bold text-white">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-obsidian text-xs font-bold text-white">
                         2
                       </span>
                       <h3 className="text-sm font-extrabold text-ink-900">
@@ -1278,8 +1278,8 @@ export function ReadingCorpusPracticePage() {
                         const selected = headingSelections[currentWord.id] === h.id
                         const checked = Boolean(currentDraft?.checked)
                         let cls = selected
-                          ? 'border-[#ff5a4e] bg-[#fff5f4] font-semibold'
-                          : 'border-ink-400/20 bg-white hover:border-[#ff5a4e]/50'
+                          ? 'border-brand-600 bg-brand-50 font-semibold'
+                          : 'border-ink-400/20 bg-white hover:border-brand-600/50'
                         if (checked) {
                           if (h.is_correct) cls = 'border-emerald-500 bg-emerald-50 font-bold text-emerald-900'
                           else if (selected && !h.is_correct) cls = 'border-rose-500 bg-rose-50 text-rose-700'
@@ -1340,7 +1340,7 @@ export function ReadingCorpusPracticePage() {
             <button
               type="button"
               onClick={() => setCurrentIdx((i) => Math.min(words.length - 1, i + 1))}
-              className="rounded-full bg-[#232634] px-6 py-2 text-xs font-bold text-white hover:bg-[#ff5a4e]"
+              className="rounded-full bg-obsidian px-6 py-2 text-xs font-bold text-white hover:bg-brand-600"
             >
               下一题 →
             </button>
@@ -1349,7 +1349,7 @@ export function ReadingCorpusPracticePage() {
               type="button"
               disabled={submitting}
               onClick={handleFinishAndSubmit}
-              className="rounded-full bg-[#ff5a4e] px-6 py-2 text-xs font-bold text-white hover:bg-[#e84b40]"
+              className="rounded-full bg-brand-600 px-6 py-2 text-xs font-bold text-white hover:bg-brand-500"
             >
               {submitting ? '提交中…' : '完成并提交成绩'}
             </button>

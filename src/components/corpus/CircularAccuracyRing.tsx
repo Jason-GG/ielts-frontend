@@ -21,12 +21,12 @@ export function CircularAccuracyRing({
   const passed = hasValue && clamped >= targetAccuracy
 
   const strokeColor = !hasValue
-    ? '#cbd5e1'
+    ? '#d2d2d7'
     : passed
-      ? '#10b981'
+      ? '#1a7f37'
       : clamped >= targetAccuracy - 15
-        ? '#f59e0b'
-        : '#ff5a4e'
+        ? '#b45309'
+        : '#d93025'
 
   return (
     <div className="relative inline-flex shrink-0 flex-col items-center">
@@ -37,7 +37,7 @@ export function CircularAccuracyRing({
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#e8eaf0"
+            stroke="#e8e8ed"
             strokeWidth={strokeWidth}
           />
           <circle
@@ -55,8 +55,14 @@ export function CircularAccuracyRing({
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-tight">
           <span
-            className={`font-bold ${compact ? 'text-xs' : 'text-sm'} ${
-              !hasValue ? 'text-ink-400' : passed ? 'text-emerald-600' : 'text-[#ff5a4e]'
+            className={`font-semibold ${compact ? 'text-xs' : 'text-sm'} ${
+              !hasValue
+                ? 'text-ink-400'
+                : passed
+                  ? 'text-emerald-700'
+                  : clamped >= targetAccuracy - 15
+                    ? 'text-amber-700'
+                    : 'text-rose-600'
             }`}
           >
             {hasValue ? `${clamped}%` : '暂无'}

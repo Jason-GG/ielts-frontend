@@ -64,7 +64,7 @@ export function BookingModal({ target, onClose }: BookingModalProps) {
           <button
             type="button"
             onClick={handleClose}
-            className="mt-5 rounded-full bg-brand-600 px-6 py-2 text-sm text-white hover:bg-brand-700"
+            className="apple-pill-primary mt-5 px-6 py-2 text-sm"
           >
             完成
           </button>
@@ -72,11 +72,11 @@ export function BookingModal({ target, onClose }: BookingModalProps) {
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           {target?.planName && (
-            <div className="rounded-lg bg-brand-50 px-3 py-2 text-xs text-brand-700">
+            <div className="rounded-xl bg-brand-50 px-3.5 py-2.5 text-xs text-brand-700">
               所选项目：<span className="font-semibold">{target.planName}</span>
             </div>
           )}
-          {error && <div className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">{error}</div>}
+          {error && <div className="rounded-xl bg-rose-50 px-3.5 py-2 text-xs text-rose-600">{error}</div>}
           <div>
             <label className="mb-1 block text-xs text-ink-600">您的称呼 *</label>
             <input
@@ -84,7 +84,7 @@ export function BookingModal({ target, onClose }: BookingModalProps) {
               value={contactName}
               onChange={(e) => setContactName(e.target.value)}
               placeholder="请输入姓名或昵称"
-              className="w-full rounded-lg border border-ink-400/30 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+              className="w-full rounded-xl border border-hairline px-3 py-2 text-sm focus:border-brand-600 focus:outline-none"
             />
           </div>
           <div>
@@ -94,7 +94,7 @@ export function BookingModal({ target, onClose }: BookingModalProps) {
               value={contactInfo}
               onChange={(e) => setContactInfo(e.target.value)}
               placeholder="方便助教老师添加您沟通"
-              className="w-full rounded-lg border border-ink-400/30 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+              className="w-full rounded-xl border border-hairline px-3 py-2 text-sm focus:border-brand-600 focus:outline-none"
             />
           </div>
           <div>
@@ -105,13 +105,13 @@ export function BookingModal({ target, onClose }: BookingModalProps) {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="例如：下月机考，目标总分 7.0（小分 6.5）"
-              className="w-full rounded-lg border border-ink-400/30 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+              className="w-full rounded-xl border border-hairline px-3 py-2 text-sm focus:border-brand-600 focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="mt-2 rounded-full bg-brand-600 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+            className="apple-pill-primary mt-2 py-2.5 text-sm font-medium disabled:opacity-50"
           >
             {busy ? '正在提交...' : '立即提交预约'}
           </button>

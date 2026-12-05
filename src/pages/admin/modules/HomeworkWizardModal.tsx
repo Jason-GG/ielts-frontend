@@ -744,7 +744,7 @@ export function HomeworkWizardModal({
             </div>
           </div>
 
-          <div style={{ fontSize: 12, color: 'var(--text-secondary)', background: '#F7FAFF', padding: '10px 14px', borderRadius: 8, border: '1px solid #DCE7FF' }}>
+          <div style={{ fontSize: 12, color: 'var(--text-secondary)', background: 'var(--primary-bg)', padding: '10px 14px', borderRadius: 10, border: '1px solid var(--primary-light)' }}>
             {t('即将布置')}：<strong>{title.trim() || selectedResource?.title}</strong> ·{' '}
             {targetMode === 'class'
               ? `${t('下发至')} ${selectedClassIds.length} ${t('个班级')}`

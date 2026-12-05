@@ -33,26 +33,25 @@ const SKILL_CARD_THEMES: Record<
   }
 > = {
   listening: {
-    cardBorder: 'border-sky-200/80 hover:border-sky-300',
-    cardBg: 'bg-sky-50/35',
-    accentBar: 'bg-sky-500',
-    badgeClass: 'bg-sky-600 text-white',
-    buttonClass: 'border-sky-200 bg-white text-sky-700 hover:bg-sky-600 hover:text-white hover:border-sky-600',
+    cardBorder: 'border-hairline/80 hover:border-brand-400/70',
+    cardBg: 'bg-surface-alt/45',
+    accentBar: 'bg-brand-600',
+    badgeClass: 'bg-brand-50 text-brand-700',
+    buttonClass: 'border-brand-600 bg-white text-brand-600 hover:bg-brand-600 hover:text-white',
   },
   reading: {
-    cardBorder: 'border-emerald-200/80 hover:border-emerald-300',
-    cardBg: 'bg-emerald-50/35',
-    accentBar: 'bg-emerald-500',
-    badgeClass: 'bg-emerald-600 text-white',
-    buttonClass:
-      'border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-600 hover:text-white hover:border-emerald-600',
+    cardBorder: 'border-hairline/80 hover:border-brand-400/70',
+    cardBg: 'bg-surface-alt/45',
+    accentBar: 'bg-obsidian',
+    badgeClass: 'bg-obsidian text-white',
+    buttonClass: 'border-hairline bg-white text-ink-900 hover:border-brand-600 hover:bg-brand-600 hover:text-white',
   },
   writing: {
-    cardBorder: 'border-amber-200/80 hover:border-amber-300',
-    cardBg: 'bg-amber-50/35',
-    accentBar: 'bg-amber-500',
-    badgeClass: 'bg-amber-600 text-white',
-    buttonClass: 'border-amber-200 bg-white text-amber-800 hover:bg-amber-600 hover:text-white hover:border-amber-600',
+    cardBorder: 'border-hairline/80 hover:border-brand-400/70',
+    cardBg: 'bg-surface-alt/45',
+    accentBar: 'bg-ink-500',
+    badgeClass: 'bg-white text-ink-700 ring-1 ring-hairline/90',
+    buttonClass: 'border-hairline bg-white text-ink-900 hover:border-brand-600 hover:bg-brand-600 hover:text-white',
   },
 }
 
@@ -189,7 +188,7 @@ export function JijingRankingPage({
             onClick={() => {
               if (singleUrl) navigate(singleUrl)
             }}
-            className={`shrink-0 rounded-lg border px-3 py-1 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${theme.buttonClass}`}
+            className={`shrink-0 rounded-full border px-3.5 py-1 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${theme.buttonClass}`}
           >
             {meta.singleActionLabel} →
           </button>
@@ -203,22 +202,22 @@ export function JijingRankingPage({
       <section
         key={part.partNumber}
         data-jijing-part={part.partNumber}
-        className="overflow-hidden rounded-2xl border border-ink-400/15 bg-surface shadow-sm transition hover:border-brand-300/80 hover:shadow-md"
+        className="overflow-hidden rounded-2xl border border-hairline/80 bg-surface shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition hover:border-brand-300"
       >
         {/* IELTS Exam Part Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-400/10 bg-gradient-to-r from-brand-50/80 via-surface to-surface px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline/70 bg-surface-alt/70 px-5 py-3.5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center rounded-lg bg-brand-700 px-3 py-1 text-xs font-extrabold tracking-wide text-white shadow-xs">
+            <span className="inline-flex items-center rounded-full bg-obsidian px-3 py-1 text-xs font-semibold tracking-wide text-white">
               {part.label}
             </span>
-            <h3 className="text-base font-bold text-ink-900">{part.title}</h3>
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent-50 px-2.5 py-0.5 text-[11px] font-semibold text-accent-600 ring-1 ring-accent-100">
+            <h3 className="text-base font-semibold tracking-[-0.015em] text-ink-900">{part.title}</h3>
+            <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-medium text-brand-700">
               高频热度 {part.hitFrequency}
             </span>
-            <span className="rounded-full bg-surface-alt px-2.5 py-0.5 text-[11px] font-medium text-ink-600">
+            <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-600 ring-1 ring-hairline/80">
               共 {part.totalQuestions} 题
             </span>
-            <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700">
+            <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-700 ring-1 ring-hairline/80">
               已完成 {part.completedSubjects}/{part.totalSubjects} 科
             </span>
             <StatusPill status={part.status} />
@@ -227,7 +226,7 @@ export function JijingRankingPage({
           <button
             type="button"
             onClick={() => navigate(buildCombinedPartPracticeUrl(part.partNumber))}
-            className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-brand-700"
+            className="apple-pill-primary gap-1.5 px-4 py-2 text-xs font-medium"
           >
             <span>开始 {part.label} 综合实考 (听+读+写)</span>
             <span aria-hidden="true">→</span>
@@ -249,53 +248,50 @@ export function JijingRankingPage({
       <Breadcrumb current={breadcrumb} />
 
       {/* IELTS Exam Center Hero Banner */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 p-6 text-white shadow-md">
-        <span className="pointer-events-none absolute -right-12 -top-14 h-48 w-48 rounded-full border-2 border-white/10" />
-        <span className="pointer-events-none absolute -bottom-10 right-24 h-32 w-32 rounded-full bg-white/5" />
-
+      <section className="relative overflow-hidden rounded-3xl bg-obsidian p-6 text-white shadow-[0_12px_36px_rgba(0,0,0,0.08)] sm:p-7">
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded bg-[#d32f2f] px-2 py-0.5 text-[11px] font-black tracking-wider text-white">
+              <span className="inline-flex items-center rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-white">
                 IELTS
               </span>
-              <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand-100">
+              <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/80">
                 Listening + Reading + Writing 三科同卷
               </span>
             </div>
-            <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight">{title}</h1>
-            <p className="mt-1.5 text-xs leading-relaxed text-brand-100 sm:text-sm">
+            <h1 className="mt-2.5 text-2xl font-semibold tracking-[-0.025em] sm:text-[28px]">{title}</h1>
+            <p className="mt-1.5 text-xs leading-relaxed text-white/75 sm:text-sm">
               按真实雅思机考节奏将高频机经编排为 Part 1 – Part {totalParts || 20}，每个 Part 同步集合
               <strong className="text-white"> 听力 · 阅读 · 写作 </strong>
               三科真题。可一键开启三科综合实考自动判分，也可随时切入单科专项精练。
             </p>
-            <p className="mt-2 text-[11px] text-brand-200">榜单更新于 {updatedAt}</p>
+            <p className="mt-2 text-[11px] text-white/55">榜单更新于 {updatedAt}</p>
           </div>
 
           <div className="flex flex-col gap-3 sm:min-w-[300px]">
             <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-xl bg-white/10 px-3 py-2.5 backdrop-blur-xs">
-                <div className="text-[11px] text-brand-200">综合 Part 数</div>
-                <div className="mt-0.5 text-lg font-extrabold">{totalParts}</div>
-                <div className="text-[10px] text-brand-200">已完成 {completedParts} 个</div>
+              <div className="rounded-2xl bg-white/8 px-3 py-2.5">
+                <div className="text-[11px] text-white/60">综合 Part 数</div>
+                <div className="mt-0.5 text-lg font-semibold">{totalParts}</div>
+                <div className="text-[10px] text-white/55">已完成 {completedParts} 个</div>
               </div>
-              <div className="rounded-xl bg-white/10 px-3 py-2.5 backdrop-blur-xs">
-                <div className="text-[11px] text-brand-200">三科进度</div>
-                <div className="mt-0.5 text-lg font-extrabold">
+              <div className="rounded-2xl bg-white/8 px-3 py-2.5">
+                <div className="text-[11px] text-white/60">三科进度</div>
+                <div className="mt-0.5 text-lg font-semibold">
                   {completedItems}/{totalItems}
                 </div>
-                <div className="text-[10px] text-brand-200">完成率 {completionPct}%</div>
+                <div className="text-[10px] text-white/55">完成率 {completionPct}%</div>
               </div>
-              <div className="rounded-xl bg-white/10 px-3 py-2.5 backdrop-blur-xs">
-                <div className="text-[11px] text-brand-200">单 Part 结构</div>
-                <div className="mt-0.5 text-lg font-extrabold">听·读·写</div>
-                <div className="text-[10px] text-brand-200">官方机考界面</div>
+              <div className="rounded-2xl bg-white/8 px-3 py-2.5">
+                <div className="text-[11px] text-white/60">单 Part 结构</div>
+                <div className="mt-0.5 text-lg font-semibold">听·读·写</div>
+                <div className="text-[10px] text-white/55">官方机考界面</div>
               </div>
             </div>
 
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15">
               <div
-                className="h-full rounded-full bg-accent-500 transition-all duration-300"
+                className="h-full rounded-full bg-[#2997ff] transition-all duration-300"
                 style={{ width: `${completionPct}%` }}
               />
             </div>
@@ -304,7 +300,7 @@ export function JijingRankingPage({
               <button
                 type="button"
                 onClick={() => navigate(buildCombinedPartPracticeUrl(recommendedPart.partNumber))}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-accent-600"
+                className="apple-pill-primary w-full gap-2 px-5 py-2.5 text-sm font-medium"
               >
                 <span>
                   {recommendedPart.status === '练习中'
@@ -319,7 +315,7 @@ export function JijingRankingPage({
       </section>
 
       {/* Part Quick-Jump & Skill / Progress Filter Bar */}
-      <section className="space-y-3.5 rounded-2xl border border-ink-400/15 bg-surface p-4 shadow-sm">
+      <section className="space-y-3.5 rounded-2xl border border-hairline/80 bg-surface p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
         {/* Part Quick-Jump Row */}
         <div className="flex flex-wrap items-center gap-2">
           <span className="mr-1 text-xs font-bold text-ink-600">Part 导航：</span>
@@ -376,10 +372,10 @@ export function JijingRankingPage({
                   key={opt.value}
                   type="button"
                   onClick={() => setSkillFilter(opt.value)}
-                  className={`rounded-lg border px-3 py-1 text-xs font-semibold transition ${
+                  className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                     active
                       ? 'border-brand-600 bg-brand-50 text-brand-700'
-                      : 'border-ink-400/15 bg-surface text-ink-600 hover:border-brand-300 hover:text-ink-900'
+                      : 'border-hairline/80 bg-surface text-ink-600 hover:border-brand-300 hover:text-ink-900'
                   }`}
                 >
                   {opt.label}
@@ -397,10 +393,10 @@ export function JijingRankingPage({
                   key={status}
                   type="button"
                   onClick={() => setProgressFilter(status)}
-                  className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                     active
-                      ? 'border-brand-600 bg-brand-600 text-white'
-                      : 'border-ink-400/15 bg-surface text-ink-600 hover:border-brand-300 hover:text-ink-900'
+                      ? 'border-obsidian bg-obsidian text-white'
+                      : 'border-hairline/80 bg-surface text-ink-600 hover:border-brand-300 hover:text-ink-900'
                   }`}
                 >
                   {status}

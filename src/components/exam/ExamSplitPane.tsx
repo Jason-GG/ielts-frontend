@@ -119,8 +119,8 @@ export function ExamSplitPane({
         <div
           className={`flex h-9 w-6 items-center justify-center rounded border text-[11px] font-bold shadow-sm transition ${
             dragging
-              ? 'border-[#1d4ed8] bg-[#1d4ed8] text-white'
-              : 'border-slate-300 bg-white text-slate-600 group-hover:border-[#1d4ed8] group-hover:text-[#1d4ed8]'
+              ? 'border-[#0071e3] bg-[#0071e3] text-white'
+              : 'border-slate-300 bg-white text-slate-600 group-hover:border-[#0071e3] group-hover:text-[#0071e3]'
           }`}
         >
           ↔

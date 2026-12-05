@@ -160,3 +160,33 @@ test('Footer.tsx implements Apple-style #f5f5f7 footnotes and 5-column directory
   }
   assert.equal(footer.includes('bg-navy-900'), false, 'Footer.tsx should replace legacy dark navy background')
 })
+
+test('Site-wide theme unification removes legacy competing palettes across Home, Corpus, Inner Pages, Admin, and Exam chrome', () => {
+  const legacyPattern =
+    /#(?:ff5a4e|e84b40|ff7d6b|ff8b82|fff5f4|232634|2b66ff|2d5cec|1a3fa8|eef3ff|f4f6fa|1a1d29|d32f2f|1e6a4b|1a5561|f1f6ce|8ec99a|562032|5d1d34|ff6384|fae55c|1d4ed8|1e40af|1e3a8a|2563eb)\b/i
+
+  const walk = (dir) => {
+    const out = []
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) out.push(...walk(full))
+      else if (/\.(tsx|ts|css)$/.test(entry.name)) out.push(full)
+    }
+    return out
+  }
+
+  const violations = []
+  for (const file of walk(path.join(ROOT, 'src'))) {
+    const src = fs.readFileSync(file, 'utf8')
+    const match = src.match(legacyPattern)
+    if (match) {
+      violations.push(`${path.relative(ROOT, file)} -> ${match[0]}`)
+    }
+  }
+  assert.deepEqual(violations, [], `Found leftover legacy theme hex colors: ${violations.join(', ')}`)
+
+  // Verify default exam chrome uses Apple signature blue while accessibility themes remain intact
+  const indexCss = fs.readFileSync(path.join(ROOT, 'src', 'index.css'), 'utf8')
+  assert.equal(indexCss.includes('--exam-accent: #0071e3'), true)
+  assert.equal(indexCss.includes('--exam-text: #1d1d1f'), true)
+})

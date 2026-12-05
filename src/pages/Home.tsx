@@ -23,24 +23,24 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '雅思语料库',
     subtitle: '高频答案词听写 · 审题专项',
     to: '/corpus/listening',
-    bgClass: 'bg-[#1e6a4b]',
+    bgClass: 'bg-obsidian',
     textClass: 'text-white',
-    mutedClass: 'text-white/80',
-    badgeClass: 'bg-white/15 text-white',
+    mutedClass: 'text-white/75',
+    badgeClass: 'bg-white/12 text-white',
     renderVisual: () => (
-      <div className="mx-auto mt-6 w-[210px] rounded-[24px] border-[5px] border-[#10261d] bg-gradient-to-b from-[#d8f3e3] to-[#f4fbf7] p-4 text-left text-[#10261d] shadow-2xl">
-        <div className="flex items-center justify-between text-[10px] font-semibold opacity-70">
+      <div className="mx-auto mt-6 w-[210px] rounded-[24px] border border-white/15 bg-white p-4 text-left text-ink-900 shadow-2xl">
+        <div className="flex items-center justify-between text-[10px] font-semibold text-ink-500">
           <span>CH 1–3</span>
           <span>UK / US</span>
         </div>
-        <div className="mt-2 text-2xl font-bold tracking-tight">96%</div>
-        <div className="text-[11px] font-medium opacity-75">高频答案词正确率</div>
+        <div className="mt-2 text-2xl font-bold tracking-tight text-ink-900">96%</div>
+        <div className="text-[11px] font-medium text-ink-500">高频答案词正确率</div>
         <div className="mt-3 flex items-end gap-1.5">
           {[32, 54, 42, 68, 52, 74, 46, 60].map((h, i) => (
             <span
               key={i}
               style={{ height: `${Math.round(h * 0.45)}px` }}
-              className="w-2.5 rounded-full bg-[#1e6a4b]/85"
+              className={`w-2.5 rounded-full ${i % 2 === 0 ? 'bg-brand-600' : 'bg-brand-400'}`}
             />
           ))}
         </div>
@@ -53,21 +53,23 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '剑雅真题 C1–C21',
     subtitle: '全套真题 + 9分达人完整收录',
     to: '/bank/listening',
-    bgClass: 'bg-[#1a5561]',
-    textClass: 'text-white',
-    mutedClass: 'text-white/80',
-    badgeClass: 'bg-white/15 text-white',
+    bgClass: 'bg-surface-alt border border-hairline/70',
+    textClass: 'text-ink-900',
+    mutedClass: 'text-ink-600',
+    badgeClass: 'bg-brand-50 text-brand-700',
     renderVisual: () => (
       <div className="mx-auto mt-6 grid w-[220px] grid-cols-3 gap-2">
         {['C16', 'C17', 'C18', 'C19', 'C20', 'C21'].map((book, idx) => (
           <div
             key={book}
-            className={`flex h-16 flex-col items-center justify-center rounded-2xl border border-white/20 text-center backdrop-blur-sm ${
-              idx === 5 ? 'bg-white text-[#1a5561] shadow-lg' : 'bg-white/12 text-white'
+            className={`flex h-16 flex-col items-center justify-center rounded-2xl border text-center ${
+              idx === 5
+                ? 'border-brand-600 bg-brand-600 text-white shadow-md'
+                : 'border-hairline/80 bg-white text-ink-900'
             }`}
           >
             <span className="text-[13px] font-bold tracking-tight">{book}</span>
-            <span className="text-[9px] opacity-75">A / G</span>
+            <span className={`text-[9px] ${idx === 5 ? 'text-white/80' : 'text-ink-500'}`}>A / G</span>
           </div>
         ))}
       </div>
@@ -79,16 +81,16 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '高频机经题库',
     subtitle: 'Part 1–20 听读写综合实考',
     to: '/jijing',
-    bgClass: 'bg-[#f1f6ce]',
-    textClass: 'text-[#164a30]',
-    mutedClass: 'text-[#164a30]/75',
-    badgeClass: 'bg-[#164a30]/10 text-[#164a30]',
+    bgClass: 'bg-brand-50 border border-brand-200/70',
+    textClass: 'text-ink-900',
+    mutedClass: 'text-ink-600',
+    badgeClass: 'bg-white text-brand-700',
     renderVisual: () => (
       <div className="mx-auto mt-5 flex h-[142px] w-[220px] items-center justify-center">
-        <div className="relative flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-tr from-[#1f8a4c] via-[#48b849] to-[#a8e03b] shadow-lg">
-          <div className="flex h-20 w-20 flex-col items-center justify-center rounded-full bg-[#f1f6ce] text-center">
-            <span className="text-[10px] font-semibold tracking-wider text-[#164a30]/70">PART</span>
-            <span className="text-xl font-bold leading-none text-[#164a30]">1–20</span>
+        <div className="relative flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-tr from-[#0066cc] via-[#0071e3] to-[#2997ff] shadow-lg">
+          <div className="flex h-20 w-20 flex-col items-center justify-center rounded-full bg-white text-center shadow-inner">
+            <span className="text-[10px] font-semibold tracking-wider text-ink-500">PART</span>
+            <span className="text-xl font-bold leading-none text-ink-900">1–20</span>
           </div>
         </div>
       </div>
@@ -100,19 +102,19 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '全真套题模考',
     subtitle: '官方机考界面 · 9 分制估分',
     to: '/sets/full-mock-a',
-    bgClass: 'bg-[#8ec99a]',
-    textClass: 'text-[#102d1d]',
-    mutedClass: 'text-[#102d1d]/75',
-    badgeClass: 'bg-[#102d1d]/10 text-[#102d1d]',
+    bgClass: 'bg-[#2d2d30]',
+    textClass: 'text-white',
+    mutedClass: 'text-white/75',
+    badgeClass: 'bg-white/12 text-white',
     renderVisual: () => (
-      <div className="mx-auto mt-5 w-[236px] rounded-[20px] border-[5px] border-[#111714] bg-[#111714] p-2.5 shadow-2xl">
-        <div className="grid grid-cols-5 gap-1.5 rounded-[12px] bg-[#163625] p-2.5">
+      <div className="mx-auto mt-5 w-[236px] rounded-[20px] border-[5px] border-[#1d1d1f] bg-[#1d1d1f] p-2.5 shadow-2xl">
+        <div className="grid grid-cols-5 gap-1.5 rounded-[12px] bg-[#262629] p-2.5">
           {[
-            'from-[#d8f936] to-[#39b56a]',
-            'from-[#f6e835] to-[#68c74a]',
-            'from-[#78f3c6] to-[#1aa884]',
-            'from-[#e9f83c] to-[#4bc45f]',
-            'from-[#a8f259] to-[#27995e]',
+            'from-[#2997ff] to-[#0071e3]',
+            'from-[#80c0ff] to-[#0077ed]',
+            'from-[#f5f5f7] to-[#86868b]',
+            'from-[#2997ff] to-[#0066cc]',
+            'from-[#d2d2d7] to-[#6e6e73]',
           ].map((grad, idx) => (
             <div
               key={idx}
@@ -129,22 +131,22 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '口语真题模考',
     subtitle: 'Part 1/2/3 新旧题与录音演练',
     to: '/speaking',
-    bgClass: 'bg-[#1c2b3b]',
-    textClass: 'text-white',
-    mutedClass: 'text-white/78',
-    badgeClass: 'bg-white/15 text-white',
+    bgClass: 'bg-[#e8e8ed]',
+    textClass: 'text-ink-900',
+    mutedClass: 'text-ink-600',
+    badgeClass: 'bg-white/85 text-ink-700',
     renderVisual: () => (
-      <div className="mx-auto mt-6 flex w-[224px] flex-col items-center justify-center rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur-sm">
+      <div className="mx-auto mt-6 flex w-[224px] flex-col items-center justify-center rounded-2xl border border-hairline/80 bg-white p-4 shadow-sm">
         <div className="flex items-center gap-1.5">
           {[18, 34, 48, 28, 52, 36, 22, 42, 30, 18].map((h, i) => (
             <span
               key={i}
               style={{ height: `${h}px` }}
-              className="w-1.5 rounded-full bg-gradient-to-t from-[#2997ff] to-[#8fd3ff]"
+              className="w-1.5 rounded-full bg-gradient-to-t from-[#0071e3] to-[#2997ff]"
             />
           ))}
         </div>
-        <span className="mt-3 text-[11px] font-medium text-white/85">Part 2 · 2:00 计时录音模拟</span>
+        <span className="mt-3 text-[11px] font-medium text-ink-600">Part 2 · 2:00 计时录音模拟</span>
       </div>
     ),
   },
@@ -154,12 +156,12 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '听阅自学营',
     subtitle: '科学打卡计划 · 突破听阅高分',
     to: '/self-study-camp',
-    bgClass: 'bg-[#562032]',
+    bgClass: 'bg-obsidian',
     textClass: 'text-white',
-    mutedClass: 'text-white/78',
-    badgeClass: 'bg-white/15 text-white',
+    mutedClass: 'text-white/75',
+    badgeClass: 'bg-[#2997ff]/20 text-[#80c0ff]',
     renderVisual: () => (
-      <div className="mx-auto mt-6 w-[224px] rounded-2xl border border-white/15 bg-white/10 p-4 text-left text-white backdrop-blur-sm">
+      <div className="mx-auto mt-6 w-[224px] rounded-2xl border border-white/12 bg-white/8 p-4 text-left text-white backdrop-blur-sm">
         <div className="flex items-center justify-between text-[10px] opacity-75">
           <span>21 天冲刺路径</span>
           <span>Band 7.5+</span>
@@ -176,7 +178,7 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
                 <span>{row.pct}</span>
               </div>
               <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
-                <div style={{ width: row.pct }} className="h-full rounded-full bg-[#ff9eb8]" />
+                <div style={{ width: row.pct }} className="h-full rounded-full bg-[#2997ff]" />
               </div>
             </div>
           ))}
@@ -250,7 +252,7 @@ const PROMO_TILES: PromoTile[] = [
           </div>
           <div className="mt-2 space-y-1.5">
             <div className="h-2 w-full rounded bg-white/20" />
-            <div className="h-2 w-11/12 rounded bg-amber-300/45" />
+            <div className="h-2 w-11/12 rounded bg-[#2997ff]/45" />
             <div className="h-2 w-4/5 rounded bg-white/15" />
             <div className="h-2 w-10/12 rounded bg-white/15" />
           </div>
@@ -322,7 +324,7 @@ const PROMO_TILES: PromoTile[] = [
           Describe a skill that took you a long time to learn
         </p>
         <div className="mt-2.5 flex items-center gap-2 text-[11px] text-ink-500">
-          <span className="h-2 w-2 rounded-full bg-rose-500" />
+          <span className="h-2 w-2 rounded-full bg-brand-600" />
           <span>支持逐题录音回放与一键组卷练习</span>
         </div>
       </div>
@@ -339,9 +341,9 @@ const PROMO_TILES: PromoTile[] = [
     renderPreview: () => (
       <div className="mx-auto grid w-full max-w-[360px] grid-cols-3 gap-2.5 text-left">
         {[
-          { tag: '听力', desc: 'Part 1–20', accent: 'text-brand-600 bg-brand-50' },
-          { tag: '阅读', desc: '高频命中', accent: 'text-emerald-700 bg-emerald-50' },
-          { tag: '写作', desc: '范文精析', accent: 'text-amber-700 bg-amber-50' },
+          { tag: '听力', desc: 'Part 1–20', accent: 'text-brand-700 bg-brand-50' },
+          { tag: '阅读', desc: '高频命中', accent: 'text-ink-800 bg-surface-alt' },
+          { tag: '写作', desc: '范文精析', accent: 'text-white bg-obsidian' },
         ].map((card) => (
           <div
             key={card.tag}
@@ -582,10 +584,10 @@ export function Home() {
         {/* Bespoke Multi-Device IELTS CD-Exam & Corpus Workspace Centerpiece */}
         <div className="mx-auto mt-10 max-w-[820px] sm:mt-12">
           <div className="relative mx-auto flex flex-col items-center justify-center gap-4 sm:block sm:h-[360px]">
-            {/* Rear Burgundy/Obsidian Precision Companion Slate (Echoing Reference Device Silhouette) */}
+            {/* Rear Space-Black Titanium Precision Companion Slate */}
             <div
               aria-hidden="true"
-              className="hidden sm:flex sm:absolute sm:left-[9%] sm:top-4 sm:h-[310px] sm:w-[210px] sm:flex-col sm:justify-between sm:rounded-[30px] sm:border sm:border-white/15 sm:bg-gradient-to-br sm:from-[#5d1d34] sm:via-[#3e1323] sm:to-[#240a14] sm:p-5 sm:text-left sm:text-white sm:shadow-[0_28px_60px_rgba(29,29,31,0.28)]"
+              className="hidden sm:flex sm:absolute sm:left-[9%] sm:top-4 sm:h-[310px] sm:w-[210px] sm:flex-col sm:justify-between sm:rounded-[30px] sm:border sm:border-white/15 sm:bg-gradient-to-br sm:from-[#2d2d30] sm:via-[#1d1d1f] sm:to-[#121214] sm:p-5 sm:text-left sm:text-white sm:shadow-[0_28px_60px_rgba(29,29,31,0.28)]"
             >
               <div className="grid w-[78px] grid-cols-2 gap-2 rounded-2xl bg-black/25 p-2 backdrop-blur-sm">
                 <span className="h-7 w-7 rounded-full border border-white/20 bg-gradient-to-br from-[#2b2b30] to-[#0e0e11]" />
@@ -626,7 +628,7 @@ export function Home() {
               {/* Split Workspace Body */}
               <div className="mt-3.5 grid gap-3 sm:grid-cols-12">
                 {/* Left Pane: CD IELTS Reading & Highlighting Preview */}
-                <div className="rounded-2xl bg-gradient-to-br from-[#1b2940] via-[#22395b] to-[#19283f] p-4 text-white sm:col-span-6">
+                <div className="rounded-2xl bg-gradient-to-br from-[#1d1d1f] via-[#262629] to-[#1d1d1f] p-4 text-white sm:col-span-6">
                   <div className="flex items-center justify-between text-[10px] text-white/65">
                     <span>READING PASSAGE 1</span>
                     <span>Highlight On</span>
@@ -636,14 +638,14 @@ export function Home() {
                   </div>
                   <p className="mt-2 text-[11px] leading-relaxed text-white/80">
                     Researchers observed that{' '}
-                    <span className="rounded bg-amber-300/90 px-1 font-medium text-ink-900">
+                    <span className="rounded bg-[#2997ff]/30 px-1 font-medium text-white">
                       vegetated facades
                     </span>{' '}
                     reduce peak thermal loads across dense metropolitan corridors.
                   </p>
                   <div className="mt-3 flex items-center justify-between rounded-xl bg-white/10 px-3 py-1.5 text-[10px]">
                     <span>Q1–Q13 已答 11/13</span>
-                    <span className="font-semibold text-[#7cc4ff]">85%</span>
+                    <span className="font-semibold text-[#80c0ff]">85%</span>
                   </div>
                 </div>
 
@@ -661,19 +663,19 @@ export function Home() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-[11px] font-medium">
-                    <div className="flex items-center justify-between rounded-xl bg-[#eef6ff] px-3 py-2 text-brand-700">
+                    <div className="flex items-center justify-between rounded-xl border border-brand-200/80 bg-brand-50 px-3 py-2 text-brand-700">
                       <span>剑雅听力</span>
                       <span>C1–21</span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl bg-[#edf9f2] px-3 py-2 text-emerald-800">
+                    <div className="flex items-center justify-between rounded-xl border border-hairline/70 bg-surface-alt px-3 py-2 text-ink-800">
                       <span>高频机经</span>
                       <span>20 Part</span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl bg-[#fff4ec] px-3 py-2 text-amber-800">
+                    <div className="flex items-center justify-between rounded-xl border border-hairline/70 bg-surface-alt px-3 py-2 text-ink-800">
                       <span>口语模考</span>
                       <span>P1–P3</span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl bg-[#f3f2fa] px-3 py-2 text-indigo-800">
+                    <div className="flex items-center justify-between rounded-xl border border-hairline/70 bg-surface-alt px-3 py-2 text-ink-800">
                       <span>写作范文</span>
                       <span>T1 / T2</span>
                     </div>
@@ -799,42 +801,42 @@ export function Home() {
         className="w-full overflow-hidden bg-surface-alt px-5 py-16 sm:px-8 sm:py-20 lg:py-24"
       >
         <div className="mx-auto grid max-w-[1160px] items-center gap-12 lg:grid-cols-12">
-          {/* Left: Layered Colorful Fanned Tablet / Skill Module Composition */}
+          {/* Left: Layered Apple Neutral & Signature Blue Fanned Tablet Composition */}
           <div className="relative mx-auto flex h-[340px] w-full max-w-[480px] items-end justify-center sm:h-[400px] lg:col-span-7">
-            {/* Fanned Card 1: Silver (Speaking) */}
+            {/* Fanned Card 1: Pure White / Silver (Speaking) */}
             <div
               aria-hidden="true"
-              className="absolute right-[10%] top-[2%] h-[200px] w-[142px] rotate-[6deg] rounded-[20px] border border-black/8 bg-gradient-to-br from-[#e7e8ec] to-[#cfd2da] p-3.5 shadow-lg sm:h-[224px] sm:w-[162px]"
+              className="absolute right-[10%] top-[2%] h-[200px] w-[142px] rotate-[6deg] rounded-[20px] border border-hairline/90 bg-gradient-to-br from-[#ffffff] to-[#e8e8ed] p-3.5 shadow-lg sm:h-[224px] sm:w-[162px]"
             >
-              <span className="block h-3 w-3 rounded-full bg-black/20" />
+              <span className="block h-3 w-3 rounded-full bg-ink-900/15" />
               <div className="mt-16 text-right text-[11px] font-semibold text-ink-700">口语题库</div>
             </div>
 
-            {/* Fanned Card 2: Sunny Yellow (Writing) */}
+            {/* Fanned Card 2: Soft Titanium Gray (Writing) */}
             <div
               aria-hidden="true"
-              className="absolute right-[21%] top-[8%] h-[200px] w-[142px] -rotate-[12deg] rounded-[20px] border border-black/6 bg-gradient-to-br from-[#fae55c] to-[#e4c42e] p-3.5 shadow-lg sm:h-[224px] sm:w-[162px]"
+              className="absolute right-[21%] top-[8%] h-[200px] w-[142px] -rotate-[12deg] rounded-[20px] border border-hairline bg-gradient-to-br from-[#f5f5f7] to-[#d2d2d7] p-3.5 shadow-lg sm:h-[224px] sm:w-[162px]"
             >
-              <span className="block h-3 w-3 rounded-full bg-black/25" />
-              <div className="mt-16 text-right text-[11px] font-semibold text-ink-900/75">写作范文</div>
+              <span className="block h-3 w-3 rounded-full bg-ink-900/20" />
+              <div className="mt-16 text-right text-[11px] font-semibold text-ink-900/80">写作范文</div>
             </div>
 
-            {/* Fanned Card 3: Coral Pink (Reading) */}
+            {/* Fanned Card 3: Space-Black Obsidian (Reading) */}
             <div
               aria-hidden="true"
-              className="absolute left-[22%] top-[18%] h-[200px] w-[144px] -rotate-[32deg] rounded-[20px] border border-black/6 bg-gradient-to-br from-[#ff6384] to-[#e23b63] p-3.5 shadow-lg sm:h-[224px] sm:w-[164px]"
+              className="absolute left-[22%] top-[18%] h-[200px] w-[144px] -rotate-[32deg] rounded-[20px] border border-white/10 bg-gradient-to-br from-[#2d2d30] to-[#1d1d1f] p-3.5 shadow-lg sm:h-[224px] sm:w-[164px]"
             >
-              <span className="block h-3 w-3 rounded-full bg-black/25" />
+              <span className="block h-3 w-3 rounded-full bg-white/25" />
               <div className="mt-16 text-right text-[11px] font-semibold text-white/90">阅读真题</div>
             </div>
 
-            {/* Fanned Card 4: Sky Blue (Listening) */}
+            {/* Fanned Card 4: Apple Signature Blue (Listening) */}
             <div
               aria-hidden="true"
-              className="absolute left-[13%] top-[34%] h-[190px] w-[142px] -rotate-[52deg] rounded-[20px] border border-black/6 bg-gradient-to-br from-[#7db2e8] to-[#5689c7] p-3.5 shadow-lg sm:h-[214px] sm:w-[162px]"
+              className="absolute left-[13%] top-[34%] h-[190px] w-[142px] -rotate-[52deg] rounded-[20px] border border-white/15 bg-gradient-to-br from-[#2997ff] to-[#0071e3] p-3.5 shadow-lg sm:h-[214px] sm:w-[162px]"
             >
-              <span className="block h-3 w-3 rounded-full bg-black/25" />
-              <div className="mt-14 text-right text-[11px] font-semibold text-white/90">听力语料</div>
+              <span className="block h-3 w-3 rounded-full bg-white/30" />
+              <div className="mt-14 text-right text-[11px] font-semibold text-white/95">听力语料</div>
             </div>
 
             {/* Foreground Upright IELTS Study Tablet + Keyboard Base */}
@@ -842,13 +844,13 @@ export function Home() {
               {/* Stylus */}
               <div
                 aria-hidden="true"
-                className="mx-auto mb-1 h-2 w-[150px] rounded-full bg-gradient-to-r from-[#e5e5ea] via-white to-[#d8d8de] shadow-sm"
+                className="mx-auto mb-1 h-2 w-[150px] rounded-full bg-gradient-to-r from-[#e8e8ed] via-white to-[#d2d2d7] shadow-sm"
               />
               {/* Tablet Screen */}
-              <div className="rounded-[20px] border-[7px] border-[#1d1d1f] bg-[#111216] p-3 text-left text-white shadow-[0_24px_50px_rgba(0,0,0,0.22)]">
+              <div className="rounded-[20px] border-[7px] border-[#1d1d1f] bg-[#1d1d1f] p-3 text-left text-white shadow-[0_24px_50px_rgba(0,0,0,0.22)]">
                 <div className="grid grid-cols-12 gap-2.5">
-                  <div className="col-span-7 rounded-xl bg-gradient-to-br from-[#1f2235] via-[#2b1f4d] to-[#11314d] p-3">
-                    <div className="text-[9px] font-semibold tracking-wider text-[#7cc4ff]">
+                  <div className="col-span-7 rounded-xl bg-gradient-to-br from-[#1d1d1f] via-[#2d2d30] to-[#003a75] p-3">
+                    <div className="text-[9px] font-semibold tracking-wider text-[#80c0ff]">
                       IELTS CORPUS STUDIO
                     </div>
                     <div className="mt-1.5 text-[15px] font-bold leading-tight tracking-tight">
@@ -857,9 +859,9 @@ export function Home() {
                       与审题训练
                     </div>
                     <div className="mt-3 flex gap-1">
-                      <span className="h-1.5 w-8 rounded-full bg-[#ff5f87]" />
-                      <span className="h-1.5 w-6 rounded-full bg-[#fae55c]" />
-                      <span className="h-1.5 w-10 rounded-full bg-[#45d9a8]" />
+                      <span className="h-1.5 w-8 rounded-full bg-[#0071e3]" />
+                      <span className="h-1.5 w-6 rounded-full bg-[#2997ff]" />
+                      <span className="h-1.5 w-10 rounded-full bg-white/45" />
                     </div>
                   </div>
                   <div className="col-span-5 flex flex-col justify-between rounded-xl bg-white p-2.5 text-ink-900">
@@ -871,7 +873,7 @@ export function Home() {
                       <div className="rounded-md bg-brand-50 px-1.5 py-1 text-[9px] font-medium text-brand-700">
                         错词本已同步
                       </div>
-                      <div className="rounded-md bg-emerald-50 px-1.5 py-1 text-[9px] font-medium text-emerald-700">
+                      <div className="rounded-md bg-surface-alt px-1.5 py-1 text-[9px] font-medium text-ink-700">
                         审题通关 9/9
                       </div>
                     </div>

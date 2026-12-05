@@ -49,7 +49,7 @@ export function SetGeneratePage() {
   return (
     <div>
       <Breadcrumb current="单科机经模考" />
-      <h1 className="mb-4 text-xl font-semibold text-ink-900">单科机经模考</h1>
+      <h1 className="mb-4 text-2xl font-semibold tracking-[-0.02em] text-ink-900">单科机经模考</h1>
       <div className="mb-4 flex gap-2 text-sm">
         {TABS.map((t) => (
           <button
@@ -59,8 +59,10 @@ export function SetGeneratePage() {
               setTab(t)
               setLatestGenerated(null)
             }}
-            className={`rounded-full px-4 py-1.5 font-medium transition ${
-              t === tab ? 'bg-brand-600 text-white' : 'bg-surface text-ink-600 hover:bg-brand-50'
+            className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+              t === tab
+                ? 'bg-obsidian text-white'
+                : 'border border-hairline/80 bg-surface text-ink-600 hover:bg-surface-alt hover:text-ink-900'
             }`}
           >
             {t}
@@ -68,8 +70,8 @@ export function SetGeneratePage() {
         ))}
       </div>
       {tab !== '模考记录' ? (
-        <div className="flex gap-6">
-          <div className="flex-1 rounded-xl border border-ink-400/15 bg-surface p-8 text-center shadow-sm">
+        <div className="flex flex-col gap-6 lg:flex-row">
+          <div className="flex-1 rounded-2xl border border-hairline/80 bg-surface p-8 text-center shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
             <p className="mb-4 text-sm text-ink-600">
               点击下方按钮，系统将从真实题库中智能抽取跨卷篇章生成一套完整 {tab} 模考卷（40 题）
             </p>
@@ -77,15 +79,15 @@ export function SetGeneratePage() {
               type="button"
               disabled={busy}
               onClick={handleGenerate}
-              className="rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+              className="apple-pill-primary px-6 py-2.5 text-sm font-medium disabled:opacity-50"
             >
               {busy ? '正在智能组卷...' : '生成模考卷'}
             </button>
 
             {latestGenerated && (
-              <div className="mx-auto mt-6 max-w-md rounded-xl border border-brand-200 bg-brand-50 p-4 text-left">
+              <div className="mx-auto mt-6 max-w-md rounded-2xl border border-brand-200 bg-brand-50/75 p-4 text-left">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-ink-900">{latestGenerated.title}</span>
+                  <span className="text-sm font-semibold text-ink-900">{latestGenerated.title}</span>
                   <StatusPill status={latestGenerated.status} />
                 </div>
                 <p className="mt-1 text-xs text-ink-600">
@@ -94,14 +96,14 @@ export function SetGeneratePage() {
                 <button
                   type="button"
                   onClick={() => navigate(`/practice/generated/${latestGenerated.id}`)}
-                  className="mt-3 w-full rounded-full bg-accent-500 py-2 text-xs font-semibold text-white hover:bg-accent-600"
+                  className="apple-pill-primary mt-3 w-full py-2 text-xs font-medium"
                 >
                   立即开始限时模考 ›
                 </button>
               </div>
             )}
           </div>
-          <aside className="w-[280px] shrink-0 rounded-xl border border-ink-400/15 bg-surface p-4 text-xs text-ink-600 shadow-sm">
+          <aside className="w-full shrink-0 rounded-2xl border border-hairline/80 bg-surface p-5 text-xs text-ink-600 shadow-[0_2px_12px_rgba(0,0,0,0.03)] lg:w-[280px]">
             <h4 className="mb-2 text-sm font-semibold text-ink-900">考场提示</h4>
             <ul className="space-y-1.5">
               <li>· 听力建议音频只放一遍，模拟真实机考节奏</li>
@@ -112,16 +114,16 @@ export function SetGeneratePage() {
           </aside>
         </div>
       ) : history.length === 0 ? (
-        <div className="rounded-xl border border-ink-400/15 bg-surface p-8 text-center text-sm text-ink-400">
+        <div className="rounded-2xl border border-hairline/80 bg-surface p-8 text-center text-sm text-ink-500">
           暂无模考记录，请先在「听力」或「阅读」标签页点击生成模考卷。
         </div>
       ) : (
-        <div className="divide-y divide-ink-400/10 overflow-hidden rounded-xl border border-ink-400/15 bg-surface shadow-sm">
+        <div className="divide-y divide-hairline/60 overflow-hidden rounded-2xl border border-hairline/80 bg-surface shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
           {history.map((item) => (
             <div key={item.id} className="flex items-center justify-between px-5 py-3.5 text-sm">
               <div>
                 <div className="font-semibold text-ink-900">{item.title}</div>
-                <div className="mt-0.5 text-xs text-ink-400">
+                <div className="mt-0.5 text-xs text-ink-500">
                   {item.score !== null
                     ? `得分：${item.score} / ${item.total_questions} · Band ${item.band_score}`
                     : `包含 ${item.sectionIds.length} 个篇章`}
@@ -132,7 +134,7 @@ export function SetGeneratePage() {
                 <button
                   type="button"
                   onClick={() => navigate(`/practice/generated/${item.id}`)}
-                  className="rounded-full bg-brand-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-brand-700"
+                  className="apple-pill-primary px-4 py-1.5 text-xs font-medium"
                 >
                   {item.status === '已完成' ? '再次练习' : '进入模考'}
                 </button>

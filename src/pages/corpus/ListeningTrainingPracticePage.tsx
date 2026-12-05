@@ -235,7 +235,7 @@ export function ListeningTrainingPracticePage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f5f7fa] text-sm text-ink-600">
+      <div className="flex min-h-screen items-center justify-center bg-surface-alt text-sm text-ink-600">
         正在加载听力审题训练题组…
       </div>
     )
@@ -243,7 +243,7 @@ export function ListeningTrainingPracticePage() {
 
   if (errorMsg || questions.length === 0) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f5f7fa] p-6 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-surface-alt p-6 text-center">
         <div className="rounded-2xl border border-ink-400/15 bg-white p-8 shadow-sm">
           <h2 className="text-lg font-bold text-ink-900">
             {errorMsg || (scopeParam === 'review' ? '当前没有待复习的错题！' : '暂无可用审题训练题目')}
@@ -252,7 +252,7 @@ export function ListeningTrainingPracticePage() {
           <button
             type="button"
             onClick={() => navigate('/corpus/listening-training')}
-            className="mt-5 rounded-full bg-[#ff5a4e] px-6 py-2 text-xs font-bold text-white"
+            className="mt-5 rounded-full bg-brand-600 px-6 py-2 text-xs font-bold text-white"
           >
             返回雅思语料库-审题训练
           </button>
@@ -271,7 +271,7 @@ export function ListeningTrainingPracticePage() {
     const displayed = onlyWrongReport ? rec.items.filter((it) => !it.is_correct) : rec.items
 
     return (
-      <div className="min-h-screen bg-[#f5f7fa] px-4 py-8">
+      <div className="min-h-screen bg-surface-alt px-4 py-8">
         <div className="mx-auto max-w-4xl space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-ink-400/15 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-5">
@@ -309,14 +309,14 @@ export function ListeningTrainingPracticePage() {
                   setCheckedMap({})
                   setElapsedSeconds(0)
                 }}
-                className="rounded-full bg-[#ff5a4e] px-5 py-2 text-xs font-bold text-white hover:bg-[#e84b40]"
+                className="rounded-full bg-brand-600 px-5 py-2 text-xs font-bold text-white hover:bg-brand-500"
               >
                 再来一轮
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/corpus/listening-training')}
-                className="rounded-full bg-[#232634] px-5 py-2 text-xs font-bold text-white hover:bg-[#11131a]"
+                className="rounded-full bg-obsidian px-5 py-2 text-xs font-bold text-white hover:bg-ink-800"
               >
                 返回审题训练列表
               </button>
@@ -425,9 +425,9 @@ export function ListeningTrainingPracticePage() {
   const promptHeader = currentQuestion?.prompt_question || moduleMeta?.promptInstruction || '以下哪个词适合做答案？（可能有多个哦）'
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f7fa]">
+    <div className="flex min-h-screen flex-col bg-surface-alt">
       {/* Distraction-free 100vh Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-ink-400/15 bg-white/95 backdrop-blur">
+      <header className="apple-glass-nav sticky top-0 z-30 border-b border-hairline/70">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
@@ -442,7 +442,7 @@ export function ListeningTrainingPracticePage() {
                 <h1 className="text-sm font-extrabold text-ink-900 sm:text-base">{moduleMeta?.title}</h1>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                    mode === 'exam' ? 'bg-[#232634] text-white' : 'bg-[#ff5a4e]/15 text-[#ff5a4e]'
+                    mode === 'exam' ? 'bg-obsidian text-white' : 'bg-brand-600/15 text-brand-600'
                   }`}
                 >
                   {mode === 'exam' ? '计时审题测试' : '审题精练模式'}
@@ -463,7 +463,7 @@ export function ListeningTrainingPracticePage() {
                 type="button"
                 onClick={() => setAccent('uk')}
                 className={`rounded-full px-2.5 py-0.5 font-semibold ${
-                  accent === 'uk' ? 'bg-[#ff5a4e] text-white' : 'text-ink-600'
+                  accent === 'uk' ? 'bg-brand-600 text-white' : 'text-ink-600'
                 }`}
               >
                 英音
@@ -472,7 +472,7 @@ export function ListeningTrainingPracticePage() {
                 type="button"
                 onClick={() => setAccent('us')}
                 className={`rounded-full px-2.5 py-0.5 font-semibold ${
-                  accent === 'us' ? 'bg-[#ff5a4e] text-white' : 'text-ink-600'
+                  accent === 'us' ? 'bg-brand-600 text-white' : 'text-ink-600'
                 }`}
               >
                 美音
@@ -482,7 +482,7 @@ export function ListeningTrainingPracticePage() {
               type="button"
               disabled={submitting}
               onClick={handleFinishAndSubmit}
-              className="rounded-full bg-[#ff5a4e] px-4 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#e84b40] disabled:opacity-50"
+              className="rounded-full bg-brand-600 px-4 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-brand-500 disabled:opacity-50"
             >
               {submitting ? '交卷中…' : mode === 'exam' ? '提交审题试卷' : '结束学习'}
             </button>
@@ -490,7 +490,7 @@ export function ListeningTrainingPracticePage() {
         </div>
         <div className="h-1 w-full bg-slate-100">
           <div
-            className="h-full bg-gradient-to-r from-[#ff5a4e] to-[#ff7d6b] transition-all duration-300"
+            className="h-full bg-gradient-to-r from-brand-600 to-brand-400 transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -507,11 +507,11 @@ export function ListeningTrainingPracticePage() {
                 const hasSel = (selectedMap[q.id] || []).length > 0
                 const isCur = idx === currentIdx
                 let cls = 'bg-white text-ink-600 border-ink-400/20'
-                if (isCur) cls = 'bg-[#232634] text-white border-[#232634]'
+                if (isCur) cls = 'bg-obsidian text-white border-obsidian'
                 else if (chk?.result_status === 1) cls = 'bg-emerald-50 text-emerald-700 border-emerald-300'
                 else if (chk?.result_status === 3) cls = 'bg-amber-50 text-amber-800 border-amber-300'
                 else if (chk?.result_status === 2) cls = 'bg-rose-50 text-rose-600 border-rose-300'
-                else if (hasSel) cls = 'bg-sky-50 text-sky-700 border-sky-300'
+                else if (hasSel) cls = 'bg-brand-50 text-brand-700 border-brand-300'
                 return (
                   <button
                     key={q.id}
@@ -529,13 +529,13 @@ export function ListeningTrainingPracticePage() {
             <div className="rounded-3xl border border-ink-400/15 bg-white p-6 shadow-sm sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-400/10 pb-3.5 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-[#fff1f0] px-2.5 py-0.5 font-bold text-[#ff5a4e]">
+                  <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-bold text-brand-600">
                     题目来源：{currentQuestion.stem_source}
                   </span>
                   <button
                     type="button"
                     onClick={() => handlePlayStemAudio(currentQuestion)}
-                    className="rounded-full border border-ink-400/20 bg-slate-50 px-2.5 py-0.5 font-semibold text-ink-700 hover:border-[#ff5a4e]/40 hover:text-[#ff5a4e]"
+                    className="rounded-full border border-ink-400/20 bg-slate-50 px-2.5 py-0.5 font-semibold text-ink-700 hover:border-brand-600/40 hover:text-brand-600"
                     title="试听题干语境音频"
                   >
                     🔊 听语境
@@ -566,7 +566,7 @@ export function ListeningTrainingPracticePage() {
                     className={`rounded-full px-2.5 py-0.5 font-semibold transition ${
                       reviewMap[currentQuestion.id]
                         ? 'bg-amber-500 text-white'
-                        : 'border border-ink-400/20 text-ink-500 hover:text-[#ff5a4e]'
+                        : 'border border-ink-400/20 text-ink-500 hover:text-brand-600'
                     }`}
                   >
                     {reviewMap[currentQuestion.id] ? '★ 已加入复习' : '☆ 加入复习'}
@@ -576,7 +576,7 @@ export function ListeningTrainingPracticePage() {
 
               <div className="mt-4 space-y-3">
                 {currentQuestion.word_limit && (
-                  <div className="inline-block rounded-lg bg-[#232634] px-3 py-1 text-xs font-extrabold tracking-wide text-white">
+                  <div className="inline-block rounded-lg bg-obsidian px-3 py-1 text-xs font-extrabold tracking-wide text-white">
                     {currentQuestion.word_limit}
                   </div>
                 )}
@@ -586,7 +586,7 @@ export function ListeningTrainingPracticePage() {
                     <span key={i}>
                       {part}
                       {i < arr.length - 1 && (
-                        <span className="mx-1 inline-block min-w-[96px] border-b-2 border-[#ff5a4e] px-2 text-center font-mono text-[#ff5a4e]">
+                        <span className="mx-1 inline-block min-w-[96px] border-b-2 border-brand-600 px-2 text-center font-mono text-brand-600">
                           ________
                         </span>
                       )}
@@ -649,7 +649,7 @@ export function ListeningTrainingPracticePage() {
                   const verdict = currentChecked?.option_verdicts.find((v) => v.id === opt.id)
 
                   let cardCls =
-                    'border-ink-400/20 bg-white text-ink-800 hover:border-[#ff5a4e]/60 hover:bg-[#fff8f7]'
+                    'border-ink-400/20 bg-white text-ink-800 hover:border-brand-600/60 hover:bg-brand-50/70'
                   let cornerBadge: { text: string; cls: string } | null = null
 
                   if (verdict) {
@@ -666,7 +666,7 @@ export function ListeningTrainingPracticePage() {
                       cardCls = 'border-slate-200 bg-slate-50/60 text-ink-500'
                     }
                   } else if (isSelected) {
-                    cardCls = 'border-[#ff5a4e] bg-[#fff3f2] text-[#ff5a4e] ring-1 ring-[#ff5a4e]/30'
+                    cardCls = 'border-brand-600 bg-brand-50 text-brand-600 ring-1 ring-brand-600/30'
                   }
 
                   return (
@@ -715,7 +715,7 @@ export function ListeningTrainingPracticePage() {
                       type="button"
                       disabled={currentSelected.length === 0}
                       onClick={handleCheckCurrentInLearnMode}
-                      className="rounded-full bg-[#ff5a4e] px-8 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#e84b40] disabled:opacity-40"
+                      className="rounded-full bg-brand-600 px-8 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-brand-500 disabled:opacity-40"
                     >
                       核对审题答案（Enter）
                     </button>
@@ -732,7 +732,7 @@ export function ListeningTrainingPracticePage() {
                         <button
                           type="button"
                           onClick={() => setCurrentIdx((i) => i + 1)}
-                          className="rounded-full bg-[#232634] px-7 py-2 text-xs font-bold text-white hover:bg-[#ff5a4e]"
+                          className="rounded-full bg-obsidian px-7 py-2 text-xs font-bold text-white hover:bg-brand-600"
                         >
                           下一题（Enter）→
                         </button>
@@ -741,7 +741,7 @@ export function ListeningTrainingPracticePage() {
                           type="button"
                           disabled={submitting}
                           onClick={handleFinishAndSubmit}
-                          className="rounded-full bg-[#ff5a4e] px-7 py-2 text-xs font-bold text-white hover:bg-[#e84b40]"
+                          className="rounded-full bg-brand-600 px-7 py-2 text-xs font-bold text-white hover:bg-brand-500"
                         >
                           {submitting ? '结算中…' : '完成本轮训练并查看报告'}
                         </button>
@@ -781,7 +781,7 @@ export function ListeningTrainingPracticePage() {
             <button
               type="button"
               onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
-              className="rounded-full bg-[#232634] px-6 py-2 text-xs font-bold text-white hover:bg-[#ff5a4e]"
+              className="rounded-full bg-obsidian px-6 py-2 text-xs font-bold text-white hover:bg-brand-600"
             >
               下一题 →
             </button>
@@ -790,7 +790,7 @@ export function ListeningTrainingPracticePage() {
               type="button"
               disabled={submitting}
               onClick={handleFinishAndSubmit}
-              className="rounded-full bg-[#ff5a4e] px-6 py-2 text-xs font-bold text-white hover:bg-[#e84b40]"
+              className="rounded-full bg-brand-600 px-6 py-2 text-xs font-bold text-white hover:bg-brand-500"
             >
               {submitting ? '交卷中…' : '提交审题成绩'}
             </button>

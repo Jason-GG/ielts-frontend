@@ -134,24 +134,24 @@ body {
   --exam-bg: #ffffff;
   --exam-pane-bg: #ffffff;
   --exam-bar-bg: #ffffff;
-  --exam-subtle-bg: #f6f7f9;
-  --exam-header-band: #f1f3f6;
-  --exam-border: #d5d9e0;
-  --exam-border-strong: #9ca3af;
-  --exam-text: #111827;
-  --exam-text-muted: #4b5563;
-  --exam-accent: #1d4ed8;
-  --exam-accent-soft: #eff6ff;
+  --exam-subtle-bg: #f5f5f7;
+  --exam-header-band: #f5f5f7;
+  --exam-border: #d2d2d7;
+  --exam-border-strong: #86868b;
+  --exam-text: #1d1d1f;
+  --exam-text-muted: #6e6e73;
+  --exam-accent: #0071e3;
+  --exam-accent-soft: #f0f7ff;
   --exam-input-bg: #ffffff;
-  --exam-input-border: #6b7280;
+  --exam-input-border: #86868b;
   --exam-chip-bg: #ffffff;
-  --exam-chip-border: #94a3b8;
+  --exam-chip-border: #aeaeb2;
   --exam-highlight-bg: #fef08a;
-  --exam-highlight-text: #111827;
-  --exam-q-answered: #111827;
+  --exam-highlight-text: #1d1d1f;
+  --exam-q-answered: #1d1d1f;
   background-color: var(--exam-bg);
   color: var(--exam-text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-sans);
 }
 
 .exam-theme-high-contrast {
