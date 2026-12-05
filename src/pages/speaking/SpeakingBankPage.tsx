@@ -80,10 +80,10 @@ export function SpeakingBankPage() {
                 题库&素材
               </button>
               <button type="button" className="rounded-full border border-hairline/80 bg-surface px-4 py-1.5 text-xs text-ink-600 hover:bg-surface-alt">
-                答题元素 <span className="text-[10px] text-brand-600">Beta</span>
+                答题元素 <span className="text-[10px] font-semibold text-violet-600">Beta</span>
               </button>
               <button type="button" className="rounded-full border border-hairline/80 bg-surface px-4 py-1.5 text-xs text-ink-600 hover:bg-surface-alt">
-                答题结构 <span className="text-[10px] text-brand-600">Beta</span>
+                答题结构 <span className="text-[10px] font-semibold text-violet-600">Beta</span>
               </button>
             </div>
             <input
@@ -105,7 +105,7 @@ export function SpeakingBankPage() {
                 className="relative flex items-start justify-between gap-3 rounded-2xl border border-hairline/80 bg-surface p-4 text-sm shadow-[0_2px_10px_rgba(0,0,0,0.025)] transition hover:border-brand-300"
               >
                 {q.isNew && (
-                  <span className="absolute -top-2 -left-2 rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="absolute -top-2 -left-2 rounded-full bg-gradient-to-r from-[#f97316] to-[#ea580c] px-2 py-0.5 text-[10px] font-semibold text-white shadow-xs">
                     新题
                   </span>
                 )}
@@ -141,14 +141,14 @@ export function SpeakingBankPage() {
           </div>
         </div>
         <aside className="flex w-full shrink-0 flex-col gap-4 lg:w-[280px]">
-          <div className="rounded-2xl border border-hairline/80 bg-surface p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+          <div className="sci-banner-warm rounded-2xl p-5 shadow-[0_2px_12px_rgba(249,115,22,0.06)]">
             <h4 className="mb-1 text-sm font-semibold text-ink-900">口语全真模考</h4>
             <p className="text-xs text-ink-500">今日报名 301 · 7 日 2,552</p>
-            <p className="mt-1.5 text-xl font-semibold tracking-tight text-ink-900">¥18.8/节</p>
-            <p className="text-[11px] text-ink-400">每 30 天仅可购买一节</p>
+            <p className="mt-1.5 font-mono text-xl font-bold tracking-tight text-accent-600">¥18.8/节</p>
+            <p className="text-[11px] text-ink-500">每 30 天仅可购买一节</p>
             <Link
               to="/speaking/mock"
-              className="apple-pill-primary mt-3.5 w-full py-2 text-center text-xs font-medium"
+              className="sci-pill-accent mt-3.5 w-full py-2 text-center text-xs font-medium"
             >
               了解真人口语模考
             </Link>

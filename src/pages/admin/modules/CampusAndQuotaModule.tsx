@@ -368,24 +368,24 @@ export function CampusAndQuotaModule({
     return (
       <div data-testid="campus-module">
         <div className="ia-kpi-grid" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
-          <KpiCard label="合作机构总数" value={campuses.length} sub="多租户独立数据与白标" accentColor="#0071e3" />
+          <KpiCard label="合作机构总数" value={campuses.length} sub="多租户独立数据与白标" accentColor="#0066ff" />
           <KpiCard
             label="启用中机构"
             value={campuses.filter((c) => c.status === 'active').length}
             sub="正常使用教学管理平台"
-            accentColor="#1a7f37"
+            accentColor="#059669"
           />
           <KpiCard
             label="总学员规模"
             value={campuses.reduce((s, c) => s + c.student_count, 0)}
             sub={`共 ${campuses.reduce((s, c) => s + c.teacher_count, 0)} 位授课教师`}
-            accentColor="#b45309"
+            accentColor="#f97316"
           />
           <KpiCard
             label="全平台授权额度"
             value={`${campuses.reduce((s, c) => s + c.license_used, 0)} / ${campuses.reduce((s, c) => s + c.license_total, 0)}`}
             sub="已用 / 总授权席位"
-            accentColor="#6e6e73"
+            accentColor="#7c3aed"
           />
         </div>
 
@@ -686,8 +686,8 @@ export function CampusAndQuotaModule({
 
           <div className="ia-pool-banner-card exclusive">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: 15, fontWeight: 700, color: '#0891b2' }}>🔒 {t('独占账号')}</span>
-              <span style={{ fontSize: 12, color: '#5b708f', fontWeight: 600 }}>
+              <span style={{ fontSize: 15, fontWeight: 700, color: '#ea580c' }}>🔒 {t('独占账号')}</span>
+              <span style={{ fontSize: 12, color: '#f97316', fontWeight: 600 }}>
                 {t(`活跃批次 ${poolSummary.exclusive.active_batches} 个`)}
               </span>
             </div>
@@ -697,10 +697,10 @@ export function CampusAndQuotaModule({
             </div>
             <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#334866', marginTop: 2 }}>
               <span>
-                {t('已授权')} <strong style={{ color: '#0891b2' }}>{poolSummary.exclusive.authorized}</strong>
+                {t('已授权')} <strong style={{ color: '#ea580c' }}>{poolSummary.exclusive.authorized}</strong>
               </span>
               <span>
-                {t('未授权')} <strong style={{ color: '#1a7f37' }}>{poolSummary.exclusive.unauthorized}</strong>
+                {t('未授权')} <strong style={{ color: '#059669' }}>{poolSummary.exclusive.unauthorized}</strong>
               </span>
             </div>
           </div>

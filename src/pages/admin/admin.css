@@ -12,7 +12,14 @@
   --primary-bg: #eff6ff;
   --primary-light: #dbeafe;
   --primary-ring: rgba(0, 102, 255, 0.16);
-  --primary-subtle: #f4f9ff;
+  --primary-subtle: #f8fafc;
+
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-bg: #fff7ed;
+  --accent-border: #fed7aa;
+  --violet: #7c3aed;
+  --violet-bg: #f5f3ff;
 
   --success: #1a7f37;
   --success-bg: #edf9f2;
@@ -21,7 +28,7 @@
   --danger: #d93025;
   --danger-bg: #fef2f2;
   --info: #5b708f;
-  --info-bg: #f4f8ff;
+  --info-bg: #f8fafc;
 
   --text-primary: #0f1f3d;
   --text-secondary: #334866;
@@ -29,14 +36,14 @@
   --text-disabled: #8ca0bc;
   --text-inverse: #ffffff;
 
-  --border: #d6e4f5;
-  --border-light: #e5effa;
-  --border-lighter: #eef5fc;
-  --bg-layout: #f4f8ff;
+  --border: #e2e8f0;
+  --border-light: #edf2f7;
+  --border-lighter: #f1f5f9;
+  --bg-layout: #f8fafc;
   --bg-container: #ffffff;
-  --bg-hover: #f0f6ff;
+  --bg-hover: #f1f5f9;
   --bg-sidebar: #ffffff;
-  --bg-sidebar-hover: #f0f6ff;
+  --bg-sidebar-hover: #f8fafc;
 
   --radius-sm: 8px;
   --radius-md: 10px;
@@ -103,7 +110,7 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--primary);
+  background: linear-gradient(135deg, #0066ff 0%, #f97316 100%);
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -1003,8 +1010,9 @@
   align-items: center;
   padding: 2px 8px;
   border-radius: var(--radius-full);
-  background: var(--primary-bg);
-  color: var(--primary);
+  background: var(--accent-bg);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-border);
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -1255,8 +1263,8 @@
 }
 
 .inst-admin-layout .ia-pool-banner-card.exclusive {
-  background: var(--bg-container);
-  border-color: var(--border);
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
 }
 
 /* Collapsible Dashed Accordion (▼ 已过期批次) */

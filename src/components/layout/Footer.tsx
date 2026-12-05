@@ -22,7 +22,7 @@ export function Footer() {
     <footer className="relative mt-3 border-t border-hairline/90 bg-surface-alt text-[12px] leading-[1.55] text-ink-500">
       <div
         aria-hidden="true"
-        className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#0ea5e9]/60 to-transparent"
+        className="h-[2px] w-full bg-gradient-to-r from-[#0066ff]/65 via-[#f97316]/75 to-[#10b981]/65"
       />
       <div className="mx-auto max-w-[1040px] px-5 pb-8 pt-9 sm:px-8">
         {/* Apple-Style Numbered Footnotes */}

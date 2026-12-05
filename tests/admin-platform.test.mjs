@@ -61,17 +61,20 @@ test('Header.tsx wires 教学管理平台 link to /admin and 我的作业 modal 
   assert.equal(hwModalSource.includes('buildStudentHomeworkLaunchUrl'), true)
 })
 
-test('admin.css defines unified Luminous High-Science Light-Tech design tokens scoped under .inst-admin-layout and .inst-admin-gate', () => {
+test('admin.css defines unified Multi-Color High-Science Light-Tech design tokens scoped under .inst-admin-layout and .inst-admin-gate', () => {
   const css = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'admin', 'admin.css'), 'utf8')
   for (const token of [
     '.inst-admin-layout',
     '.inst-admin-gate',
     '--primary: #0066ff',
     '--primary-bg: #eff6ff',
+    '--accent: #f97316',
+    '--accent-bg: #fff7ed',
+    '--violet: #7c3aed',
     '--bg-sidebar: #ffffff',
-    '--bg-layout: #f4f8ff',
+    '--bg-layout: #f8fafc',
     '--text-primary: #0f1f3d',
-    '--border: #d6e4f5',
+    '--border: #e2e8f0',
     '--success: #1a7f37',
     '--warning: #b45309',
     '--danger: #d93025',

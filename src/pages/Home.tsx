@@ -22,14 +22,14 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '雅思语料库',
     subtitle: '高频答案词听写 · 审题专项',
     to: '/corpus/listening',
-    bgClass: 'bg-gradient-to-br from-[#eff6ff] via-[#f7fbff] to-[#e0f2fe] border border-brand-200/80',
-    accentLine: 'from-[#0066ff] via-[#0ea5e9] to-[#06b6d4]',
-    badgeClass: 'bg-white/90 text-brand-700 border border-brand-200/70',
+    bgClass: 'bg-gradient-to-br from-[#eff6ff] via-[#ffffff] to-[#fff7ed] border border-brand-200/80',
+    accentLine: 'from-[#0066ff] via-[#0ea5e9] to-[#f97316]',
+    badgeClass: 'bg-white/95 text-brand-700 border border-brand-200/80',
     renderVisual: () => (
-      <div className="mx-auto mt-6 w-[224px] rounded-[22px] border border-brand-200/80 bg-white/95 p-4 text-left text-ink-900 shadow-[0_14px_32px_rgba(0,102,255,0.09)] backdrop-blur-sm">
+      <div className="mx-auto mt-6 w-[224px] rounded-[22px] border border-brand-200/80 bg-white/95 p-4 text-left text-ink-900 shadow-[0_14px_32px_rgba(0,102,255,0.08)] backdrop-blur-sm">
         <div className="flex items-center justify-between font-mono text-[10px] font-semibold text-ink-500">
           <span>CH 1–3 · AUDIO</span>
-          <span className="text-brand-600">UK / US</span>
+          <span className="text-accent-600">UK / US</span>
         </div>
         <div className="mt-2 flex items-baseline gap-1.5">
           <span className="font-mono text-2xl font-bold tracking-tight text-brand-600">96%</span>
@@ -41,9 +41,11 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
               key={i}
               style={{ height: `${Math.round(h * 0.45)}px` }}
               className={`flex-1 rounded-full ${
-                i % 2 === 0
+                i % 3 === 0
                   ? 'bg-gradient-to-t from-[#0066ff] to-[#0ea5e9]'
-                  : 'bg-gradient-to-t from-[#06b6d4] to-[#7dd3fc]'
+                  : i % 3 === 1
+                    ? 'bg-gradient-to-t from-[#f97316] to-[#fb923c]'
+                    : 'bg-gradient-to-t from-[#10b981] to-[#34d399]'
               }`}
             />
           ))}
@@ -58,8 +60,8 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     subtitle: '全套真题 + 9分达人完整收录',
     to: '/bank/listening',
     bgClass: 'bg-white border border-hairline sci-grid-bg',
-    accentLine: 'from-[#0ea5e9] via-[#0066ff] to-[#6366f1]',
-    badgeClass: 'bg-brand-50 text-brand-700 border border-brand-200/70',
+    accentLine: 'from-[#0066ff] via-[#7c3aed] to-[#f97316]',
+    badgeClass: 'bg-brand-50 text-brand-700 border border-brand-200/80',
     renderVisual: () => (
       <div className="mx-auto mt-6 grid w-[228px] grid-cols-3 gap-2">
         {['C16', 'C17', 'C18', 'C19', 'C20', 'C21'].map((book, idx) => (
@@ -67,12 +69,16 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
             key={book}
             className={`flex h-16 flex-col items-center justify-center rounded-2xl border text-center transition ${
               idx === 5
-                ? 'border-brand-500 bg-gradient-to-br from-[#0066ff] to-[#0ea5e9] text-white shadow-[0_8px_20px_rgba(0,102,255,0.28)]'
-                : 'border-brand-200/75 bg-white/95 text-ink-900 shadow-[0_4px_12px_rgba(15,60,140,0.04)]'
+                ? 'border-accent-500 bg-gradient-to-br from-[#f97316] to-[#ea580c] text-white shadow-[0_8px_20px_rgba(249,115,22,0.30)]'
+                : idx === 4
+                  ? 'border-brand-300 bg-brand-50/90 text-brand-700'
+                  : 'border-hairline bg-white/95 text-ink-900 shadow-[0_4px_12px_rgba(15,31,61,0.04)]'
             }`}
           >
             <span className="font-mono text-[13px] font-bold tracking-tight">{book}</span>
-            <span className={`text-[9px] ${idx === 5 ? 'text-white/85' : 'text-ink-500'}`}>A / G</span>
+            <span className={`text-[9px] ${idx === 5 ? 'text-white/90' : idx === 4 ? 'text-brand-600' : 'text-ink-500'}`}>
+              {idx === 5 ? 'NEW' : 'A / G'}
+            </span>
           </div>
         ))}
       </div>
@@ -84,14 +90,14 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '高频机经题库',
     subtitle: 'Part 1–20 听读写综合实考',
     to: '/jijing',
-    bgClass: 'bg-gradient-to-br from-[#ecfeff] via-[#f4fbff] to-[#eff6ff] border border-cyan-200/85',
-    accentLine: 'from-[#06b6d4] via-[#0ea5e9] to-[#0066ff]',
-    badgeClass: 'bg-white/90 text-cyan-600 border border-cyan-200/80',
+    bgClass: 'bg-gradient-to-br from-[#fff7ed] via-[#fffbf7] to-[#ffedd5]/80 border border-accent-200/85',
+    accentLine: 'from-[#f97316] via-[#fb923c] to-[#f59e0b]',
+    badgeClass: 'bg-white/95 text-accent-600 border border-accent-200/80',
     renderVisual: () => (
       <div className="mx-auto mt-5 flex h-[142px] w-[224px] items-center justify-center">
-        <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-cyan-300/70 bg-gradient-to-tr from-[#0066ff] via-[#0ea5e9] to-[#22d3ee] p-[3px] shadow-[0_14px_32px_rgba(6,182,212,0.24)]">
+        <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-accent-300/70 bg-gradient-to-tr from-[#f97316] via-[#fb923c] to-[#0066ff] p-[3px] shadow-[0_14px_32px_rgba(249,115,22,0.22)]">
           <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-white text-center shadow-inner">
-            <span className="font-mono text-[10px] font-semibold tracking-wider text-cyan-600">PART</span>
+            <span className="font-mono text-[10px] font-semibold tracking-wider text-accent-600">PART</span>
             <span className="font-mono text-xl font-bold leading-none text-ink-900">1–20</span>
             <span className="mt-1 text-[9px] font-medium text-ink-500">L · R · W</span>
           </div>
@@ -105,22 +111,22 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '全真套题模考',
     subtitle: '官方机考界面 · 9 分制估分',
     to: '/sets/full-mock-a',
-    bgClass: 'bg-gradient-to-br from-[#eef2ff] via-[#f5f7ff] to-[#eff6ff] border border-indigo-200/80',
-    accentLine: 'from-[#4f46e5] via-[#0066ff] to-[#06b6d4]',
-    badgeClass: 'bg-white/90 text-indigo-600 border border-indigo-200/80',
+    bgClass: 'bg-gradient-to-br from-[#f5f3ff] via-[#faf8ff] to-[#ede9fe]/80 border border-violet-200/85',
+    accentLine: 'from-[#7c3aed] via-[#8b5cf6] to-[#0066ff]',
+    badgeClass: 'bg-white/95 text-violet-600 border border-violet-200/80',
     renderVisual: () => (
-      <div className="mx-auto mt-5 w-[238px] rounded-[20px] border border-indigo-200/85 bg-white/95 p-3 shadow-[0_16px_36px_rgba(79,70,229,0.10)]">
+      <div className="mx-auto mt-5 w-[238px] rounded-[20px] border border-violet-200/85 bg-white/95 p-3 shadow-[0_16px_36px_rgba(124,58,237,0.10)]">
         <div className="mb-2 flex items-center justify-between font-mono text-[9.5px] text-ink-500">
           <span>BAND SPECTRUM</span>
-          <span className="font-semibold text-indigo-600">CD 1:1</span>
+          <span className="font-semibold text-violet-600">CD 1:1</span>
         </div>
-        <div className="grid grid-cols-5 gap-1.5 rounded-[12px] bg-[#f4f7ff] p-2">
+        <div className="grid grid-cols-5 gap-1.5 rounded-[12px] bg-[#f8fafc] p-2">
           {[
             'from-[#0066ff] to-[#38bdf8]',
-            'from-[#0ea5e9] to-[#67e8f9]',
-            'from-[#4f46e5] to-[#818cf8]',
-            'from-[#0284c7] to-[#22d3ee]',
-            'from-[#6366f1] to-[#38bdf8]',
+            'from-[#10b981] to-[#34d399]',
+            'from-[#7c3aed] to-[#a78bfa]',
+            'from-[#f97316] to-[#fb923c]',
+            'from-[#0ea5e9] to-[#22d3ee]',
           ].map((grad, idx) => (
             <div
               key={idx}
@@ -137,17 +143,21 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '口语真题模考',
     subtitle: 'Part 1/2/3 新旧题与录音演练',
     to: '/speaking',
-    bgClass: 'bg-gradient-to-br from-[#f4f8ff] via-[#ffffff] to-[#f0f9ff] border border-hairline',
-    accentLine: 'from-[#0066ff] via-[#38bdf8] to-[#06b6d4]',
-    badgeClass: 'bg-brand-50 text-brand-700 border border-brand-200/70',
+    bgClass: 'bg-gradient-to-br from-[#ecfdf5] via-[#f6fefb] to-[#d1fae5]/75 border border-emerald-200/85',
+    accentLine: 'from-[#10b981] via-[#059669] to-[#06b6d4]',
+    badgeClass: 'bg-white/95 text-emerald-700 border border-emerald-200/80',
     renderVisual: () => (
-      <div className="mx-auto mt-6 flex w-[228px] flex-col items-center justify-center rounded-2xl border border-brand-200/70 bg-white/95 p-4 shadow-[0_12px_28px_rgba(0,102,255,0.07)]">
+      <div className="mx-auto mt-6 flex w-[228px] flex-col items-center justify-center rounded-2xl border border-emerald-200/80 bg-white/95 p-4 shadow-[0_12px_28px_rgba(16,185,129,0.09)]">
         <div className="flex items-center gap-1.5">
           {[18, 34, 48, 28, 52, 36, 22, 42, 30, 18].map((h, i) => (
             <span
               key={i}
               style={{ height: `${h}px` }}
-              className="w-1.5 rounded-full bg-gradient-to-t from-[#0066ff] via-[#0ea5e9] to-[#22d3ee]"
+              className={`w-1.5 rounded-full ${
+                i % 3 === 1
+                  ? 'bg-gradient-to-t from-[#f97316] to-[#fdba74]'
+                  : 'bg-gradient-to-t from-[#059669] via-[#10b981] to-[#34d399]'
+              }`}
             />
           ))}
         </div>
@@ -163,30 +173,30 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
     title: '听阅自学营',
     subtitle: '科学打卡计划 · 突破听阅高分',
     to: '/self-study-camp',
-    bgClass: 'bg-gradient-to-br from-[#e0f2fe] via-[#f0f9ff] to-[#ecfeff] border border-brand-200/90',
-    accentLine: 'from-[#06b6d4] via-[#0066ff] to-[#4f46e5]',
-    badgeClass: 'bg-white/90 text-brand-700 border border-brand-200/80',
+    bgClass: 'bg-gradient-to-br from-[#eff6ff] via-[#ffffff] to-[#fff7ed] border border-accent-200/80',
+    accentLine: 'from-[#f97316] via-[#0066ff] to-[#10b981]',
+    badgeClass: 'bg-white/95 text-accent-600 border border-accent-200/80',
     renderVisual: () => (
-      <div className="mx-auto mt-6 w-[228px] rounded-2xl border border-brand-200/80 bg-white/95 p-4 text-left text-ink-900 shadow-[0_14px_32px_rgba(0,102,255,0.09)]">
+      <div className="mx-auto mt-6 w-[228px] rounded-2xl border border-hairline bg-white/95 p-4 text-left text-ink-900 shadow-[0_14px_32px_rgba(15,31,61,0.07)]">
         <div className="flex items-center justify-between font-mono text-[10px] text-ink-500">
           <span>21D SPRINT</span>
-          <span className="font-semibold text-brand-600">BAND 7.5+</span>
+          <span className="font-semibold text-accent-600">BAND 7.5+</span>
         </div>
         <div className="mt-3 space-y-2">
           {[
-            { label: 'Week 1 · 语料词库筑基', pct: '100%' },
-            { label: 'Week 2 · 剑雅精听精读', pct: '82%' },
-            { label: 'Week 3 · 机经全真模考', pct: '64%' },
+            { label: 'Week 1 · 语料词库筑基', pct: '100%', bar: 'from-[#0066ff] to-[#0ea5e9]', text: 'text-brand-600' },
+            { label: 'Week 2 · 剑雅精听精读', pct: '82%', bar: 'from-[#10b981] to-[#34d399]', text: 'text-emerald-600' },
+            { label: 'Week 3 · 机经全真模考', pct: '64%', bar: 'from-[#f97316] to-[#fb923c]', text: 'text-accent-600' },
           ].map((row) => (
             <div key={row.label}>
               <div className="flex justify-between text-[10px] font-medium text-ink-700">
                 <span>{row.label}</span>
-                <span className="font-mono text-brand-600">{row.pct}</span>
+                <span className={`font-mono font-semibold ${row.text}`}>{row.pct}</span>
               </div>
-              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-brand-100">
+              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                 <div
                   style={{ width: row.pct }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#0066ff] to-[#06b6d4]"
+                  className={`h-full rounded-full bg-gradient-to-r ${row.bar}`}
                 />
               </div>
             </div>
@@ -197,7 +207,7 @@ const CAROUSEL_ITEMS: CarouselItem[] = [
   },
 ]
 
-type PromoVariant = 'glass' | 'ice' | 'cyan' | 'indigo'
+type PromoVariant = 'cobalt' | 'emerald' | 'violet' | 'amber'
 
 interface PromoTile {
   id: string
@@ -218,27 +228,32 @@ const VARIANT_STYLES: Record<
     surface: string
     topBar: string
     eyebrow: string
+    primaryBtn: string
   }
 > = {
-  glass: {
-    surface: 'bg-white border border-hairline/90 sci-grid-bg',
+  cobalt: {
+    surface: 'bg-gradient-to-br from-[#eff6ff] via-[#ffffff] to-[#f8fafc] border border-brand-200/80',
     topBar: 'from-[#0066ff] via-[#0ea5e9] to-transparent',
-    eyebrow: 'text-brand-600 bg-brand-50 border-brand-200/70',
+    eyebrow: 'text-brand-700 bg-white/95 border-brand-200/80',
+    primaryBtn: 'apple-pill-primary',
   },
-  ice: {
-    surface: 'bg-gradient-to-br from-[#eff6ff] via-[#f7fbff] to-[#ffffff] border border-brand-200/80',
-    topBar: 'from-[#0ea5e9] via-[#0066ff] to-transparent',
-    eyebrow: 'text-brand-700 bg-white/90 border-brand-200/80',
+  amber: {
+    surface: 'bg-gradient-to-br from-[#fff7ed] via-[#ffffff] to-[#fffbeb] border border-accent-200/85',
+    topBar: 'from-[#f97316] via-[#fb923c] to-transparent',
+    eyebrow: 'text-accent-600 bg-white/95 border-accent-200/85',
+    primaryBtn: 'sci-pill-accent',
   },
-  cyan: {
-    surface: 'bg-gradient-to-br from-[#ecfeff] via-[#f5fcff] to-[#ffffff] border border-cyan-200/80',
-    topBar: 'from-[#06b6d4] via-[#0ea5e9] to-transparent',
-    eyebrow: 'text-cyan-600 bg-white/90 border-cyan-200/80',
+  emerald: {
+    surface: 'bg-gradient-to-br from-[#ecfdf5] via-[#ffffff] to-[#f0fdf4] border border-emerald-200/85',
+    topBar: 'from-[#10b981] via-[#34d399] to-transparent',
+    eyebrow: 'text-emerald-700 bg-white/95 border-emerald-200/85',
+    primaryBtn: 'sci-pill-emerald',
   },
-  indigo: {
-    surface: 'bg-gradient-to-br from-[#eef2ff] via-[#f6f8ff] to-[#ffffff] border border-indigo-200/80',
-    topBar: 'from-[#4f46e5] via-[#0066ff] to-transparent',
-    eyebrow: 'text-indigo-600 bg-white/90 border-indigo-200/80',
+  violet: {
+    surface: 'bg-gradient-to-br from-[#f5f3ff] via-[#ffffff] to-[#faf5ff] border border-violet-200/85',
+    topBar: 'from-[#7c3aed] via-[#a78bfa] to-transparent',
+    eyebrow: 'text-violet-700 bg-white/95 border-violet-200/85',
+    primaryBtn: 'sci-pill-violet',
   },
 }
 
@@ -248,14 +263,14 @@ const PROMO_TILES: PromoTile[] = [
     eyebrow: '// LISTENING · A / G',
     title: '听力真题题库',
     subtitle: '剑雅 C1–C21 与 9 分达人完整收录，分段音频流媒体播放与专家解析。',
-    variant: 'ice',
+    variant: 'cobalt',
     primaryCta: { label: '进入听力库', to: '/bank/listening' },
     secondaryCta: { label: '全文精听', to: '/bank/full-dictation' },
     renderPreview: () => (
       <div className="mx-auto w-full max-w-[376px] rounded-2xl border border-brand-200/80 bg-white/95 p-4 text-left shadow-[0_14px_34px_rgba(0,102,255,0.08)]">
         <div className="flex items-center justify-between text-[11px] text-ink-500">
           <span className="font-semibold text-ink-900">Cambridge 21 · Test 1 · Part 1</span>
-          <span className="rounded-full bg-brand-50 px-2 py-0.5 font-mono font-semibold text-brand-600">
+          <span className="rounded-full bg-accent-50 px-2 py-0.5 font-mono font-semibold text-accent-600">
             1.0x
           </span>
         </div>
@@ -271,7 +286,11 @@ const PROMO_TILES: PromoTile[] = [
                 key={i}
                 style={{ height: `${Math.round(h * 0.4)}px` }}
                 className={`flex-1 rounded-full ${
-                  i < 7 ? 'bg-gradient-to-t from-[#0066ff] to-[#06b6d4]' : 'bg-brand-100'
+                  i < 7
+                    ? i % 2 === 0
+                      ? 'bg-gradient-to-t from-[#0066ff] to-[#0ea5e9]'
+                      : 'bg-gradient-to-t from-[#f97316] to-[#fb923c]'
+                    : 'bg-slate-200'
                 }`}
               />
             ))}
@@ -286,32 +305,32 @@ const PROMO_TILES: PromoTile[] = [
     eyebrow: '// READING · ACADEMIC & GENERAL',
     title: '阅读真题题库 A/G',
     subtitle: '双栏原文高亮对照阅读，支持题型与十大高频场景精准筛选。',
-    variant: 'cyan',
+    variant: 'emerald',
     primaryCta: { label: '阅读 A 类', to: '/bank/reading-a' },
     secondaryCta: { label: '阅读 G 类', to: '/bank/reading-g' },
     renderPreview: () => (
-      <div className="mx-auto grid w-full max-w-[376px] grid-cols-2 gap-2.5 rounded-2xl border border-cyan-200/85 bg-white/95 p-3.5 text-left shadow-[0_14px_34px_rgba(6,182,212,0.09)]">
-        <div className="rounded-xl border border-brand-100 bg-surface-alt/90 p-3">
-          <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-600">
+      <div className="mx-auto grid w-full max-w-[376px] grid-cols-2 gap-2.5 rounded-2xl border border-emerald-200/85 bg-white/95 p-3.5 text-left shadow-[0_14px_34px_rgba(16,185,129,0.09)]">
+        <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3">
+          <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
             Passage 2
           </div>
           <div className="mt-2 space-y-1.5">
-            <div className="h-2 w-full rounded bg-brand-100" />
-            <div className="h-2 w-11/12 rounded bg-gradient-to-r from-[#0066ff]/50 to-[#06b6d4]/50" />
-            <div className="h-2 w-4/5 rounded bg-brand-100/80" />
-            <div className="h-2 w-10/12 rounded bg-brand-100/80" />
+            <div className="h-2 w-full rounded bg-slate-200/80" />
+            <div className="h-2 w-11/12 rounded bg-gradient-to-r from-[#f97316]/60 to-[#fbbf24]/60" />
+            <div className="h-2 w-4/5 rounded bg-slate-200/70" />
+            <div className="h-2 w-10/12 rounded bg-slate-200/70" />
           </div>
         </div>
-        <div className="rounded-xl border border-cyan-100 bg-[#f7feff] p-3">
+        <div className="rounded-xl border border-hairline bg-surface-alt p-3">
           <div className="font-mono text-[10px] font-semibold text-ink-600">Questions 14–18</div>
           <div className="mt-2 space-y-1.5 font-mono text-[10px]">
-            <div className="flex items-center justify-between rounded-md border border-emerald-200/80 bg-emerald-50/70 px-2 py-1 text-ink-900">
+            <div className="flex items-center justify-between rounded-md border border-emerald-200/80 bg-emerald-50/80 px-2 py-1 text-ink-900">
               <span>Q14</span>
               <span className="font-semibold text-emerald-700">TRUE</span>
             </div>
-            <div className="flex items-center justify-between rounded-md border border-brand-200/80 bg-brand-50/80 px-2 py-1 text-ink-900">
+            <div className="flex items-center justify-between rounded-md border border-accent-200/80 bg-accent-50/80 px-2 py-1 text-ink-900">
               <span>Q15</span>
-              <span className="font-semibold text-brand-600">NOT GIVEN</span>
+              <span className="font-semibold text-accent-600">NOT GIVEN</span>
             </div>
           </div>
         </div>
@@ -323,29 +342,34 @@ const PROMO_TILES: PromoTile[] = [
     eyebrow: '// WRITING · TASK 1 & TASK 2',
     title: '写作真题题库',
     subtitle: '实时字数统计、审题拆解提示与考官高分范文评分维度解析。',
-    variant: 'indigo',
+    variant: 'violet',
     primaryCta: { label: '写作 A 类', to: '/bank/writing-a' },
     secondaryCta: { label: '写作 G 类', to: '/bank/writing-g' },
     renderPreview: () => (
-      <div className="mx-auto w-full max-w-[376px] rounded-2xl border border-indigo-200/80 bg-white/95 p-4 text-left shadow-[0_14px_34px_rgba(79,70,229,0.08)]">
+      <div className="mx-auto w-full max-w-[376px] rounded-2xl border border-violet-200/80 bg-white/95 p-4 text-left shadow-[0_14px_34px_rgba(124,58,237,0.08)]">
         <div className="flex items-center justify-between text-[11px] text-ink-600">
           <span className="font-semibold text-ink-900">Task 2 · Opinion Essay</span>
-          <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-mono font-semibold text-indigo-600">
+          <span className="rounded-full bg-violet-50 px-2.5 py-0.5 font-mono font-semibold text-violet-600">
             286 words
           </span>
         </div>
         <div className="mt-3 space-y-2">
-          <div className="h-2 w-full rounded bg-indigo-100" />
+          <div className="h-2 w-full rounded bg-violet-100" />
           <div className="h-2 w-10/12 rounded bg-brand-100" />
-          <div className="h-2 w-8/12 rounded bg-cyan-100" />
+          <div className="h-2 w-8/12 rounded bg-accent-100" />
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[10px]">
-          {['TR 7.5', 'CC 8.0', 'LR 7.5', 'GRA 7.5'].map((tag) => (
+          {[
+            { tag: 'TR 7.5', cls: 'border-brand-200/70 bg-brand-50 text-brand-700' },
+            { tag: 'CC 8.0', cls: 'border-emerald-200/70 bg-emerald-50 text-emerald-700' },
+            { tag: 'LR 7.5', cls: 'border-violet-200/70 bg-violet-50 text-violet-700' },
+            { tag: 'GRA 7.5', cls: 'border-accent-200/70 bg-accent-50 text-accent-700' },
+          ].map((item) => (
             <span
-              key={tag}
-              className="rounded-full border border-indigo-200/70 bg-indigo-50/80 px-2.5 py-0.5 font-semibold text-indigo-700"
+              key={item.tag}
+              className={`rounded-full border px-2.5 py-0.5 font-semibold ${item.cls}`}
             >
-              {tag}
+              {item.tag}
             </span>
           ))}
         </div>
@@ -357,22 +381,24 @@ const PROMO_TILES: PromoTile[] = [
     eyebrow: '// SPEAKING · 2026 SEP–DEC',
     title: '口语题库与模考',
     subtitle: '当季新旧题与必考话题全覆盖，支持全真计时录音与高分思路示范。',
-    variant: 'glass',
+    variant: 'amber',
     primaryCta: { label: '进入口语库', to: '/speaking' },
     secondaryCta: { label: '在线模考', to: '/speaking/mock' },
     renderPreview: () => (
-      <div className="mx-auto w-full max-w-[376px] rounded-2xl border border-brand-200/75 bg-white/95 p-4 text-left shadow-[0_14px_34px_rgba(0,102,255,0.07)]">
+      <div className="mx-auto w-full max-w-[376px] rounded-2xl border border-accent-200/80 bg-white/95 p-4 text-left shadow-[0_14px_34px_rgba(249,115,22,0.08)]">
         <div className="flex items-center justify-between">
-          <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-brand-600">
+          <span className="rounded-full bg-accent-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent-600">
             Part 2 · Cue Card
           </span>
-          <span className="text-[11px] text-ink-500">当季保留题</span>
+          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+            当季新题
+          </span>
         </div>
         <p className="mt-2.5 text-[13px] font-semibold text-ink-900">
           Describe a skill that took you a long time to learn
         </p>
         <div className="mt-2.5 flex items-center gap-2 text-[11px] text-ink-500">
-          <span className="h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.6)]" />
+          <span className="h-2 w-2 rounded-full bg-accent-500 shadow-[0_0_8px_rgba(249,115,22,0.6)]" />
           <span>支持逐题录音回放与一键组卷练习</span>
         </div>
       </div>
@@ -383,19 +409,19 @@ const PROMO_TILES: PromoTile[] = [
     eyebrow: '// JIJING · PART 1–20',
     title: '机经题库',
     subtitle: '高频听力、阅读、写作三科机经整合，支持单科突破或三科综合实考。',
-    variant: 'glass',
+    variant: 'amber',
     primaryCta: { label: '三科综合实考', to: '/jijing' },
     secondaryCta: { label: '听力机经', to: '/jijing/listening' },
     renderPreview: () => (
       <div className="mx-auto grid w-full max-w-[376px] grid-cols-3 gap-2.5 text-left">
         {[
-          { tag: '听力', desc: 'Part 1–20', accent: 'text-brand-700 bg-brand-50 border border-brand-200/70' },
-          { tag: '阅读', desc: '高频命中', accent: 'text-cyan-700 bg-cyan-50 border border-cyan-200/70' },
-          { tag: '写作', desc: '范文精析', accent: 'text-indigo-700 bg-indigo-50 border border-indigo-200/70' },
+          { tag: '听力', desc: 'Part 1–20', accent: 'text-brand-700 bg-brand-50 border border-brand-200/80' },
+          { tag: '阅读', desc: '高频命中', accent: 'text-emerald-700 bg-emerald-50 border border-emerald-200/80' },
+          { tag: '写作', desc: '范文精析', accent: 'text-violet-700 bg-violet-50 border border-violet-200/80' },
         ].map((card) => (
           <div
             key={card.tag}
-            className="rounded-2xl border border-hairline/90 bg-white/95 p-3 shadow-[0_8px_24px_rgba(15,60,140,0.05)]"
+            className="rounded-2xl border border-hairline bg-white/95 p-3 shadow-[0_8px_24px_rgba(15,31,61,0.05)]"
           >
             <span className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${card.accent}`}>
               {card.tag}
@@ -412,7 +438,7 @@ const PROMO_TILES: PromoTile[] = [
     eyebrow: '// FULL MOCK · INSPERA CD-IELTS',
     title: '套题模考',
     subtitle: '1:1 复刻官方电脑机考流程，支持三科全真模考与按需智能组卷。',
-    variant: 'ice',
+    variant: 'cobalt',
     primaryCta: { label: '三科全真模考', to: '/sets/full-mock-a' },
     secondaryCta: { label: '自由智能组卷', to: '/sets/generate' },
     renderPreview: () => (
@@ -421,10 +447,10 @@ const PROMO_TILES: PromoTile[] = [
           <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-600">
             Estimated Band
           </div>
-          <div className="mt-1 font-mono text-3xl font-bold tracking-tight text-ink-900">7.5</div>
+          <div className="mt-1 font-mono text-3xl font-bold tracking-tight text-accent-600">7.5</div>
           <div className="mt-0.5 font-mono text-[11px] text-ink-500">L 8.0 · R 8.0 · W 6.5</div>
         </div>
-        <div className="flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-cyan-400 bg-gradient-to-br from-[#eff6ff] to-[#ecfeff] font-mono text-xs font-bold text-brand-700 shadow-[0_0_20px_rgba(6,182,212,0.18)]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-accent-400 bg-gradient-to-br from-[#eff6ff] to-[#fff7ed] font-mono text-xs font-bold text-brand-700 shadow-[0_0_20px_rgba(249,115,22,0.16)]">
           CD 1:1
         </div>
       </div>
@@ -435,22 +461,22 @@ const PROMO_TILES: PromoTile[] = [
     eyebrow: '// SELF-STUDY CAMP',
     title: '听阅自学营',
     subtitle: '科学阶段打卡与高频错题复盘机制，助教伴学稳步突破听阅瓶颈。',
-    variant: 'cyan',
+    variant: 'emerald',
     primaryCta: { label: '了解自学营', to: '/self-study-camp' },
     secondaryCta: { label: '预约课程规划', action: 'camp_booking' },
     renderPreview: () => (
-      <div className="mx-auto w-full max-w-[376px] rounded-2xl border border-cyan-200/85 bg-white/95 p-4 text-left shadow-[0_14px_34px_rgba(6,182,212,0.09)]">
+      <div className="mx-auto w-full max-w-[376px] rounded-2xl border border-emerald-200/85 bg-white/95 p-4 text-left shadow-[0_14px_34px_rgba(16,185,129,0.09)]">
         <div className="grid grid-cols-3 gap-2 text-center">
           {[
-            { num: '21 天', label: '核心打卡周期' },
-            { num: '1v1', label: '错题规划答疑' },
-            { num: '7.5+', label: '听阅目标冲刺' },
+            { num: '21 天', label: '核心打卡周期', cls: 'border-brand-100 bg-brand-50/70', numCls: 'text-brand-600' },
+            { num: '1v1', label: '错题规划答疑', cls: 'border-emerald-100 bg-emerald-50/70', numCls: 'text-emerald-600' },
+            { num: '7.5+', label: '听阅目标冲刺', cls: 'border-accent-100 bg-accent-50/70', numCls: 'text-accent-600' },
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl border border-brand-100/90 bg-gradient-to-b from-[#f7fbff] to-[#eff6ff] px-2 py-2.5"
+              className={`rounded-xl border px-2 py-2.5 ${stat.cls}`}
             >
-              <div className="font-mono text-[15px] font-bold text-brand-600">{stat.num}</div>
+              <div className={`font-mono text-[15px] font-bold ${stat.numCls}`}>{stat.num}</div>
               <div className="mt-0.5 text-[10px] text-ink-600">{stat.label}</div>
             </div>
           ))}
@@ -463,11 +489,11 @@ const PROMO_TILES: PromoTile[] = [
     eyebrow: '// FOR INSTITUTIONS & TUTORS',
     title: '教学管理平台',
     subtitle: '班级管理、在线布置作业、自动批阅与学员学情趋势一站式打通。',
-    variant: 'indigo',
+    variant: 'violet',
     primaryCta: { label: '进入教学工作台', to: '/admin' },
     secondaryCta: { label: '机构 / 老师入驻', action: 'tutor_onboarding' },
     renderPreview: () => (
-      <div className="mx-auto w-full max-w-[376px] rounded-2xl border border-indigo-200/80 bg-white/95 p-4 text-left shadow-[0_14px_34px_rgba(79,70,229,0.08)]">
+      <div className="mx-auto w-full max-w-[376px] rounded-2xl border border-violet-200/80 bg-white/95 p-4 text-left shadow-[0_14px_34px_rgba(124,58,237,0.08)]">
         <div className="flex items-center justify-between text-[11px]">
           <span className="font-semibold text-ink-900">机构学情总览</span>
           <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">
@@ -476,12 +502,12 @@ const PROMO_TILES: PromoTile[] = [
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           {[
-            { k: '班级管理', v: '12 班' },
-            { k: '已批阅作业', v: '98%' },
-            { k: '模考授权池', v: '在线分配' },
+            { k: '班级管理', v: '12 班', vCls: 'text-brand-600' },
+            { k: '已批阅作业', v: '98%', vCls: 'text-emerald-600' },
+            { k: '模考授权池', v: '在线分配', vCls: 'text-accent-600' },
           ].map((item) => (
             <div key={item.k} className="rounded-xl border border-hairline/80 bg-surface-alt px-2 py-2">
-              <div className="font-mono text-[12px] font-bold text-brand-700">{item.v}</div>
+              <div className={`font-mono text-[12px] font-bold ${item.vCls}`}>{item.v}</div>
               <div className="text-[10px] text-ink-500">{item.k}</div>
             </div>
           ))}
@@ -566,8 +592,8 @@ export function Home() {
         className="sci-hero-glow relative w-full overflow-hidden border-b border-hairline/80 px-5 pb-14 pt-12 text-center sm:px-8 sm:pb-16 sm:pt-16 lg:pt-20"
       >
         <div className="mx-auto max-w-[960px]">
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand-200/80 bg-white/85 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-700 shadow-[0_4px_16px_rgba(0,102,255,0.06)] backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_8px_#06b6d4]" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-accent-200/80 bg-white/90 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-800 shadow-[0_4px_16px_rgba(15,31,61,0.05)] backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-accent-500 shadow-[0_0_8px_#f97316]" />
             <span>BC / IELTS LAB · 智能机考科研级备考引擎</span>
           </div>
 
@@ -581,31 +607,31 @@ export function Home() {
           {/* Live Platform Telemetry Stats Strip */}
           <div
             data-testid="home-live-stats"
-            className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full border border-brand-200/75 bg-white/85 px-5 py-2 font-mono text-[12px] text-ink-600 shadow-[0_6px_20px_rgba(0,102,255,0.05)] backdrop-blur-md"
+            className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full border border-hairline bg-white/90 px-5 py-2 font-mono text-[12px] text-ink-600 shadow-[0_6px_20px_rgba(15,31,61,0.05)] backdrop-blur-md"
           >
             {stats ? (
               <>
                 <span>
                   真题集 <strong className="text-brand-600">{stats.total_books}</strong> 本
                 </span>
-                <span aria-hidden="true" className="text-brand-300">/</span>
+                <span aria-hidden="true" className="text-ink-300">/</span>
                 <span>
-                  完整试卷 <strong className="text-brand-600">{stats.total_tests}</strong> 套
+                  完整试卷 <strong className="text-accent-600">{stats.total_tests}</strong> 套
                 </span>
-                <span aria-hidden="true" className="text-brand-300">/</span>
+                <span aria-hidden="true" className="text-ink-300">/</span>
                 <span>
-                  真题库 <strong className="text-brand-600">{stats.total_questions.toLocaleString()}</strong> 题
+                  真题库 <strong className="text-emerald-600">{stats.total_questions.toLocaleString()}</strong> 题
                 </span>
-                <span aria-hidden="true" className="text-brand-300">/</span>
-                <span className="text-cyan-600 font-semibold">C1–C21 FULL SYNC</span>
+                <span aria-hidden="true" className="text-ink-300">/</span>
+                <span className="font-semibold text-violet-600">C1–C21 FULL SYNC</span>
               </>
             ) : (
               <>
                 <span>剑雅 C1–C21 + 9 分达人全覆盖</span>
-                <span aria-hidden="true" className="text-brand-300">/</span>
+                <span aria-hidden="true" className="text-ink-300">/</span>
                 <span>官方 1:1 机考界面</span>
-                <span aria-hidden="true" className="text-brand-300">/</span>
-                <span className="text-cyan-600 font-semibold">刘夏来听阅语料库</span>
+                <span aria-hidden="true" className="text-ink-300">/</span>
+                <span className="font-semibold text-accent-600">刘夏来听阅语料库</span>
               </>
             )}
           </div>
@@ -645,21 +671,21 @@ export function Home() {
         {/* Bespoke Multi-Device Scientific Glass Telemetry Centerpiece */}
         <div className="mx-auto mt-10 max-w-[840px] sm:mt-12">
           <div className="relative mx-auto flex flex-col items-center justify-center gap-4 sm:block sm:h-[364px]">
-            {/* Rear Luminous Ice-Cobalt Aerospace Companion Module */}
+            {/* Rear Warm-Solar & Cobalt Multi-Hue Companion Module */}
             <div
               aria-hidden="true"
-              className="hidden sm:flex sm:absolute sm:left-[8%] sm:top-4 sm:h-[312px] sm:w-[216px] sm:flex-col sm:justify-between sm:rounded-[28px] sm:border sm:border-brand-200/90 sm:bg-gradient-to-br sm:from-[#e0f2fe] sm:via-[#eff6ff] sm:to-[#e0e7ff] sm:p-5 sm:text-left sm:text-ink-900 sm:shadow-[0_24px_56px_rgba(0,102,255,0.13)]"
+              className="hidden sm:flex sm:absolute sm:left-[8%] sm:top-4 sm:h-[312px] sm:w-[216px] sm:flex-col sm:justify-between sm:rounded-[28px] sm:border sm:border-accent-200/85 sm:bg-gradient-to-br sm:from-[#fff7ed] sm:via-[#ffffff] sm:to-[#eff6ff] sm:p-5 sm:text-left sm:text-ink-900 sm:shadow-[0_24px_56px_rgba(15,31,61,0.09)]"
             >
-              <div className="grid w-[82px] grid-cols-2 gap-2 rounded-2xl border border-white/80 bg-white/70 p-2 shadow-inner backdrop-blur-md">
+              <div className="grid w-[82px] grid-cols-2 gap-2 rounded-2xl border border-hairline/80 bg-white/85 p-2 shadow-inner backdrop-blur-md">
                 <span className="h-7 w-7 rounded-full border border-brand-200 bg-gradient-to-br from-[#ffffff] to-[#dbeafe]" />
-                <span className="h-7 w-7 rounded-full border border-cyan-200 bg-gradient-to-br from-[#ffffff] to-[#cffafe]" />
-                <span className="h-7 w-7 rounded-full border border-indigo-200 bg-gradient-to-br from-[#ffffff] to-[#e0e7ff]" />
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#0066ff] to-[#06b6d4] font-mono text-[9px] font-bold text-white shadow-xs">
+                <span className="h-7 w-7 rounded-full border border-emerald-200 bg-gradient-to-br from-[#ffffff] to-[#d1fae5]" />
+                <span className="h-7 w-7 rounded-full border border-violet-200 bg-gradient-to-br from-[#ffffff] to-[#ede9fe]" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#f97316] to-[#ea580c] font-mono text-[9px] font-bold text-white shadow-xs">
                   9.0
                 </span>
               </div>
               <div className="w-[120px]">
-                <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-600">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-600">
                   SYS // CD-IELTS
                 </div>
                 <div className="mt-1 text-[14px] font-semibold leading-snug tracking-tight text-ink-900">
@@ -671,18 +697,18 @@ export function Home() {
             </div>
 
             {/* Foreground Wide Frosted-Glass Scientific Workspace Console */}
-            <div className="relative z-10 w-full max-w-[552px] rounded-[28px] border-[4px] border-white bg-white/95 p-4 text-left ring-1 ring-brand-200/85 shadow-[0_28px_70px_rgba(0,102,255,0.13)] backdrop-blur-xl sm:absolute sm:right-[9%] sm:top-8 sm:p-5">
+            <div className="relative z-10 w-full max-w-[552px] rounded-[28px] border-[4px] border-white bg-white/95 p-4 text-left ring-1 ring-hairline shadow-[0_28px_70px_rgba(15,31,61,0.11)] backdrop-blur-xl sm:absolute sm:right-[9%] sm:top-8 sm:p-5">
               {/* Top Mini Telemetry Bar */}
               <div className="flex items-center justify-between border-b border-hairline/80 pb-2.5 text-[11px]">
                 <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#0066ff] to-[#06b6d4] shadow-[0_0_8px_rgba(6,182,212,0.55)]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#0066ff] to-[#f97316] shadow-[0_0_8px_rgba(249,115,22,0.45)]" />
                   <span className="font-semibold text-ink-900">Cambridge 21 · Test 1</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full border border-brand-200/70 bg-brand-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-brand-700">
+                  <span className="rounded-full border border-brand-200/80 bg-brand-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-brand-700">
                     54:20
                   </span>
-                  <span className="rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+                  <span className="rounded-full bg-gradient-to-r from-[#f97316] to-[#ea580c] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white">
                     Band 8.0
                   </span>
                 </div>
@@ -690,11 +716,11 @@ export function Home() {
 
               {/* Split Workspace Body */}
               <div className="mt-3.5 grid gap-3 sm:grid-cols-12">
-                {/* Left Pane: Luminous Optical Blue Reading & Highlighting Preview */}
-                <div className="rounded-2xl border border-brand-200/85 bg-gradient-to-br from-[#eff6ff] via-[#f4faff] to-[#ecfeff] p-4 text-ink-900 sm:col-span-6">
-                  <div className="flex items-center justify-between font-mono text-[10px] font-semibold text-brand-600">
+                {/* Left Pane: Luminous Reading & Warm Highlighting Preview */}
+                <div className="rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-[#ecfdf5]/70 via-[#ffffff] to-[#eff6ff]/70 p-4 text-ink-900 sm:col-span-6">
+                  <div className="flex items-center justify-between font-mono text-[10px] font-semibold text-emerald-700">
                     <span>READING PASSAGE 1</span>
-                    <span className="rounded-full bg-white/90 px-2 py-0.5 text-[9.5px] text-cyan-600">
+                    <span className="rounded-full border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[9.5px] text-emerald-700">
                       Highlight On
                     </span>
                   </div>
@@ -703,23 +729,23 @@ export function Home() {
                   </div>
                   <p className="mt-2 text-[11px] leading-relaxed text-ink-600">
                     Researchers observed that{' '}
-                    <span className="rounded bg-cyan-200/70 px-1 font-semibold text-brand-800">
+                    <span className="rounded bg-amber-200/80 px-1 font-semibold text-ink-900">
                       vegetated facades
                     </span>{' '}
                     reduce peak thermal loads across dense metropolitan corridors.
                   </p>
-                  <div className="mt-3 flex items-center justify-between rounded-xl border border-brand-200/70 bg-white/90 px-3 py-1.5 font-mono text-[10px] text-ink-700">
+                  <div className="mt-3 flex items-center justify-between rounded-xl border border-hairline bg-white/95 px-3 py-1.5 font-mono text-[10px] text-ink-700">
                     <span>Q1–Q13 已答 11/13</span>
-                    <span className="font-bold text-brand-600">85%</span>
+                    <span className="font-bold text-emerald-600">85%</span>
                   </div>
                 </div>
 
-                {/* Right Pane: Corpus + Quick Category Tiles */}
+                {/* Right Pane: Corpus + Multi-Color Category Tiles */}
                 <div className="flex flex-col justify-between gap-2.5 sm:col-span-6">
-                  <div className="rounded-2xl border border-hairline/80 bg-surface-alt/90 p-3.5">
+                  <div className="rounded-2xl border border-hairline/90 bg-surface-alt p-3.5">
                     <div className="flex items-center justify-between text-[10px] text-ink-500">
                       <span className="font-semibold text-ink-900">雅思语料库 · 精听词卡</span>
-                      <span className="font-mono font-semibold text-brand-600">UK 🔊</span>
+                      <span className="font-mono font-semibold text-accent-600">UK 🔊</span>
                     </div>
                     <div className="mt-1.5 text-[16px] font-semibold tracking-tight text-ink-900">
                       accommodation
@@ -732,15 +758,15 @@ export function Home() {
                       <span>剑雅听力</span>
                       <span className="font-mono">C1–21</span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl border border-cyan-200/80 bg-cyan-50/70 px-3 py-2 text-cyan-700">
+                    <div className="flex items-center justify-between rounded-xl border border-accent-200/80 bg-accent-50 px-3 py-2 text-accent-700">
                       <span>高频机经</span>
                       <span className="font-mono">20P</span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl border border-indigo-200/70 bg-indigo-50/60 px-3 py-2 text-indigo-700">
+                    <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 bg-emerald-50 px-3 py-2 text-emerald-700">
                       <span>口语模考</span>
                       <span className="font-mono">P1–P3</span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl border border-hairline bg-surface-alt px-3 py-2 text-ink-700">
+                    <div className="flex items-center justify-between rounded-xl border border-violet-200/80 bg-violet-50 px-3 py-2 text-violet-700">
                       <span>写作范文</span>
                       <span className="font-mono">T1/T2</span>
                     </div>
@@ -855,8 +881,8 @@ export function Home() {
                 onClick={() => scrollToSlide(idx)}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   active
-                    ? 'w-8 bg-gradient-to-r from-[#0066ff] to-[#06b6d4]'
-                    : 'w-2 bg-brand-200 hover:bg-brand-400'
+                    ? 'w-8 bg-gradient-to-r from-[#0066ff] to-[#f97316]'
+                    : 'w-2 bg-slate-200 hover:bg-brand-400'
                 }`}
               />
             )
@@ -869,59 +895,59 @@ export function Home() {
          ===================================================================== */}
       <section
         data-testid="home-split-feature"
-        className="sci-grid-bg w-full overflow-hidden border-y border-hairline/80 bg-gradient-to-b from-[#f4f8ff] via-[#f8fbff] to-[#ffffff] px-5 py-16 sm:px-8 sm:py-20 lg:py-24"
+        className="sci-grid-bg w-full overflow-hidden border-y border-hairline/80 bg-gradient-to-b from-[#f8fafc] via-[#ffffff] to-[#ffffff] px-5 py-16 sm:px-8 sm:py-20 lg:py-24"
       >
         <div className="mx-auto grid max-w-[1160px] items-center gap-12 lg:grid-cols-12">
-          {/* Left: Layered Luminous Optical Glass & Cobalt Fanned Composition */}
+          {/* Left: Layered Multi-Hue Four-Skill Fanned Composition */}
           <div className="relative mx-auto flex h-[340px] w-full max-w-[480px] items-end justify-center sm:h-[400px] lg:col-span-7">
-            {/* Fanned Card 1: Pure Optical White (Speaking) */}
+            {/* Fanned Card 1: Emerald Mint (Speaking) */}
             <div
               aria-hidden="true"
-              className="absolute right-[10%] top-[2%] h-[200px] w-[142px] rotate-[6deg] rounded-[20px] border border-brand-200/80 bg-gradient-to-br from-[#ffffff] to-[#eff6ff] p-3.5 shadow-[0_12px_30px_rgba(0,102,255,0.08)] sm:h-[224px] sm:w-[162px]"
+              className="absolute right-[10%] top-[2%] h-[200px] w-[142px] rotate-[6deg] rounded-[20px] border border-emerald-200/90 bg-gradient-to-br from-[#ecfdf5] to-[#a7f3d0] p-3.5 shadow-[0_12px_30px_rgba(16,185,129,0.12)] sm:h-[224px] sm:w-[162px]"
             >
-              <span className="block h-3 w-3 rounded-full bg-brand-200" />
-              <div className="mt-16 text-right text-[11px] font-semibold text-ink-700">口语题库</div>
+              <span className="block h-3 w-3 rounded-full bg-emerald-500/45" />
+              <div className="mt-16 text-right text-[11px] font-semibold text-emerald-900">口语题库</div>
             </div>
 
-            {/* Fanned Card 2: Ice Cyan Frost (Writing) */}
+            {/* Fanned Card 2: Electric Violet (Writing) */}
             <div
               aria-hidden="true"
-              className="absolute right-[21%] top-[8%] h-[200px] w-[142px] -rotate-[12deg] rounded-[20px] border border-cyan-200/90 bg-gradient-to-br from-[#ecfeff] to-[#cffafe] p-3.5 shadow-[0_12px_30px_rgba(6,182,212,0.10)] sm:h-[224px] sm:w-[162px]"
+              className="absolute right-[21%] top-[8%] h-[200px] w-[142px] -rotate-[12deg] rounded-[20px] border border-violet-200/90 bg-gradient-to-br from-[#f5f3ff] to-[#ddd6fe] p-3.5 shadow-[0_12px_30px_rgba(124,58,237,0.12)] sm:h-[224px] sm:w-[162px]"
             >
-              <span className="block h-3 w-3 rounded-full bg-cyan-400/50" />
-              <div className="mt-16 text-right text-[11px] font-semibold text-cyan-800">写作范文</div>
+              <span className="block h-3 w-3 rounded-full bg-violet-500/45" />
+              <div className="mt-16 text-right text-[11px] font-semibold text-violet-900">写作范文</div>
             </div>
 
-            {/* Fanned Card 3: Spectral Indigo Glass (Reading) */}
+            {/* Fanned Card 3: Solar Amber-Orange (Reading) */}
             <div
               aria-hidden="true"
-              className="absolute left-[22%] top-[18%] h-[200px] w-[144px] -rotate-[32deg] rounded-[20px] border border-indigo-200/90 bg-gradient-to-br from-[#eef2ff] to-[#c7d2fe] p-3.5 shadow-[0_14px_32px_rgba(79,70,229,0.12)] sm:h-[224px] sm:w-[164px]"
+              className="absolute left-[22%] top-[18%] h-[200px] w-[144px] -rotate-[32deg] rounded-[20px] border border-accent-200/90 bg-gradient-to-br from-[#fff7ed] to-[#fed7aa] p-3.5 shadow-[0_14px_32px_rgba(249,115,22,0.14)] sm:h-[224px] sm:w-[164px]"
             >
-              <span className="block h-3 w-3 rounded-full bg-indigo-400/55" />
-              <div className="mt-16 text-right text-[11px] font-semibold text-indigo-900">阅读真题</div>
+              <span className="block h-3 w-3 rounded-full bg-accent-500/50" />
+              <div className="mt-16 text-right text-[11px] font-semibold text-accent-700">阅读真题</div>
             </div>
 
-            {/* Fanned Card 4: Electric Cobalt-Cyan Gradient (Listening) */}
+            {/* Fanned Card 4: Electric Cobalt Gradient (Listening) */}
             <div
               aria-hidden="true"
-              className="absolute left-[13%] top-[34%] h-[190px] w-[142px] -rotate-[52deg] rounded-[20px] border border-white/30 bg-gradient-to-br from-[#0ea5e9] to-[#0066ff] p-3.5 shadow-[0_16px_36px_rgba(0,102,255,0.25)] sm:h-[214px] sm:w-[162px]"
+              className="absolute left-[13%] top-[34%] h-[190px] w-[142px] -rotate-[52deg] rounded-[20px] border border-white/30 bg-gradient-to-br from-[#0066ff] to-[#0ea5e9] p-3.5 shadow-[0_16px_36px_rgba(0,102,255,0.25)] sm:h-[214px] sm:w-[162px]"
             >
               <span className="block h-3 w-3 rounded-full bg-white/40" />
               <div className="mt-14 text-right text-[11px] font-semibold text-white">听力语料</div>
             </div>
 
-            {/* Foreground Upright Aerospace Silver-White Studio Tablet */}
+            {/* Foreground Upright Studio Tablet */}
             <div className="relative z-10 w-[294px] sm:w-[348px]">
               {/* Precision Stylus */}
               <div
                 aria-hidden="true"
-                className="mx-auto mb-1.5 h-2 w-[156px] rounded-full border border-brand-200/70 bg-gradient-to-r from-[#dbeafe] via-white to-[#cffafe] shadow-xs"
+                className="mx-auto mb-1.5 h-2 w-[156px] rounded-full border border-hairline bg-gradient-to-r from-[#dbeafe] via-white to-[#ffedd5] shadow-xs"
               />
               {/* Silver-White Glass Screen Frame */}
-              <div className="rounded-[22px] border-[5px] border-[#dbeafe] bg-white p-3 text-left shadow-[0_24px_56px_rgba(0,102,255,0.15)]">
+              <div className="rounded-[22px] border-[5px] border-[#e2e8f0] bg-white p-3 text-left shadow-[0_24px_56px_rgba(15,31,61,0.12)]">
                 <div className="grid grid-cols-12 gap-2.5">
-                  <div className="col-span-7 rounded-xl bg-gradient-to-br from-[#0066ff] via-[#0284c7] to-[#06b6d4] p-3 text-white">
-                    <div className="font-mono text-[9px] font-semibold tracking-wider text-cyan-100">
+                  <div className="col-span-7 rounded-xl bg-gradient-to-br from-[#0066ff] via-[#3b82f6] to-[#f97316] p-3 text-white">
+                    <div className="font-mono text-[9px] font-semibold tracking-wider text-white/90">
                       IELTS CORPUS LAB
                     </div>
                     <div className="mt-1.5 text-[15px] font-bold leading-tight tracking-tight">
@@ -931,30 +957,30 @@ export function Home() {
                     </div>
                     <div className="mt-3 flex gap-1">
                       <span className="h-1.5 w-8 rounded-full bg-white" />
-                      <span className="h-1.5 w-6 rounded-full bg-cyan-200" />
+                      <span className="h-1.5 w-6 rounded-full bg-amber-200" />
                       <span className="h-1.5 w-10 rounded-full bg-white/45" />
                     </div>
                   </div>
-                  <div className="col-span-5 flex flex-col justify-between rounded-xl border border-brand-100 bg-surface-alt p-2.5 text-ink-900">
+                  <div className="col-span-5 flex flex-col justify-between rounded-xl border border-hairline bg-surface-alt p-2.5 text-ink-900">
                     <div>
                       <div className="text-[9px] font-semibold text-ink-500">今日目标</div>
-                      <div className="mt-0.5 font-mono text-[16px] font-bold text-brand-600">120 词</div>
+                      <div className="mt-0.5 font-mono text-[16px] font-bold text-accent-600">120 词</div>
                     </div>
                     <div className="space-y-1">
                       <div className="rounded-md bg-brand-50 px-1.5 py-1 text-[9px] font-medium text-brand-700">
                         错词本已同步
                       </div>
-                      <div className="rounded-md bg-white px-1.5 py-1 text-[9px] font-medium text-cyan-700">
+                      <div className="rounded-md bg-emerald-50 px-1.5 py-1 text-[9px] font-medium text-emerald-700">
                         审题通关 9/9
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              {/* Sleek Angled Aerospace Aluminum Dock */}
+              {/* Sleek Angled Dock */}
               <div
                 aria-hidden="true"
-                className="mx-auto -mt-1 h-7 w-[96%] rounded-b-2xl border-t border-brand-200 bg-gradient-to-b from-[#eff6ff] to-[#dbeafe] shadow-[0_14px_26px_rgba(0,102,255,0.12)]"
+                className="mx-auto -mt-1 h-7 w-[96%] rounded-b-2xl border-t border-hairline bg-gradient-to-b from-[#f8fafc] to-[#e2e8f0] shadow-[0_14px_26px_rgba(15,31,61,0.10)]"
                 style={{ transform: 'perspective(360px) rotateX(28deg)' }}
               />
             </div>
@@ -962,7 +988,7 @@ export function Home() {
 
           {/* Right: Crisp Scientific Editorial Typography + Dual Pill CTAs */}
           <div className="text-center lg:col-span-5">
-            <span className="inline-block rounded-full border border-brand-200 bg-white px-3 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-600">
+            <span className="inline-block rounded-full border border-accent-200 bg-accent-50 px-3 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-accent-600">
               // CORE VOCABULARY ENGINE
             </span>
             <h2 className="mt-3 text-[38px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink-900 sm:text-[48px]">
@@ -1023,7 +1049,7 @@ export function Home() {
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                   <Link
                     to={tile.primaryCta.to}
-                    className="apple-pill-primary px-5 py-2 text-[14px]"
+                    className={`${style.primaryBtn} px-5 py-2 text-[14px]`}
                   >
                     {tile.primaryCta.label}
                   </Link>

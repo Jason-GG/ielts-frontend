@@ -211,7 +211,7 @@ export function ListeningCorpusPage() {
         </div>
         <div className="mb-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-brand-600 to-brand-400 transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#0066ff] to-[#f97316] transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -253,7 +253,7 @@ export function ListeningCorpusPage() {
                     <span
                       className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
                         active
-                          ? 'bg-gradient-to-br from-[#0066ff] to-[#0ea5e9] text-white shadow-xs'
+                          ? 'bg-gradient-to-br from-[#0066ff] to-[#f97316] text-white shadow-xs'
                           : 'bg-brand-50 text-brand-700'
                       }`}
                     >
@@ -262,7 +262,7 @@ export function ListeningCorpusPage() {
                     <span className="text-base font-extrabold tracking-tight text-ink-900">{c.title}</span>
                   </div>
                   {active ? (
-                    <span className="rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                    <span className="rounded-full bg-accent-500 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                       当前训练
                     </span>
                   ) : (
@@ -299,7 +299,7 @@ export function ListeningCorpusPage() {
                 >
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
-                      active ? 'bg-brand-600' : 'bg-slate-400'
+                      active ? 'bg-gradient-to-r from-[#0066ff] to-[#f97316]' : 'bg-slate-400'
                     }`}
                     style={{ width: `${Math.max(active ? 4 : 0, pct)}%` }}
                   />

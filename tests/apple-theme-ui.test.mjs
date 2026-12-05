@@ -7,27 +7,35 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 
-test('src/index.css defines Luminous High-Science Light-Tech tokens and preserves Official CD IELTS .exam-shell intact', () => {
+test('src/index.css defines Multi-Color High-Science Light-Tech tokens and preserves Official CD IELTS .exam-shell intact', () => {
   const css = fs.readFileSync(path.join(ROOT, 'src', 'index.css'), 'utf8')
 
   for (const token of [
     '--color-brand-600: #0066ff',
     '--color-brand-500: #0284c7',
     '--color-brand-700: #0052cc',
+    '--color-accent-500: #f97316',
+    '--color-accent-600: #ea580c',
+    '--color-mint-500: #10b981',
+    '--color-violet-600: #7c3aed',
     '--color-cyan-500: #06b6d4',
-    '--color-surface-alt: #f4f8ff',
+    '--color-surface-alt: #f8fafc',
     '--color-ink-900: #0f1f3d',
-    '--color-hairline: #d6e4f5',
+    '--color-hairline: #e2e8f0',
     '.sci-grid-bg',
     '.sci-hero-glow',
     '.sci-banner',
+    '.sci-banner-warm',
     '.sci-glass-card',
+    '.sci-pill-accent',
+    '.sci-pill-emerald',
+    '.sci-pill-violet',
     '.apple-glass-nav',
     '.apple-glass-dropdown',
     '.apple-pill-primary',
     '.apple-pill-outline',
   ]) {
-    assert.equal(css.includes(token), true, `src/index.css missing High-Science theme token/class: ${token}`)
+    assert.equal(css.includes(token), true, `src/index.css missing Multi-Color High-Science theme token/class: ${token}`)
   }
 
   for (const examToken of [

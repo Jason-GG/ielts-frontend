@@ -70,14 +70,14 @@ export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLog
           overflow: 'hidden',
         }}
       >
-        {/* Left high-science luminous brand panel */}
+        {/* Left multi-color luminous brand panel */}
         <div
           style={{
             padding: '36px 32px',
             background:
-              'radial-gradient(ellipse 80% 60% at 95% 5%, rgba(6, 182, 212, 0.20), transparent 60%), radial-gradient(ellipse 70% 55% at 10% 95%, rgba(0, 102, 255, 0.14), transparent 60%), linear-gradient(155deg, #eff6ff 0%, #f4faff 48%, #eef2ff 100%)',
+              'radial-gradient(ellipse 80% 60% at 95% 5%, rgba(249, 115, 22, 0.16), transparent 60%), radial-gradient(ellipse 70% 55% at 10% 95%, rgba(0, 102, 255, 0.14), transparent 60%), linear-gradient(155deg, #f8fafc 0%, #ffffff 50%, #fff7ed 100%)',
             color: '#0f1f3d',
-            borderRight: '1px solid #d6e4f5',
+            borderRight: '1px solid #e2e8f0',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
@@ -91,14 +91,14 @@ export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLog
                   width: 36,
                   height: 36,
                   borderRadius: 10,
-                  background: 'linear-gradient(135deg, #0066ff 0%, #06b6d4 100%)',
+                  background: 'linear-gradient(135deg, #0066ff 0%, #f97316 100%)',
                   color: '#fff',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontWeight: 700,
                   fontSize: 18,
-                  boxShadow: '0 6px 16px rgba(0, 102, 255, 0.28)',
+                  boxShadow: '0 6px 16px rgba(0, 102, 255, 0.24)',
                 }}
               >
                 教
@@ -118,29 +118,29 @@ export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLog
 
             <div style={{ marginTop: 24, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, fontSize: 12 }}>
               {[
-                '班级与师生精细化管理',
-                '剑雅真题 + 语料库一键留作业',
-                '做题答题卡与写作人工评阅',
-                '自定义套题组卷 & 学校全真模考',
-                '专属 / 共享账号池与模考额度',
-                '机构白标 Logo 与侧栏宣传定制',
+                { text: '班级与师生精细化管理', color: '#0066ff' },
+                { text: '剑雅真题 + 语料库一键留作业', color: '#f97316' },
+                { text: '做题答题卡与写作人工评阅', color: '#059669' },
+                { text: '自定义套题组卷 & 学校全真模考', color: '#7c3aed' },
+                { text: '专属 / 共享账号池与模考额度', color: '#0066ff' },
+                { text: '机构白标 Logo 与侧栏宣传定制', color: '#f97316' },
               ].map((feat) => (
                 <div
-                  key={feat}
+                  key={feat.text}
                   style={{
-                    background: 'rgba(255, 255, 255, 0.86)',
-                    border: '1px solid #d6e4f5',
+                    background: 'rgba(255, 255, 255, 0.92)',
+                    border: '1px solid #e2e8f0',
                     color: '#1e3354',
                     borderRadius: 10,
                     padding: '8px 10px',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 6,
-                    boxShadow: '0 2px 8px rgba(15, 60, 140, 0.04)',
+                    boxShadow: '0 2px 8px rgba(15, 31, 61, 0.04)',
                   }}
                 >
-                  <span style={{ color: '#0066ff', fontWeight: 700 }}>✓</span>
-                  <span>{feat}</span>
+                  <span style={{ color: feat.color, fontWeight: 700 }}>✓</span>
+                  <span>{feat.text}</span>
                 </div>
               ))}
             </div>

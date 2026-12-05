@@ -30,9 +30,9 @@ export function Layout() {
             planName: '会员权益 / 课程规划 / 异常反馈答疑',
           })
         }
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full border border-white/40 bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-4 py-2.5 text-[13px] font-medium text-white shadow-[0_10px_28px_rgba(0,102,255,0.28)] backdrop-blur-md transition-all hover:brightness-105 hover:shadow-[0_14px_34px_rgba(0,102,255,0.38)]"
+        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full border border-white/40 bg-gradient-to-r from-[#f97316] to-[#ea580c] px-4 py-2.5 text-[13px] font-medium text-white shadow-[0_10px_28px_rgba(249,115,22,0.32)] backdrop-blur-md transition-all hover:brightness-105 hover:shadow-[0_14px_34px_rgba(249,115,22,0.42)]"
       >
-        <span className="h-2 w-2 rounded-full bg-[#a5f3fc] shadow-[0_0_8px_#a5f3fc]" />
+        <span className="h-2 w-2 rounded-full bg-[#fef08a] shadow-[0_0_8px_#fef08a]" />
         <span>咨询客服</span>
       </button>
     </div>

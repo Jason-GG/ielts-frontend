@@ -34,24 +34,24 @@ const SKILL_CARD_THEMES: Record<
 > = {
   listening: {
     cardBorder: 'border-hairline/80 hover:border-brand-400/70',
-    cardBg: 'bg-surface-alt/45',
+    cardBg: 'bg-brand-50/35',
     accentBar: 'bg-brand-600',
-    badgeClass: 'bg-brand-50 text-brand-700',
+    badgeClass: 'bg-brand-50 text-brand-700 border border-brand-200/70',
     buttonClass: 'border-brand-600 bg-white text-brand-600 hover:bg-brand-600 hover:text-white',
   },
   reading: {
-    cardBorder: 'border-hairline/80 hover:border-cyan-400/70',
-    cardBg: 'bg-surface-alt/45',
-    accentBar: 'bg-cyan-500',
-    badgeClass: 'bg-cyan-50 text-cyan-700',
-    buttonClass: 'border-hairline bg-white text-ink-900 hover:border-brand-600 hover:bg-brand-600 hover:text-white',
+    cardBorder: 'border-hairline/80 hover:border-emerald-400/70',
+    cardBg: 'bg-emerald-50/35',
+    accentBar: 'bg-emerald-500',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200/70',
+    buttonClass: 'border-emerald-600/70 bg-white text-emerald-700 hover:bg-emerald-600 hover:text-white',
   },
   writing: {
-    cardBorder: 'border-hairline/80 hover:border-brand-400/70',
-    cardBg: 'bg-surface-alt/45',
-    accentBar: 'bg-ink-500',
-    badgeClass: 'bg-white text-ink-700 ring-1 ring-hairline/90',
-    buttonClass: 'border-hairline bg-white text-ink-900 hover:border-brand-600 hover:bg-brand-600 hover:text-white',
+    cardBorder: 'border-hairline/80 hover:border-violet-400/70',
+    cardBg: 'bg-violet-50/35',
+    accentBar: 'bg-violet-600',
+    badgeClass: 'bg-violet-50 text-violet-700 border border-violet-200/70',
+    buttonClass: 'border-violet-600/70 bg-white text-violet-700 hover:bg-violet-600 hover:text-white',
   },
 }
 
@@ -207,11 +207,11 @@ export function JijingRankingPage({
         {/* IELTS Exam Part Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline/70 bg-surface-alt/70 px-5 py-3.5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-3 py-1 font-mono text-xs font-semibold tracking-wide text-white">
+            <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#0066ff] to-[#f97316] px-3 py-1 font-mono text-xs font-semibold tracking-wide text-white">
               {part.label}
             </span>
             <h3 className="text-base font-semibold tracking-[-0.015em] text-ink-900">{part.title}</h3>
-            <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-medium text-brand-700">
+            <span className="inline-flex items-center gap-1 rounded-full border border-accent-200/80 bg-accent-50 px-2.5 py-0.5 text-[11px] font-semibold text-accent-700">
               高频热度 {part.hitFrequency}
             </span>
             <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-600 ring-1 ring-hairline/80">
@@ -251,15 +251,15 @@ export function JijingRankingPage({
       <section className="sci-banner relative overflow-hidden rounded-3xl p-6 text-ink-900 sm:p-7">
         <span
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0066ff] via-[#06b6d4] to-[#4f46e5]"
+          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0066ff] via-[#f97316] to-[#10b981]"
         />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-white">
+              <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#f97316] to-[#ea580c] px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-white">
                 IELTS LAB
               </span>
-              <span className="rounded-full border border-brand-200/80 bg-white/85 px-2.5 py-0.5 text-[11px] font-medium text-brand-700">
+              <span className="rounded-full border border-brand-200/80 bg-white/90 px-2.5 py-0.5 text-[11px] font-medium text-brand-700">
                 Listening + Reading + Writing 三科同卷
               </span>
             </div>
@@ -274,28 +274,28 @@ export function JijingRankingPage({
 
           <div className="flex flex-col gap-3 sm:min-w-[300px]">
             <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-2xl border border-brand-200/75 bg-white/90 px-3 py-2.5 shadow-xs">
+              <div className="rounded-2xl border border-brand-200/75 bg-white/95 px-3 py-2.5 shadow-xs">
                 <div className="text-[11px] text-ink-500">综合 Part 数</div>
                 <div className="mt-0.5 font-mono text-lg font-bold text-brand-600">{totalParts}</div>
                 <div className="text-[10px] text-ink-500">已完成 {completedParts} 个</div>
               </div>
-              <div className="rounded-2xl border border-brand-200/75 bg-white/90 px-3 py-2.5 shadow-xs">
+              <div className="rounded-2xl border border-emerald-200/75 bg-white/95 px-3 py-2.5 shadow-xs">
                 <div className="text-[11px] text-ink-500">三科进度</div>
-                <div className="mt-0.5 font-mono text-lg font-bold text-cyan-600">
+                <div className="mt-0.5 font-mono text-lg font-bold text-emerald-600">
                   {completedItems}/{totalItems}
                 </div>
                 <div className="text-[10px] text-ink-500">完成率 {completionPct}%</div>
               </div>
-              <div className="rounded-2xl border border-brand-200/75 bg-white/90 px-3 py-2.5 shadow-xs">
+              <div className="rounded-2xl border border-accent-200/75 bg-white/95 px-3 py-2.5 shadow-xs">
                 <div className="text-[11px] text-ink-500">单 Part 结构</div>
-                <div className="mt-0.5 text-lg font-semibold text-ink-900">听·读·写</div>
+                <div className="mt-0.5 text-lg font-semibold text-accent-600">听·读·写</div>
                 <div className="text-[10px] text-ink-500">官方机考界面</div>
               </div>
             </div>
 
-            <div className="h-2 w-full overflow-hidden rounded-full bg-brand-100">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#0066ff] to-[#06b6d4] transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#0066ff] via-[#10b981] to-[#f97316] transition-all duration-300"
                 style={{ width: `${completionPct}%` }}
               />
             </div>

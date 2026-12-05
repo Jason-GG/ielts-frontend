@@ -12,12 +12,12 @@ export function SidebarRail() {
 
   return (
     <aside className="flex w-full shrink-0 flex-col gap-3.5 lg:w-[260px]">
-      <div className="sci-banner relative overflow-hidden rounded-2xl p-5 text-ink-900">
+      <div className="sci-banner-warm relative overflow-hidden rounded-2xl p-5 text-ink-900">
         <span
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0066ff] via-[#06b6d4] to-[#6366f1]"
+          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#f97316] via-[#fb923c] to-[#f59e0b]"
         />
-        <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-600">
+        <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-accent-600">
           // VIP BENEFIT
         </p>
         <p className="mt-1.5 text-[16px] font-semibold tracking-tight text-ink-900">会员费用报销计划</p>
@@ -27,7 +27,7 @@ export function SidebarRail() {
         <button
           type="button"
           onClick={openMembershipModal}
-          className="mt-3.5 inline-flex items-center gap-1 rounded-full bg-brand-600/10 px-3 py-1 text-[12px] font-semibold text-brand-700 transition hover:bg-brand-600 hover:text-white"
+          className="mt-3.5 inline-flex items-center gap-1 rounded-full bg-accent-500/12 px-3 py-1 text-[12px] font-semibold text-accent-700 transition hover:bg-accent-500 hover:text-white"
         >
           查看会员权益 ›
         </button>

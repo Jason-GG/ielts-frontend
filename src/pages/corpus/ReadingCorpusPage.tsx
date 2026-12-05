@@ -183,7 +183,7 @@ export function ReadingCorpusPage() {
         </div>
         <div className="mb-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-brand-600 to-brand-400 transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#10b981] to-[#0066ff] transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -225,8 +225,8 @@ export function ReadingCorpusPage() {
                     <span
                       className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
                         active
-                          ? 'bg-gradient-to-br from-[#0066ff] to-[#0ea5e9] text-white shadow-xs'
-                          : 'bg-brand-50 text-brand-700'
+                          ? 'bg-gradient-to-br from-[#10b981] to-[#059669] text-white shadow-xs'
+                          : 'bg-emerald-50 text-emerald-700'
                       }`}
                     >
                       {idx + 1}
@@ -234,11 +234,11 @@ export function ReadingCorpusPage() {
                     <span className="text-base font-extrabold tracking-tight text-ink-900">{c.title}</span>
                   </div>
                   {active ? (
-                    <span className="rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                    <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                       当前训练
                     </span>
                   ) : (
-                    <span className="text-[11px] text-ink-400 group-hover:text-brand-600">点击切换 ›</span>
+                    <span className="text-[11px] text-ink-400 group-hover:text-emerald-600">点击切换 ›</span>
                   )}
                 </div>
                 <div className="mt-2 text-sm font-semibold text-ink-900">
@@ -271,7 +271,7 @@ export function ReadingCorpusPage() {
                 >
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
-                      active ? 'bg-brand-600' : 'bg-slate-400'
+                      active ? 'bg-gradient-to-r from-[#10b981] to-[#0066ff]' : 'bg-slate-400'
                     }`}
                     style={{ width: `${Math.max(active ? 4 : 0, pct)}%` }}
                   />

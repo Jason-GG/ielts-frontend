@@ -119,16 +119,16 @@ export function Header() {
         aria-label="主导航"
         className="mx-auto flex h-[52px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
-        {/* Luminous High-Science Brand Mark */}
+        {/* Dual-Tone Cobalt & Solar-Orange Brand Mark */}
         <Link to="/" className="group flex shrink-0 items-center gap-2.5">
           <span
             aria-hidden="true"
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#0066ff] to-[#06b6d4] text-white shadow-[0_4px_12px_rgba(0,102,255,0.28)] transition-transform duration-200 group-hover:scale-105"
+            className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#0066ff] via-[#0ea5e9] to-[#f97316] text-white shadow-[0_4px_12px_rgba(0,102,255,0.24)] transition-transform duration-200 group-hover:scale-105"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-              <circle cx="7.5" cy="12" r="3" fill="currentColor" />
-              <circle cx="16.5" cy="12" r="3" fill="#cffafe" />
-              <path d="M10.5 12h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="7.5" cy="12" r="3" fill="#ffffff" />
+              <circle cx="16.5" cy="12" r="3" fill="#ffedd5" />
+              <path d="M10.5 12h3" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </span>
           <span className="text-[14px] font-semibold tracking-[-0.02em] text-ink-900 whitespace-nowrap">
@@ -159,14 +159,14 @@ export function Header() {
                 >
                   <span>{item.label}</span>
                   {item.hot && (
-                    <span className="rounded-full bg-brand-600/12 px-1.5 py-[1px] text-[10px] font-semibold leading-4 text-brand-600">
+                    <span className="rounded-full border border-accent-200 bg-accent-50 px-1.5 py-[1px] text-[10px] font-semibold leading-4 text-accent-600">
                       HOT
                     </span>
                   )}
                   {isSectionActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#0066ff] to-[#06b6d4]"
+                      className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#0066ff] via-[#7c3aed] to-[#f97316]"
                     />
                   )}
                 </NavLink>
@@ -241,22 +241,22 @@ export function Header() {
                 type="button"
                 data-testid="btn-student-homework"
                 onClick={() => setHomeworkOpen(true)}
-                className="rounded-full border border-brand-600/30 bg-brand-50 px-3 py-1 text-[12px] font-medium text-brand-600 transition-colors hover:bg-brand-600 hover:text-white"
+                className="rounded-full border border-emerald-500/35 bg-emerald-50 px-3 py-1 text-[12px] font-medium text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white"
               >
                 我的作业
               </button>
               <button
                 type="button"
                 onClick={openMembershipModal}
-                className="flex items-center gap-1.5 rounded-full border border-hairline/80 bg-surface-alt px-3 py-1 text-[12px] font-medium text-ink-900 transition-colors hover:border-brand-300 hover:bg-brand-50"
+                className="flex items-center gap-1.5 rounded-full border border-hairline/80 bg-surface-alt px-3 py-1 text-[12px] font-medium text-ink-900 transition-colors hover:border-accent-300 hover:bg-accent-50"
               >
                 <span className="max-w-[84px] truncate">{user.display_name}</span>
                 {user.is_vip ? (
-                  <span className="rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-1.5 py-[1px] text-[10px] font-semibold text-white">
+                  <span className="rounded-full bg-gradient-to-r from-[#f97316] to-[#ea580c] px-1.5 py-[1px] text-[10px] font-semibold text-white">
                     VIP
                   </span>
                 ) : (
-                  <span className="rounded-full bg-brand-100/80 px-1.5 py-[1px] text-[10px] text-brand-700">
+                  <span className="rounded-full border border-accent-200 bg-accent-50 px-1.5 py-[1px] text-[10px] font-medium text-accent-700">
                     开通会员
                   </span>
                 )}
@@ -351,7 +351,7 @@ export function Header() {
                         <span className="flex items-center gap-2">
                           {item.label}
                           {item.hot && (
-                            <span className="rounded-full bg-brand-600/12 px-1.5 py-[1px] text-[10px] font-semibold text-brand-600">
+                            <span className="rounded-full border border-accent-200 bg-accent-50 px-1.5 py-[1px] text-[10px] font-semibold text-accent-600">
                               HOT
                             </span>
                           )}
