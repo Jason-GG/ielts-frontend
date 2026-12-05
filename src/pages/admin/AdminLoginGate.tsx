@@ -86,23 +86,11 @@ export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLog
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
-              <div
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 10,
-                  background: 'linear-gradient(135deg, #0066ff 0%, #f97316 100%)',
-                  color: '#fff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 700,
-                  fontSize: 18,
-                  boxShadow: '0 6px 16px rgba(0, 102, 255, 0.24)',
-                }}
-              >
-                教
-              </div>
+              <img
+                src="/platform-icon.png"
+                alt="点对点教学管理平台"
+                style={{ width: 42, height: 42, objectFit: 'contain', flexShrink: 0 }}
+              />
               <div>
                 <div style={{ fontSize: 18, fontWeight: 700, color: '#0f1f3d' }}>教学管理平台</div>
                 <div style={{ fontSize: 12, color: '#5b708f' }}>点对点雅思 · 智能教务科研 SaaS</div>

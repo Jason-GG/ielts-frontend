@@ -302,11 +302,11 @@ export function BrandingModule({ institutionId, onToast, onBrandingSaved }: Bran
                   color: 'var(--text-primary)',
                 }}
               >
-                {form.favicon_url ? (
-                  <img src={form.favicon_url} alt="" style={{ width: 12, height: 12, borderRadius: 2 }} />
-                ) : (
-                  <span style={{ color: 'var(--primary)', fontWeight: 800 }}>●</span>
-                )}
+                <img
+                  src={form.favicon_url || '/platform-icon.png'}
+                  alt=""
+                  style={{ width: 14, height: 14, borderRadius: 2, objectFit: 'contain' }}
+                />
                 <span>{form.brand_name || '教学管理平台'}</span>
               </div>
             </div>
@@ -338,10 +338,10 @@ export function BrandingModule({ institutionId, onToast, onBrandingSaved }: Bran
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
                     <div
                       style={{
-                        width: 26,
-                        height: 26,
+                        width: 28,
+                        height: 28,
                         borderRadius: 7,
-                        background: 'var(--primary)',
+                        background: form.logo_url ? 'var(--primary)' : 'transparent',
                         color: '#fff',
                         display: 'flex',
                         alignItems: 'center',
@@ -352,11 +352,15 @@ export function BrandingModule({ institutionId, onToast, onBrandingSaved }: Bran
                         flexShrink: 0,
                       }}
                     >
-                      {form.logo_url ? (
-                        <img src={form.logo_url} alt="logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      ) : (
-                        (form.brand_name || '教').slice(0, 1)
-                      )}
+                      <img
+                        src={form.logo_url || '/platform-icon.png'}
+                        alt="logo"
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: form.logo_url ? 'cover' : 'contain',
+                        }}
+                      />
                     </div>
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

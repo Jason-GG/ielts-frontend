@@ -119,18 +119,13 @@ export function Header() {
         aria-label="主导航"
         className="mx-auto flex h-[52px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
-        {/* Dual-Tone Cobalt & Solar-Orange Brand Mark */}
+        {/* Platform Brand Mark */}
         <Link to="/" className="group flex shrink-0 items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#0066ff] via-[#0ea5e9] to-[#f97316] text-white shadow-[0_4px_12px_rgba(0,102,255,0.24)] transition-transform duration-200 group-hover:scale-105"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-              <circle cx="7.5" cy="12" r="3" fill="#ffffff" />
-              <circle cx="16.5" cy="12" r="3" fill="#ffedd5" />
-              <path d="M10.5 12h3" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </span>
+          <img
+            src="/platform-icon.png"
+            alt="点对点英语学习网"
+            className="h-9 w-9 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
+          />
           <span className="text-[14px] font-semibold tracking-[-0.02em] text-ink-900 whitespace-nowrap">
             点对点英语学习网
           </span>

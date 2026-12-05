@@ -214,14 +214,11 @@ export function AdminPlatformPage() {
         <aside className={`ia-sidebar ${sidebarCollapsed ? 'collapsed' : ''}`} data-testid="admin-sidebar">
           <div className="ia-sidebar-header">
             <div className="ia-logo-badge">
-              {branding?.logo_url ? (
-                <img src={branding.logo_url} alt={brandTitle} />
-              ) : (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <path d="M3 9h18M9 3v18" />
-                </svg>
-              )}
+              <img
+                src={branding?.logo_url || '/platform-icon.png'}
+                alt={brandTitle}
+                className={branding?.logo_url ? 'ia-logo-custom' : 'ia-logo-default'}
+              />
             </div>
             <span className="ia-logo-title" title={brandTitle}>
               {t(brandTitle)}

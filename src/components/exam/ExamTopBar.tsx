@@ -442,6 +442,11 @@ export function ExamTopBar({
       {/* Left: Brand logo + Candidate ID & Test Name + Countdown */}
       <div className="flex min-w-0 items-center gap-2.5 lg:gap-3.5">
         <div className="flex shrink-0 items-center gap-1.5 select-none" title="点对点 IELTS Computer-Delivered Mode">
+          <img
+            src="/platform-icon.png"
+            alt="点对点雅思"
+            className="h-7 w-7 shrink-0 object-contain"
+          />
           <span className="inline-flex h-7 items-center rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-2.5 font-mono text-xs font-bold tracking-wider text-white shadow-xs">
             IELTS
           </span>

@@ -107,10 +107,10 @@
 }
 
 .inst-admin-layout .ia-logo-badge {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #0066ff 0%, #f97316 100%);
+  background: transparent;
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -122,7 +122,12 @@
 .inst-admin-layout .ia-logo-badge img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+}
+
+.inst-admin-layout .ia-logo-badge img.ia-logo-custom {
   object-fit: cover;
+  border-radius: 8px;
 }
 
 .inst-admin-layout .ia-logo-title {

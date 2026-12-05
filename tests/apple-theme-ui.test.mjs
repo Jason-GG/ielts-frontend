@@ -213,3 +213,22 @@ test('Site-wide High-Science theme removes legacy palettes and enforces zero hea
   assert.equal(indexCss.includes('--exam-accent: #0066ff'), true)
   assert.equal(indexCss.includes('--exam-text: #0f1f3d'), true)
 })
+
+test('Official platform-icon.png asset exists and is wired into favicon, Header, ExamTopBar, and Admin portal', () => {
+  const iconPath = path.join(ROOT, 'public', 'platform-icon.png')
+  assert.equal(fs.existsSync(iconPath), true, 'public/platform-icon.png must exist')
+  const iconBytes = fs.readFileSync(iconPath)
+  assert.deepEqual([...iconBytes.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'platform-icon.png must be a valid PNG')
+
+  for (const relPath of [
+    'index.html',
+    'src/components/layout/Header.tsx',
+    'src/components/exam/ExamTopBar.tsx',
+    'src/pages/admin/AdminPlatformPage.tsx',
+    'src/pages/admin/AdminLoginGate.tsx',
+    'src/pages/admin/modules/BrandingModule.tsx',
+  ]) {
+    const src = fs.readFileSync(path.join(ROOT, relPath), 'utf8')
+    assert.equal(src.includes('/platform-icon.png'), true, `${relPath} should wire /platform-icon.png`)
+  }
+})
