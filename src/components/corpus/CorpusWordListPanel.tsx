@@ -107,7 +107,7 @@ export function CorpusWordListPanel({
                 }}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                   active
-                    ? 'bg-obsidian text-white shadow-xs'
+                    ? 'bg-brand-600 text-white shadow-xs'
                     : 'bg-white text-ink-600 ring-1 ring-hairline hover:bg-surface-alt'
                 }`}
               >
@@ -155,7 +155,7 @@ export function CorpusWordListPanel({
               setAppliedSearch(search)
               setPage(0)
             }}
-            className="rounded-full bg-obsidian px-2.5 py-1 text-xs text-white hover:bg-ink-800"
+            className="rounded-full bg-brand-600 px-2.5 py-1 text-xs text-white hover:bg-brand-700"
           >
             筛选
           </button>

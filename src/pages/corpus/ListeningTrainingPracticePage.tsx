@@ -316,7 +316,7 @@ export function ListeningTrainingPracticePage() {
               <button
                 type="button"
                 onClick={() => navigate('/corpus/listening-training')}
-                className="rounded-full bg-obsidian px-5 py-2 text-xs font-bold text-white hover:bg-ink-800"
+                className="rounded-full bg-brand-600 px-5 py-2 text-xs font-bold text-white hover:bg-brand-700"
               >
                 返回审题训练列表
               </button>
@@ -442,7 +442,7 @@ export function ListeningTrainingPracticePage() {
                 <h1 className="text-sm font-extrabold text-ink-900 sm:text-base">{moduleMeta?.title}</h1>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                    mode === 'exam' ? 'bg-obsidian text-white' : 'bg-brand-600/15 text-brand-600'
+                    mode === 'exam' ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700'
                   }`}
                 >
                   {mode === 'exam' ? '计时审题测试' : '审题精练模式'}
@@ -507,7 +507,7 @@ export function ListeningTrainingPracticePage() {
                 const hasSel = (selectedMap[q.id] || []).length > 0
                 const isCur = idx === currentIdx
                 let cls = 'bg-white text-ink-600 border-ink-400/20'
-                if (isCur) cls = 'bg-obsidian text-white border-obsidian'
+                if (isCur) cls = 'bg-brand-600 text-white border-brand-600'
                 else if (chk?.result_status === 1) cls = 'bg-emerald-50 text-emerald-700 border-emerald-300'
                 else if (chk?.result_status === 3) cls = 'bg-amber-50 text-amber-800 border-amber-300'
                 else if (chk?.result_status === 2) cls = 'bg-rose-50 text-rose-600 border-rose-300'
@@ -576,7 +576,7 @@ export function ListeningTrainingPracticePage() {
 
               <div className="mt-4 space-y-3">
                 {currentQuestion.word_limit && (
-                  <div className="inline-block rounded-lg bg-obsidian px-3 py-1 text-xs font-extrabold tracking-wide text-white">
+                  <div className="inline-block rounded-lg bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-3 py-1 font-mono text-xs font-extrabold tracking-wide text-white">
                     {currentQuestion.word_limit}
                   </div>
                 )}
@@ -732,7 +732,7 @@ export function ListeningTrainingPracticePage() {
                         <button
                           type="button"
                           onClick={() => setCurrentIdx((i) => i + 1)}
-                          className="rounded-full bg-obsidian px-7 py-2 text-xs font-bold text-white hover:bg-brand-600"
+                          className="rounded-full bg-brand-600 px-7 py-2 text-xs font-bold text-white hover:bg-brand-700"
                         >
                           下一题（Enter）→
                         </button>
@@ -781,7 +781,7 @@ export function ListeningTrainingPracticePage() {
             <button
               type="button"
               onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
-              className="rounded-full bg-obsidian px-6 py-2 text-xs font-bold text-white hover:bg-brand-600"
+              className="rounded-full bg-brand-600 px-6 py-2 text-xs font-bold text-white hover:bg-brand-700"
             >
               下一题 →
             </button>

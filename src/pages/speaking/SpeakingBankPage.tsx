@@ -76,7 +76,7 @@ export function SpeakingBankPage() {
         <div className="min-w-0 flex-1">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
             <div className="flex gap-2">
-              <button type="button" className="rounded-full bg-obsidian px-4 py-1.5 text-xs font-medium text-white">
+              <button type="button" className="rounded-full bg-brand-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs">
                 题库&素材
               </button>
               <button type="button" className="rounded-full border border-hairline/80 bg-surface px-4 py-1.5 text-xs text-ink-600 hover:bg-surface-alt">
@@ -159,9 +159,9 @@ export function SpeakingBankPage() {
         </aside>
       </div>
       {selected.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-4 rounded-full bg-obsidian px-6 py-3 text-sm text-white shadow-xl">
-          <span>已选 {selected.length} 题</span>
-          {buildError && <span className="text-xs text-amber-300">{buildError}</span>}
+        <div className="fixed bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-4 rounded-full border border-brand-200 bg-white/95 px-6 py-3 text-sm font-medium text-ink-900 shadow-[0_16px_40px_rgba(0,102,255,0.16)] backdrop-blur-xl">
+          <span>已选 <strong className="font-mono text-brand-600">{selected.length}</strong> 题</span>
+          {buildError && <span className="text-xs text-rose-600">{buildError}</span>}
           <button
             type="button"
             onClick={handleBuildSet}

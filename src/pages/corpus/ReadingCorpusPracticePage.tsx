@@ -461,7 +461,7 @@ export function ReadingCorpusPracticePage() {
               <button
                 type="button"
                 onClick={() => navigate(backUrl)}
-                className="rounded-full bg-obsidian px-5 py-2 text-xs font-bold text-white hover:bg-ink-800"
+                className="rounded-full bg-brand-600 px-5 py-2 text-xs font-bold text-white hover:bg-brand-700"
               >
                 返回阅读语料库
               </button>
@@ -553,7 +553,7 @@ export function ReadingCorpusPracticePage() {
                 <h1 className="text-sm font-extrabold text-ink-900 sm:text-base">{bookMeta?.title}</h1>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                    mode === 'test' ? 'bg-obsidian text-white' : 'bg-brand-600/15 text-brand-600'
+                    mode === 'test' ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700'
                   }`}
                 >
                   {mode === 'test' ? '计时测评模式' : '学习精练模式'}
@@ -621,7 +621,7 @@ export function ReadingCorpusPracticePage() {
                 const d = attempts[w.id]
                 const isCur = idx === currentIdx
                 let cls = 'bg-white text-ink-600 border-ink-400/20'
-                if (isCur) cls = 'bg-obsidian text-white border-obsidian'
+                if (isCur) cls = 'bg-brand-600 text-white border-brand-600'
                 else if (d?.checked && d.is_correct) cls = 'bg-emerald-50 text-emerald-700 border-emerald-300'
                 else if (d?.checked && !d.is_correct) cls = 'bg-rose-50 text-rose-600 border-rose-300'
                 else if (d || headingSelections[w.id]) cls = 'bg-amber-50 text-amber-800 border-amber-300'
@@ -971,18 +971,18 @@ export function ReadingCorpusPracticePage() {
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-2xl bg-obsidian p-5 text-white">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#80c0ff]">
-                    IELTS Academic Complex Sentence
+                <div className="mt-4 rounded-2xl border border-brand-200/85 bg-gradient-to-br from-[#eff6ff] via-[#f7fbff] to-[#ecfeff] p-5 text-ink-900 shadow-xs">
+                  <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-600">
+                    // IELTS Academic Complex Sentence
                   </div>
-                  <p className="mt-2 text-base font-medium leading-relaxed">{extra.sentence_en}</p>
+                  <p className="mt-2 text-base font-medium leading-relaxed text-ink-900">{extra.sentence_en}</p>
                   {(showTranslation || currentDraft?.checked) && extra.sentence_zh && (
-                    <p className="mt-2.5 border-t border-white/15 pt-2.5 text-xs text-slate-300">
+                    <p className="mt-2.5 border-t border-brand-200/70 pt-2.5 text-xs text-ink-600">
                       {extra.sentence_zh}
                     </p>
                   )}
                   {showHint && extra.whole_sentence_hint && (
-                    <p className="mt-2 rounded-xl bg-white/10 px-3 py-2 text-xs text-amber-200">
+                    <p className="mt-2 rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-xs text-amber-800">
                       {extra.whole_sentence_hint}
                     </p>
                   )}
@@ -1253,7 +1253,7 @@ export function ReadingCorpusPracticePage() {
                         type="button"
                         disabled={(topicSelections[currentWord.id] || []).length === 0}
                         onClick={() => checkParagraphStep1(currentWord)}
-                        className="rounded-full bg-obsidian px-6 py-2 text-xs font-bold text-white hover:bg-brand-600 disabled:opacity-40"
+                        className="rounded-full bg-brand-600 px-6 py-2 text-xs font-bold text-white hover:bg-brand-700 disabled:opacity-40"
                       >
                         核对中心句并进入第 2 关
                       </button>
@@ -1265,7 +1265,7 @@ export function ReadingCorpusPracticePage() {
                 {(step1CheckedMap[currentWord.id] || mode === 'test') && (
                   <div className="mt-6 border-t border-ink-400/15 pt-5">
                     <div className="mb-3 flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-obsidian text-xs font-bold text-white">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
                         2
                       </span>
                       <h3 className="text-sm font-extrabold text-ink-900">
@@ -1340,7 +1340,7 @@ export function ReadingCorpusPracticePage() {
             <button
               type="button"
               onClick={() => setCurrentIdx((i) => Math.min(words.length - 1, i + 1))}
-              className="rounded-full bg-obsidian px-6 py-2 text-xs font-bold text-white hover:bg-brand-600"
+              className="rounded-full bg-brand-600 px-6 py-2 text-xs font-bold text-white hover:bg-brand-700"
             >
               下一题 →
             </button>

@@ -558,7 +558,7 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
     return (
       <div className="exam-shell flex h-screen w-screen flex-col items-center justify-center gap-3">
         <div className="inline-flex items-center gap-2">
-          <span className="rounded-full bg-[#1d1d1f] px-3 py-1 text-sm font-bold tracking-wider text-white">IELTS</span>
+          <span className="rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-3 py-1 font-mono text-sm font-bold tracking-wider text-white">IELTS</span>
           <span className="text-sm font-semibold">Computer-Delivered Exam</span>
         </div>
         <p className="text-xs text-slate-500">正在加载真题试卷与多媒体资源...</p>
@@ -574,7 +574,7 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
           <button
             type="button"
             onClick={handleExitBack}
-            className="mt-4 rounded-md bg-slate-900 px-5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+            className="mt-4 rounded-full bg-[#0066ff] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#0052cc]"
           >
             返回题库列表
           </button>
@@ -655,7 +655,7 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
 
       {/* Ephemeral Toast Notification */}
       {toastNotice && (
-        <div className="fixed left-1/2 top-[64px] z-50 -translate-x-1/2 rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white shadow-lg">
+        <div className="fixed left-1/2 top-[64px] z-50 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-4 py-2 text-xs font-medium text-white shadow-[0_10px_28px_rgba(0,102,255,0.28)]">
           {toastNotice}
         </div>
       )}

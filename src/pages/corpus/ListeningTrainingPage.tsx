@@ -109,27 +109,31 @@ export function ListeningTrainingPage() {
       <CorpusSubNav active="listening-training" />
 
       {/* Top Hero Summary Banner */}
-      <div className="mb-6 overflow-hidden rounded-3xl bg-obsidian p-6 text-white shadow-[0_12px_36px_rgba(0,0,0,0.08)]">
+      <div className="sci-banner relative mb-6 overflow-hidden rounded-3xl p-6 text-ink-900">
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0066ff] via-[#06b6d4] to-[#4f46e5]"
+        />
         <div className="flex flex-wrap items-center justify-between gap-5">
           <div className="max-w-2xl space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-brand-600 px-3 py-0.5 text-[11px] font-semibold text-white">
+              <span className="rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-3 py-0.5 text-[11px] font-semibold text-white">
                 刘夏来雅思语料库 · 审题专项
               </span>
-              <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-white/80">
+              <span className="rounded-full border border-brand-200/80 bg-white/85 px-2.5 py-0.5 font-mono text-[11px] text-brand-700">
                 4 大题型 · 9 大核心模块 · {totalQuestions || 60} 道精选审题真题
               </span>
             </div>
-            <h1 className="text-2xl font-semibold tracking-[-0.02em]">雅思听力审题训练</h1>
-            <p className="text-xs leading-relaxed text-white/75">
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-ink-900">雅思听力审题训练</h1>
+            <p className="text-xs leading-relaxed text-ink-600">
               刷完听力语料库 C1 / C2 仍听丢答案？在放音前练出「答案词预判、考点识别、同义替换预演、地图方位转文字」四大考场审题硬实力，彻底告别听音慢半拍！
             </p>
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="rounded-2xl bg-white/10 px-5 py-3 text-center">
-              <div className="text-2xl font-semibold text-[#2997ff]">{progressPercent}%</div>
-              <div className="mt-0.5 text-[11px] text-white/75">
+            <div className="rounded-2xl border border-brand-200/80 bg-white/90 px-5 py-3 text-center shadow-xs">
+              <div className="font-mono text-2xl font-bold text-brand-600">{progressPercent}%</div>
+              <div className="mt-0.5 text-[11px] text-ink-600">
                 已掌握 {masteredQuestions} / {totalQuestions} 题
                 {learningQuestions > 0 ? ` · 学习中 ${learningQuestions}` : ''}
               </div>
@@ -137,7 +141,7 @@ export function ListeningTrainingPage() {
             <button
               type="button"
               onClick={() => setTipsOpen(true)}
-              className="rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-medium text-white transition hover:bg-white/20"
+              className="apple-pill-outline px-4 py-2.5 text-xs font-medium"
             >
               💡 审题与填空题技巧指南
             </button>
@@ -377,7 +381,7 @@ export function ListeningTrainingPage() {
                   />
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-obsidian px-2 py-0.5 text-[10px] font-semibold text-white">
+                      <span className="rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-semibold text-white">
                         {rec.mode === 'exam' ? '计时测试' : '学习结算'}
                       </span>
                       <span className="text-xs font-semibold text-ink-700">

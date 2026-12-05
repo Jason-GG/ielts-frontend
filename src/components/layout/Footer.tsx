@@ -19,7 +19,11 @@ export function Footer() {
     })
 
   return (
-    <footer className="mt-3 bg-surface-alt text-[12px] leading-[1.55] text-ink-500">
+    <footer className="relative mt-3 border-t border-hairline/90 bg-surface-alt text-[12px] leading-[1.55] text-ink-500">
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#0ea5e9]/60 to-transparent"
+      />
       <div className="mx-auto max-w-[1040px] px-5 pb-8 pt-9 sm:px-8">
         {/* Apple-Style Numbered Footnotes */}
         <section aria-label="平台说明" className="space-y-2.5 border-b border-hairline pb-6">

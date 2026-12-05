@@ -198,7 +198,7 @@ export function ProgressBar({ percent, tone = 'primary' }: { percent: number; to
         ? '#b45309'
         : tone === 'danger'
           ? '#d93025'
-          : '#0071e3'
+          : '#0066ff'
   const clamped = Math.min(100, Math.max(0, percent))
   return (
     <div className="ia-progress-track">
@@ -207,7 +207,7 @@ export function ProgressBar({ percent, tone = 'primary' }: { percent: number; to
   )
 }
 
-const CHART_COLORS = ['#0071e3', '#1d1d1f', '#1a7f37', '#6e6e73', '#2997ff', '#b45309']
+const CHART_COLORS = ['#0066ff', '#06b6d4', '#1a7f37', '#4f46e5', '#0ea5e9', '#b45309']
 
 export function TrendLineChart({
   title,

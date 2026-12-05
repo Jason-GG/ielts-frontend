@@ -63,7 +63,7 @@ export function StudentHomeworkModal({ open, onClose }: StudentHomeworkModalProp
               type="button"
               onClick={() => setFilter(tab.key)}
               className={`rounded-full px-3 py-1 transition ${
-                filter === tab.key ? 'bg-obsidian text-white shadow-xs' : 'text-ink-600 hover:text-ink-900'
+                filter === tab.key ? 'bg-brand-600 text-white shadow-xs' : 'text-ink-600 hover:text-ink-900'
               }`}
             >
               {tab.label}

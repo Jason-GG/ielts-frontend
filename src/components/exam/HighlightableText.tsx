@@ -151,7 +151,7 @@ export function HighlightableText({
     <div
       data-highlight-popover="true"
       style={{ left: popover.x, top: popover.y }}
-      className="fixed z-50 flex items-center gap-1 rounded-md border border-slate-300 bg-slate-900 px-1.5 py-1 text-xs font-medium text-white shadow-xl"
+      className="fixed z-50 flex items-center gap-1 rounded-full border border-[#bfdbfe] bg-white/95 px-2 py-1 text-xs font-medium text-[#0f1f3d] shadow-[0_10px_28px_rgba(0,102,255,0.18)] backdrop-blur-md"
     >
       {popover.mode === 'selection' ? (
         <>

@@ -243,36 +243,38 @@ export function ListeningCorpusPage() {
               onClick={() => handleSelectChapter(c.id)}
               className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 text-left transition ${
                 active
-                  ? 'bg-obsidian text-white shadow-lg ring-2 ring-brand-600/40'
-                  : 'border border-ink-400/15 bg-surface text-ink-800 shadow-xs hover:border-brand-600/40 hover:shadow-md'
+                  ? 'sci-banner text-ink-900 ring-2 ring-brand-500/45'
+                  : 'border border-hairline/90 bg-surface text-ink-800 shadow-xs hover:border-brand-400/60 hover:shadow-md'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
-                        active ? 'bg-brand-600 text-white' : 'bg-slate-100 text-ink-600'
+                      className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                        active
+                          ? 'bg-gradient-to-br from-[#0066ff] to-[#0ea5e9] text-white shadow-xs'
+                          : 'bg-brand-50 text-brand-700'
                       }`}
                     >
                       {idx + 1}
                     </span>
-                    <span className="text-base font-extrabold tracking-tight">{c.title}</span>
+                    <span className="text-base font-extrabold tracking-tight text-ink-900">{c.title}</span>
                   </div>
                   {active ? (
-                    <span className="rounded-full bg-brand-600/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#80c0ff]">
+                    <span className="rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                       当前训练
                     </span>
                   ) : (
                     <span className="text-[11px] text-ink-400 group-hover:text-brand-600">点击切换 ›</span>
                   )}
                 </div>
-                <div className={`mt-2 text-sm font-semibold ${active ? 'text-white' : 'text-ink-900'}`}>
+                <div className="mt-2 text-sm font-semibold text-ink-900">
                   {c.theme}
                 </div>
                 <p
                   className={`mt-1 line-clamp-2 text-xs leading-relaxed ${
-                    active ? 'text-slate-300' : 'text-ink-400'
+                    active ? 'text-ink-600' : 'text-ink-500'
                   }`}
                 >
                   {c.tooltip}
@@ -281,8 +283,8 @@ export function ListeningCorpusPage() {
 
               <div className="mt-4">
                 <div
-                  className={`mb-1 flex items-center justify-between text-[11px] ${
-                    active ? 'text-slate-300' : 'text-ink-400'
+                  className={`mb-1 flex items-center justify-between font-mono text-[11px] ${
+                    active ? 'text-brand-700' : 'text-ink-500'
                   }`}
                 >
                   <span>章节掌握度</span>
@@ -292,7 +294,7 @@ export function ListeningCorpusPage() {
                 </div>
                 <div
                   className={`h-1.5 w-full overflow-hidden rounded-full ${
-                    active ? 'bg-white/15' : 'bg-slate-100'
+                    active ? 'bg-brand-100' : 'bg-slate-100'
                   }`}
                 >
                   <div
@@ -317,7 +319,7 @@ export function ListeningCorpusPage() {
               onClick={() => handleSelectMode('test')}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                 mode === 'test'
-                  ? 'bg-obsidian text-white shadow-xs'
+                  ? 'bg-brand-600 text-white shadow-xs'
                   : 'text-ink-600 hover:text-ink-900'
               }`}
             >
@@ -379,7 +381,7 @@ export function ListeningCorpusPage() {
           <button
             type="button"
             onClick={() => refreshCorpus(chapter, search)}
-            className="rounded-full bg-obsidian px-3.5 py-1.5 text-xs font-medium text-white hover:bg-black"
+            className="rounded-full bg-brand-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-brand-700"
           >
             搜索
           </button>
@@ -594,7 +596,7 @@ export function ListeningCorpusPage() {
                       <button
                         type="button"
                         onClick={() => launchBook(book)}
-                        className="w-full rounded-full bg-obsidian py-2 text-xs font-semibold text-white transition hover:bg-brand-600"
+                        className="w-full rounded-full bg-brand-600 py-2 text-xs font-semibold text-white transition hover:bg-brand-700"
                       >
                         {mode === 'test' ? '开始测试' : '开始学习'}
                       </button>
@@ -733,7 +735,7 @@ export function ListeningCorpusPage() {
                         onClick={() => setSeriesTab(series.id)}
                         className={`rounded-full px-3.5 py-1.5 font-medium transition ${
                           active
-                            ? 'bg-obsidian text-white shadow-xs'
+                            ? 'bg-brand-600 text-white shadow-xs'
                             : 'bg-slate-100 text-ink-600 hover:bg-slate-200'
                         }`}
                       >
@@ -937,7 +939,7 @@ export function ListeningCorpusPage() {
                     <button
                       type="button"
                       onClick={() => launchBook(book)}
-                      className="rounded-full bg-obsidian px-5 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
+                      className="rounded-full bg-brand-600 px-5 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
                     >
                       开始替换训练 ›
                     </button>
@@ -1335,7 +1337,7 @@ function SpecialtyDrillCard({
         <button
           type="button"
           onClick={onStart}
-          className="rounded-full bg-obsidian px-3 py-1 text-[11px] font-semibold text-white hover:bg-brand-600"
+          className="rounded-full bg-brand-600 px-3 py-1 text-[11px] font-semibold text-white hover:bg-brand-700"
         >
           {mode === 'test' ? '测试 ›' : '学习 ›'}
         </button>

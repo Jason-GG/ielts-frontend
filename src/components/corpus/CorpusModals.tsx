@@ -117,7 +117,7 @@ export function PreTestScopeModal({ open, book, onClose, onStart }: PreTestScope
                 onClick={() => setLimit(b.value)}
                 className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                   limit === b.value
-                    ? 'bg-obsidian text-white'
+                    ? 'bg-brand-600 text-white'
                     : 'border border-hairline/80 bg-white text-ink-700 hover:bg-surface-alt'
                 }`}
               >
@@ -344,7 +344,7 @@ export function TestRecordsModal({
                   <button
                     type="button"
                     onClick={handleExportCsv}
-                    className="rounded-full bg-obsidian px-3.5 py-1 text-xs font-medium text-white transition hover:bg-ink-800"
+                    className="rounded-full bg-brand-600 px-3.5 py-1 text-xs font-medium text-white transition hover:bg-brand-700"
                   >
                     导出 CSV
                   </button>
@@ -433,7 +433,7 @@ export function WritingRulesModal({ open, onClose }: WritingRulesModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full bg-obsidian px-5 py-1.5 text-xs font-medium text-white transition hover:bg-ink-800"
+            className="rounded-full bg-brand-600 px-5 py-1.5 text-xs font-medium text-white transition hover:bg-brand-700"
           >
             我已了解
           </button>
@@ -567,7 +567,7 @@ export function StudyGuideModal({ open, onClose, steps = STUDY_GUIDE_STEPS }: St
                 onClose()
                 setGuideStep(0)
               }}
-              className="rounded-full bg-obsidian px-4 py-1.5 text-xs font-medium text-white transition hover:bg-ink-800"
+              className="rounded-full bg-brand-600 px-4 py-1.5 text-xs font-medium text-white transition hover:bg-brand-700"
             >
               开始刷词
             </button>

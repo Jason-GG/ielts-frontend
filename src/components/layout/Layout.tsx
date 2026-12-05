@@ -9,7 +9,7 @@ export function Layout() {
   const isHome = location.pathname === '/'
 
   return (
-    <div className={`flex min-h-screen flex-col ${isHome ? 'bg-white' : 'bg-surface-alt'}`}>
+    <div className={`flex min-h-screen flex-col ${isHome ? 'bg-white' : 'bg-surface-alt sci-grid-bg'}`}>
       <Header />
       {isHome ? (
         <main className="w-full flex-1 bg-white">
@@ -30,9 +30,9 @@ export function Layout() {
             planName: '会员权益 / 课程规划 / 异常反馈答疑',
           })
         }
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink-900/90 px-4 py-2.5 text-[13px] font-medium text-white shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-md transition-all hover:bg-brand-600 hover:shadow-[0_12px_32px_rgba(0,113,227,0.3)]"
+        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full border border-white/40 bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-4 py-2.5 text-[13px] font-medium text-white shadow-[0_10px_28px_rgba(0,102,255,0.28)] backdrop-blur-md transition-all hover:brightness-105 hover:shadow-[0_14px_34px_rgba(0,102,255,0.38)]"
       >
-        <span className="h-2 w-2 rounded-full bg-emerald-400" />
+        <span className="h-2 w-2 rounded-full bg-[#a5f3fc] shadow-[0_0_8px_#a5f3fc]" />
         <span>咨询客服</span>
       </button>
     </div>

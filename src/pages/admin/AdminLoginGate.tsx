@@ -70,12 +70,14 @@ export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLog
           overflow: 'hidden',
         }}
       >
-        {/* Left brand panel */}
+        {/* Left high-science luminous brand panel */}
         <div
           style={{
             padding: '36px 32px',
-            background: 'linear-gradient(160deg, #1d1d1f 0%, #2d2d30 100%)',
-            color: '#fff',
+            background:
+              'radial-gradient(ellipse 80% 60% at 95% 5%, rgba(6, 182, 212, 0.20), transparent 60%), radial-gradient(ellipse 70% 55% at 10% 95%, rgba(0, 102, 255, 0.14), transparent 60%), linear-gradient(155deg, #eff6ff 0%, #f4faff 48%, #eef2ff 100%)',
+            color: '#0f1f3d',
+            borderRight: '1px solid #d6e4f5',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
@@ -89,26 +91,28 @@ export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLog
                   width: 36,
                   height: 36,
                   borderRadius: 10,
-                  background: '#0071e3',
+                  background: 'linear-gradient(135deg, #0066ff 0%, #06b6d4 100%)',
+                  color: '#fff',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontWeight: 700,
                   fontSize: 18,
+                  boxShadow: '0 6px 16px rgba(0, 102, 255, 0.28)',
                 }}
               >
                 教
               </div>
               <div>
-                <div style={{ fontSize: 18, fontWeight: 700 }}>教学管理平台</div>
-                <div style={{ fontSize: 12, opacity: 0.85 }}>点对点雅思 · 机构与教师教务 SaaS</div>
+                <div style={{ fontSize: 18, fontWeight: 700, color: '#0f1f3d' }}>教学管理平台</div>
+                <div style={{ fontSize: 12, color: '#5b708f' }}>点对点雅思 · 智能教务科研 SaaS</div>
               </div>
             </div>
 
-            <h1 style={{ fontSize: 24, fontWeight: 700, lineHeight: 1.35, marginBottom: 12 }}>
+            <h1 style={{ fontSize: 24, fontWeight: 700, lineHeight: 1.35, marginBottom: 12, color: '#0f1f3d' }}>
               一站式雅思班级、题库、作业与模考教务中心
             </h1>
-            <p style={{ fontSize: 13, opacity: 0.9, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 13, color: '#334866', lineHeight: 1.7 }}>
               支持多机构与分角色权限管控，涵盖班级与学员管理、授权账号池、真题做题记录与写作批改、作业布置追踪、自定义套题组卷、学校模考以及白标品牌定制。
             </p>
 
@@ -124,24 +128,27 @@ export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLog
                 <div
                   key={feat}
                   style={{
-                    background: 'rgba(255,255,255,0.12)',
-                    borderRadius: 8,
+                    background: 'rgba(255, 255, 255, 0.86)',
+                    border: '1px solid #d6e4f5',
+                    color: '#1e3354',
+                    borderRadius: 10,
                     padding: '8px 10px',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 6,
+                    boxShadow: '0 2px 8px rgba(15, 60, 140, 0.04)',
                   }}
                 >
-                  <span>✓</span>
+                  <span style={{ color: '#0066ff', fontWeight: 700 }}>✓</span>
                   <span>{feat}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12, opacity: 0.85 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12, color: '#5b708f' }}>
             <span>© 点对点英语学习网</span>
-            <Link to="/" style={{ color: '#fff', textDecoration: 'underline' }}>
+            <Link to="/" style={{ color: '#0066ff', fontWeight: 600, textDecoration: 'underline' }}>
               返回学生学习端 →
             </Link>
           </div>

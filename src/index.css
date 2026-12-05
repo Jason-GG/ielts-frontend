@@ -1,43 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  /* Apple-inspired minimalist editorial palette */
-  --color-brand-50: #f0f7ff;
-  --color-brand-100: #e0f0ff;
-  --color-brand-200: #b8dcff;
-  --color-brand-300: #80c0ff;
-  --color-brand-400: #2997ff;
-  --color-brand-500: #0077ed;
-  --color-brand-600: #0071e3;
-  --color-brand-700: #0066cc;
-  --color-brand-800: #004f9e;
-  --color-brand-900: #003a75;
+  /* Luminous High-Science Light-Tech Palette */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #7dd3fc;
+  --color-brand-400: #0ea5e9;
+  --color-brand-500: #0284c7;
+  --color-brand-600: #0066ff;
+  --color-brand-700: #0052cc;
+  --color-brand-800: #003ea6;
+  --color-brand-900: #0a2e6d;
 
-  --color-ink-900: #1d1d1f;
-  --color-ink-800: #2d2d30;
-  --color-ink-700: #424245;
-  --color-ink-600: #515154;
-  --color-ink-500: #6e6e73;
-  --color-ink-400: #86868b;
-  --color-ink-300: #d2d2d7;
+  --color-cyan-50: #ecfeff;
+  --color-cyan-100: #cffafe;
+  --color-cyan-200: #a5f3fc;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
 
+  /* Cool high-legibility scientific slate inks (typography only) */
+  --color-ink-900: #0f1f3d;
+  --color-ink-800: #1e3354;
+  --color-ink-700: #334866;
+  --color-ink-600: #475d7c;
+  --color-ink-500: #5b708f;
+  --color-ink-400: #8ca0bc;
+  --color-ink-300: #c7d7eb;
+
+  /* Optical luminous surfaces */
   --color-surface: #ffffff;
-  --color-surface-alt: #f5f5f7;
-  --color-hairline: #d2d2d7;
-  --color-obsidian: #1d1d1f;
+  --color-surface-alt: #f4f8ff;
+  --color-hairline: #d6e4f5;
+  --color-obsidian: #0066ff;
 
-  /* Harmonized CTA accent tokens mapped to Apple signature blue */
+  /* Harmonized CTA accent tokens mapped to electric scientific cobalt */
   --color-accent-50: #eff6ff;
   --color-accent-100: #dbeafe;
-  --color-accent-500: #0071e3;
-  --color-accent-600: #0077ed;
+  --color-accent-500: #0066ff;
+  --color-accent-600: #0284c7;
 
-  /* Legacy alias tokens mapped harmoniously to Apple neutrals */
-  --color-lavender-50: #f5f5f7;
-  --color-lavender-100: #ebebf0;
-  --color-navy-900: #1d1d1f;
+  /* Legacy alias tokens mapped harmoniously to optical ice neutrals */
+  --color-lavender-50: #f4f8ff;
+  --color-lavender-100: #e8f1ff;
+  --color-navy-900: #0f1f3d;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html,
@@ -56,66 +66,102 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Apple-inspired frosted glass & editorial utilities */
-.apple-glass-nav {
-  background-color: rgba(255, 255, 255, 0.82);
+/* ==========================================================================
+   Luminous High-Science Glass, Precision Grid & Telemetry Utilities
+   ========================================================================== */
+.sci-grid-bg {
+  background-image:
+    radial-gradient(rgba(0, 102, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to right, rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+}
+
+.sci-hero-glow {
+  background-color: #f6faff;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% -12%, rgba(14, 165, 233, 0.18), transparent 65%),
+    radial-gradient(ellipse 52% 42% at 88% 18%, rgba(99, 102, 241, 0.11), transparent 60%),
+    radial-gradient(ellipse 48% 38% at 12% 24%, rgba(6, 182, 212, 0.12), transparent 62%),
+    radial-gradient(rgba(0, 102, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, #f7fbff 0%, #eff6ff 55%, #ffffff 100%);
+  background-size: auto, auto, auto, 28px 28px, auto;
+}
+
+.sci-banner {
+  background-color: #eff6ff;
+  background-image:
+    radial-gradient(ellipse 65% 80% at 92% 0%, rgba(6, 182, 212, 0.18), transparent 65%),
+    radial-gradient(ellipse 55% 75% at 8% 100%, rgba(0, 102, 255, 0.12), transparent 62%),
+    radial-gradient(rgba(0, 102, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, #f0f7ff 0%, #ffffff 48%, #ecfeff 100%);
+  background-size: auto, auto, 24px 24px, auto;
+  border: 1px solid rgba(125, 211, 252, 0.65);
+  box-shadow: 0 14px 36px rgba(0, 102, 255, 0.07);
+}
+
+.sci-glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid rgba(191, 219, 254, 0.8);
+  box-shadow: 0 12px 32px rgba(15, 60, 140, 0.06);
+}
+
+.apple-glass-nav,
+.sci-glass-nav {
+  background-color: rgba(255, 255, 255, 0.86);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 .apple-glass-dropdown {
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: saturate(180%) blur(24px);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
 }
 
-.apple-pill-primary {
+.apple-pill-primary,
+.sci-pill-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: #0071e3;
+  background-image: linear-gradient(135deg, #0066ff 0%, #0ea5e9 100%);
   color: #ffffff;
   font-weight: 500;
-  transition: background-color 180ms ease, transform 180ms ease;
+  box-shadow: 0 6px 18px rgba(0, 102, 255, 0.22);
+  transition: filter 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.apple-pill-primary:hover {
-  background-color: #0077ed;
+.apple-pill-primary:hover,
+.sci-pill-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(0, 102, 255, 0.30);
 }
 
-.apple-pill-outline {
+.apple-pill-outline,
+.apple-pill-outline-dark,
+.sci-pill-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 1px solid #0071e3;
-  background-color: transparent;
-  color: #0071e3;
+  border: 1px solid rgba(0, 102, 255, 0.38);
+  background-color: rgba(255, 255, 255, 0.86);
+  color: #0052cc;
   font-weight: 500;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  backdrop-filter: blur(8px);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.apple-pill-outline:hover {
-  background-color: #0071e3;
+.apple-pill-outline:hover,
+.apple-pill-outline-dark:hover,
+.sci-pill-outline:hover {
+  background-color: #0066ff;
+  border-color: #0066ff;
   color: #ffffff;
-}
-
-.apple-pill-outline-dark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  border: 1px solid #2997ff;
-  background-color: transparent;
-  color: #2997ff;
-  font-weight: 500;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
-}
-
-.apple-pill-outline-dark:hover {
-  background-color: #2997ff;
-  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 102, 255, 0.22);
 }
 
 .no-scrollbar {
@@ -133,22 +179,22 @@ body {
 .exam-shell {
   --exam-bg: #ffffff;
   --exam-pane-bg: #ffffff;
-  --exam-bar-bg: #ffffff;
-  --exam-subtle-bg: #f5f5f7;
-  --exam-header-band: #f5f5f7;
-  --exam-border: #d2d2d7;
-  --exam-border-strong: #86868b;
-  --exam-text: #1d1d1f;
-  --exam-text-muted: #6e6e73;
-  --exam-accent: #0071e3;
-  --exam-accent-soft: #f0f7ff;
+  --exam-bar-bg: #f8fbff;
+  --exam-subtle-bg: #f4f8ff;
+  --exam-header-band: #eff6ff;
+  --exam-border: #d6e4f5;
+  --exam-border-strong: #94aec9;
+  --exam-text: #0f1f3d;
+  --exam-text-muted: #5b708f;
+  --exam-accent: #0066ff;
+  --exam-accent-soft: #eff6ff;
   --exam-input-bg: #ffffff;
-  --exam-input-border: #86868b;
+  --exam-input-border: #94aec9;
   --exam-chip-bg: #ffffff;
-  --exam-chip-border: #aeaeb2;
+  --exam-chip-border: #bfd4ed;
   --exam-highlight-bg: #fef08a;
-  --exam-highlight-text: #1d1d1f;
-  --exam-q-answered: #1d1d1f;
+  --exam-highlight-text: #0f1f3d;
+  --exam-q-answered: #0066ff;
   background-color: var(--exam-bg);
   color: var(--exam-text);
   font-family: var(--font-sans);
@@ -225,7 +271,7 @@ body {
 }
 
 .exam-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(100, 116, 139, 0.35);
+  background-color: rgba(14, 116, 204, 0.28);
   border-radius: 9999px;
 }
 

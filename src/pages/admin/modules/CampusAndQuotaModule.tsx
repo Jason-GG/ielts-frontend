@@ -662,42 +662,42 @@ export function CampusAndQuotaModule({
         <div className="ia-pool-split-banner" data-testid="license-pool-split-banner">
           <div className="ia-pool-banner-card shared">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: 15, fontWeight: 700, color: '#0066cc' }}>🌐 {t('共享账号')}</span>
-              <span style={{ fontSize: 12, color: '#0071e3', fontWeight: 600 }}>
+              <span style={{ fontSize: 15, fontWeight: 700, color: '#0052cc' }}>🌐 {t('共享账号')}</span>
+              <span style={{ fontSize: 12, color: '#0066ff', fontWeight: 600 }}>
                 {t(`活跃批次 ${poolSummary.shared.active_batches} 个`)}
               </span>
             </div>
-            <div style={{ fontSize: 30, fontWeight: 700, color: '#1d1d1f', lineHeight: 1.1 }}>
+            <div style={{ fontSize: 30, fontWeight: 700, color: '#0f1f3d', lineHeight: 1.1 }}>
               {poolSummary.shared.total}
-              <span style={{ fontSize: 13, fontWeight: 500, color: '#6e6e73', marginLeft: 6 }}>{t('总席位')}</span>
+              <span style={{ fontSize: 13, fontWeight: 500, color: '#5b708f', marginLeft: 6 }}>{t('总席位')}</span>
             </div>
-            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#424245', marginTop: 2 }}>
+            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#334866', marginTop: 2 }}>
               <span>
-                {t('已授权')} <strong style={{ color: '#0071e3' }}>{poolSummary.shared.authorized}</strong>
+                {t('已授权')} <strong style={{ color: '#0066ff' }}>{poolSummary.shared.authorized}</strong>
               </span>
               <span>
                 {t('未授权')} <strong style={{ color: '#1a7f37' }}>{poolSummary.shared.unauthorized}</strong>
               </span>
               <span>
-                {t('未启用')} <strong style={{ color: '#6e6e73' }}>{poolSummary.shared.unactivated}</strong>
+                {t('未启用')} <strong style={{ color: '#5b708f' }}>{poolSummary.shared.unactivated}</strong>
               </span>
             </div>
           </div>
 
           <div className="ia-pool-banner-card exclusive">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: 15, fontWeight: 700, color: '#1d1d1f' }}>🔒 {t('独占账号')}</span>
-              <span style={{ fontSize: 12, color: '#6e6e73', fontWeight: 600 }}>
+              <span style={{ fontSize: 15, fontWeight: 700, color: '#0891b2' }}>🔒 {t('独占账号')}</span>
+              <span style={{ fontSize: 12, color: '#5b708f', fontWeight: 600 }}>
                 {t(`活跃批次 ${poolSummary.exclusive.active_batches} 个`)}
               </span>
             </div>
-            <div style={{ fontSize: 30, fontWeight: 700, color: '#1d1d1f', lineHeight: 1.1 }}>
+            <div style={{ fontSize: 30, fontWeight: 700, color: '#0f1f3d', lineHeight: 1.1 }}>
               {poolSummary.exclusive.total}
-              <span style={{ fontSize: 13, fontWeight: 500, color: '#6e6e73', marginLeft: 6 }}>{t('总席位')}</span>
+              <span style={{ fontSize: 13, fontWeight: 500, color: '#5b708f', marginLeft: 6 }}>{t('总席位')}</span>
             </div>
-            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#424245', marginTop: 2 }}>
+            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#334866', marginTop: 2 }}>
               <span>
-                {t('已授权')} <strong style={{ color: '#1d1d1f' }}>{poolSummary.exclusive.authorized}</strong>
+                {t('已授权')} <strong style={{ color: '#0891b2' }}>{poolSummary.exclusive.authorized}</strong>
               </span>
               <span>
                 {t('未授权')} <strong style={{ color: '#1a7f37' }}>{poolSummary.exclusive.unauthorized}</strong>

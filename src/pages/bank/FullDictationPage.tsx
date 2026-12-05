@@ -76,7 +76,7 @@ export function FullDictationPage() {
             onClick={() => setTab(t.key)}
             className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
               t.key === tab
-                ? 'bg-obsidian text-white'
+                ? 'bg-brand-600 text-white shadow-xs'
                 : 'border border-hairline/80 bg-surface text-ink-600 hover:bg-surface-alt hover:text-ink-900'
             }`}
           >

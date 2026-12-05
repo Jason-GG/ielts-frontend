@@ -119,15 +119,15 @@ export function Header() {
         aria-label="主导航"
         className="mx-auto flex h-[52px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
-        {/* Minimalist Brand Mark */}
+        {/* Luminous High-Science Brand Mark */}
         <Link to="/" className="group flex shrink-0 items-center gap-2.5">
           <span
             aria-hidden="true"
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink-900 text-white transition-transform duration-200 group-hover:scale-105"
+            className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#0066ff] to-[#06b6d4] text-white shadow-[0_4px_12px_rgba(0,102,255,0.28)] transition-transform duration-200 group-hover:scale-105"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
               <circle cx="7.5" cy="12" r="3" fill="currentColor" />
-              <circle cx="16.5" cy="12" r="3" fill="#2997ff" />
+              <circle cx="16.5" cy="12" r="3" fill="#cffafe" />
               <path d="M10.5 12h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </span>
@@ -166,7 +166,7 @@ export function Header() {
                   {isSectionActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 bottom-0 h-[1.5px] rounded-full bg-ink-900"
+                      className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#0066ff] to-[#06b6d4]"
                     />
                   )}
                 </NavLink>
@@ -248,15 +248,15 @@ export function Header() {
               <button
                 type="button"
                 onClick={openMembershipModal}
-                className="flex items-center gap-1.5 rounded-full bg-surface-alt px-3 py-1 text-[12px] font-medium text-ink-900 transition-colors hover:bg-[#e8e8ed]"
+                className="flex items-center gap-1.5 rounded-full border border-hairline/80 bg-surface-alt px-3 py-1 text-[12px] font-medium text-ink-900 transition-colors hover:border-brand-300 hover:bg-brand-50"
               >
                 <span className="max-w-[84px] truncate">{user.display_name}</span>
                 {user.is_vip ? (
-                  <span className="rounded-full bg-brand-600 px-1.5 py-[1px] text-[10px] font-semibold text-white">
+                  <span className="rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-1.5 py-[1px] text-[10px] font-semibold text-white">
                     VIP
                   </span>
                 ) : (
-                  <span className="rounded-full bg-ink-900/10 px-1.5 py-[1px] text-[10px] text-ink-600">
+                  <span className="rounded-full bg-brand-100/80 px-1.5 py-[1px] text-[10px] text-brand-700">
                     开通会员
                   </span>
                 )}

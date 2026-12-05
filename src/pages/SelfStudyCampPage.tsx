@@ -9,18 +9,26 @@ export function SelfStudyCampPage() {
   return (
     <div>
       <Breadcrumb current="听阅自学营" />
-      <section className="rounded-3xl bg-obsidian p-8 text-white shadow-[0_12px_36px_rgba(0,0,0,0.08)] sm:p-10">
-        <p className="text-xs font-medium uppercase tracking-[0.12em] text-white/55">SELF-STUDY CAMP</p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">我为什么劝你自学</h1>
-        <p className="mt-2 max-w-xl text-sm text-white/75">刘夏来 · 4 周 / 6 步学习方法</p>
+      <section className="sci-banner relative overflow-hidden rounded-3xl p-8 text-ink-900 sm:p-10">
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0066ff] via-[#06b6d4] to-[#4f46e5]"
+        />
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">
+          // SELF-STUDY CAMP
+        </p>
+        <h1 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-ink-900 sm:text-3xl">
+          我为什么劝你自学
+        </h1>
+        <p className="mt-2 max-w-xl text-sm text-ink-600">刘夏来 · 4 周 / 6 步科学学习方法</p>
       </section>
       <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {STEPS.map((step, i) => (
           <div
             key={step}
-            className="rounded-2xl border border-hairline/80 bg-surface p-4 text-center text-sm font-medium text-ink-900 shadow-[0_2px_10px_rgba(0,0,0,0.025)]"
+            className="rounded-2xl border border-hairline/80 bg-surface p-4 text-center text-sm font-medium text-ink-900 shadow-[0_4px_14px_rgba(15,60,140,0.04)]"
           >
-            <div className="mx-auto mb-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-obsidian text-xs font-semibold text-white">
+            <div className="mx-auto mb-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#0066ff] to-[#0ea5e9] font-mono text-xs font-semibold text-white shadow-[0_4px_12px_rgba(0,102,255,0.22)]">
               {i + 1}
             </div>
             {step}

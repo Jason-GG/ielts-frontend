@@ -7,24 +7,27 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 
-test('src/index.css defines Apple editorial tokens and preserves Official CD IELTS .exam-shell intact', () => {
+test('src/index.css defines Luminous High-Science Light-Tech tokens and preserves Official CD IELTS .exam-shell intact', () => {
   const css = fs.readFileSync(path.join(ROOT, 'src', 'index.css'), 'utf8')
 
   for (const token of [
-    '--color-brand-600: #0071e3',
-    '--color-brand-500: #0077ed',
-    '--color-brand-700: #0066cc',
-    '--color-surface-alt: #f5f5f7',
-    '--color-ink-900: #1d1d1f',
-    '--color-hairline: #d2d2d7',
-    'SF Pro Display',
+    '--color-brand-600: #0066ff',
+    '--color-brand-500: #0284c7',
+    '--color-brand-700: #0052cc',
+    '--color-cyan-500: #06b6d4',
+    '--color-surface-alt: #f4f8ff',
+    '--color-ink-900: #0f1f3d',
+    '--color-hairline: #d6e4f5',
+    '.sci-grid-bg',
+    '.sci-hero-glow',
+    '.sci-banner',
+    '.sci-glass-card',
     '.apple-glass-nav',
     '.apple-glass-dropdown',
     '.apple-pill-primary',
     '.apple-pill-outline',
-    '.apple-pill-outline-dark',
   ]) {
-    assert.equal(css.includes(token), true, `src/index.css missing Apple theme token/class: ${token}`)
+    assert.equal(css.includes(token), true, `src/index.css missing High-Science theme token/class: ${token}`)
   }
 
   for (const examToken of [
@@ -161,9 +164,10 @@ test('Footer.tsx implements Apple-style #f5f5f7 footnotes and 5-column directory
   assert.equal(footer.includes('bg-navy-900'), false, 'Footer.tsx should replace legacy dark navy background')
 })
 
-test('Site-wide theme unification removes legacy competing palettes across Home, Corpus, Inner Pages, Admin, and Exam chrome', () => {
+test('Site-wide High-Science theme removes legacy palettes and enforces zero heavy black slabs across student & admin UI', () => {
   const legacyPattern =
     /#(?:ff5a4e|e84b40|ff7d6b|ff8b82|fff5f4|232634|2b66ff|2d5cec|1a3fa8|eef3ff|f4f6fa|1a1d29|d32f2f|1e6a4b|1a5561|f1f6ce|8ec99a|562032|5d1d34|ff6384|fae55c|1d4ed8|1e40af|1e3a8a|2563eb)\b/i
+  const blackSlabPattern = /\b(?:bg-obsidian|bg-ink-900|bg-ink-800|bg-navy-900)\b|#(?:1d1d1f|2d2d30|262629)\b/i
 
   const walk = (dir) => {
     const out = []
@@ -176,17 +180,28 @@ test('Site-wide theme unification removes legacy competing palettes across Home,
   }
 
   const violations = []
+  const blackViolations = []
   for (const file of walk(path.join(ROOT, 'src'))) {
     const src = fs.readFileSync(file, 'utf8')
     const match = src.match(legacyPattern)
     if (match) {
       violations.push(`${path.relative(ROOT, file)} -> ${match[0]}`)
     }
+    const blackMatch = src.match(blackSlabPattern)
+    if (blackMatch) {
+      blackViolations.push(`${path.relative(ROOT, file)} -> ${blackMatch[0]}`)
+    }
   }
   assert.deepEqual(violations, [], `Found leftover legacy theme hex colors: ${violations.join(', ')}`)
+  assert.deepEqual(blackViolations, [], `Found forbidden dark/black slab classes or colors: ${blackViolations.join(', ')}`)
 
-  // Verify default exam chrome uses Apple signature blue while accessibility themes remain intact
+  // Verify Homepage promo tiles contain no dark theme slabs
+  const home = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'Home.tsx'), 'utf8')
+  assert.equal(home.includes("theme: 'dark'"), false, 'Home.tsx should not use heavy dark slabs')
+  assert.equal(home.includes('sci-hero-glow'), true, 'Home.tsx should use high-science hero atmosphere')
+
+  // Verify default exam chrome uses electric cobalt & cool slate while accessibility themes remain intact
   const indexCss = fs.readFileSync(path.join(ROOT, 'src', 'index.css'), 'utf8')
-  assert.equal(indexCss.includes('--exam-accent: #0071e3'), true)
-  assert.equal(indexCss.includes('--exam-text: #1d1d1f'), true)
+  assert.equal(indexCss.includes('--exam-accent: #0066ff'), true)
+  assert.equal(indexCss.includes('--exam-text: #0f1f3d'), true)
 })

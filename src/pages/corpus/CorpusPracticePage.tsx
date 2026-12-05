@@ -548,7 +548,7 @@ export function CorpusPracticePage() {
           <button
             type="button"
             onClick={() => navigate(backUrl)}
-            className="mt-5 rounded-full bg-obsidian px-6 py-2 text-xs font-semibold text-white hover:bg-brand-600"
+            className="mt-5 rounded-full bg-brand-600 px-6 py-2 text-xs font-semibold text-white hover:bg-brand-700"
           >
             返回听力语料库
           </button>
@@ -590,7 +590,7 @@ export function CorpusPracticePage() {
                 a.click()
                 URL.revokeObjectURL(url)
               }}
-              className="rounded-full bg-obsidian px-3.5 py-1.5 text-xs font-medium text-white hover:bg-black"
+              className="rounded-full bg-brand-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-brand-700"
             >
               导出 CSV
             </button>
@@ -754,7 +754,7 @@ export function CorpusPracticePage() {
             </button>
             <div className="min-w-0 truncate">
               <span className="text-sm font-extrabold text-ink-900">{bookMeta.title}</span>
-              <span className="ml-2 rounded-full bg-obsidian px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              <span className="ml-2 rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                 {questionMode === 'ch1_dictation'
                   ? mode === 'test'
                     ? `拼写测试 · ${CORPUS_SCOPE_LABELS[scopeParam]}`
@@ -890,7 +890,7 @@ export function CorpusPracticePage() {
               <button
                 type="button"
                 onClick={() => setExitSummaryOpen(true)}
-                className="rounded-full bg-obsidian px-3.5 py-1 font-semibold text-white hover:bg-brand-600"
+                className="rounded-full bg-brand-600 px-3.5 py-1 font-semibold text-white hover:bg-brand-700"
               >
                 退出并结算
               </button>
@@ -1027,7 +1027,7 @@ export function CorpusPracticePage() {
       >
         {/* Pause Overlay */}
         {paused && (
-          <div className="fixed inset-0 z-40 flex items-center justify-center bg-obsidian/75 backdrop-blur-xs">
+          <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/30 backdrop-blur-xs">
             <div className="rounded-2xl bg-white p-8 text-center shadow-2xl">
               <div className="text-3xl">⏸</div>
               <h2 className="mt-2 text-lg font-bold text-ink-900">测试已暂停</h2>
@@ -1164,7 +1164,7 @@ export function CorpusPracticePage() {
                     <button
                       type="button"
                       onClick={() => commitTestDictationWord(inputValue)}
-                      className="rounded-full bg-obsidian px-8 py-2.5 text-sm font-bold text-white hover:bg-brand-600"
+                      className="rounded-full bg-brand-600 px-8 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
                     >
                       下一词 (Enter) ›
                     </button>
@@ -1347,7 +1347,7 @@ export function CorpusPracticePage() {
                   <button
                     type="button"
                     onClick={() => advanceToNextWord()}
-                    className="rounded-full bg-obsidian px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
+                    className="rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
                   >
                     下一题 (Enter) ›
                   </button>
@@ -1470,7 +1470,7 @@ export function CorpusPracticePage() {
                   <button
                     type="button"
                     onClick={() => advanceToNextWord()}
-                    className="rounded-full bg-obsidian px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
+                    className="rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
                   >
                     下一题 (Enter) ›
                   </button>

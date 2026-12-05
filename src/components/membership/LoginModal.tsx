@@ -80,7 +80,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
               setError(null)
             }}
             className={`flex-1 rounded-full py-1.5 transition ${
-              tab === item.key ? 'bg-obsidian text-white shadow-xs' : 'text-ink-600 hover:text-ink-900'
+              tab === item.key ? 'bg-brand-600 text-white shadow-xs' : 'text-ink-600 hover:text-ink-900'
             }`}
           >
             {item.label}

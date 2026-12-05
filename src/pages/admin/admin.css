@@ -1,18 +1,18 @@
 /* ==========================================================================
    Teacher & Institution Management Platform Styles
    Scoped under .inst-admin-layout & .inst-admin-gate to avoid student leakage.
-   Unified to the site-wide Apple-Inspired Minimalist Editorial Theme.
+   Unified to the site-wide Luminous High-Science Light-Tech Theme.
    ========================================================================== */
 
 .inst-admin-layout,
 .inst-admin-gate {
-  --primary: #0071e3;
-  --primary-hover: #0077ed;
-  --primary-active: #0066cc;
-  --primary-bg: #f0f7ff;
-  --primary-light: #e0f0ff;
-  --primary-ring: rgba(0, 113, 227, 0.16);
-  --primary-subtle: #f5faff;
+  --primary: #0066ff;
+  --primary-hover: #0052cc;
+  --primary-active: #003ea6;
+  --primary-bg: #eff6ff;
+  --primary-light: #dbeafe;
+  --primary-ring: rgba(0, 102, 255, 0.16);
+  --primary-subtle: #f4f9ff;
 
   --success: #1a7f37;
   --success-bg: #edf9f2;
@@ -20,23 +20,23 @@
   --warning-bg: #fff8e6;
   --danger: #d93025;
   --danger-bg: #fef2f2;
-  --info: #6e6e73;
-  --info-bg: #f5f5f7;
+  --info: #5b708f;
+  --info-bg: #f4f8ff;
 
-  --text-primary: #1d1d1f;
-  --text-secondary: #424245;
-  --text-tertiary: #6e6e73;
-  --text-disabled: #aeaeb2;
+  --text-primary: #0f1f3d;
+  --text-secondary: #334866;
+  --text-tertiary: #5b708f;
+  --text-disabled: #8ca0bc;
   --text-inverse: #ffffff;
 
-  --border: #d2d2d7;
-  --border-light: #e8e8ed;
-  --border-lighter: #f0f0f5;
-  --bg-layout: #f5f5f7;
+  --border: #d6e4f5;
+  --border-light: #e5effa;
+  --border-lighter: #eef5fc;
+  --bg-layout: #f4f8ff;
   --bg-container: #ffffff;
-  --bg-hover: #f5f5f7;
+  --bg-hover: #f0f6ff;
   --bg-sidebar: #ffffff;
-  --bg-sidebar-hover: #f5f5f7;
+  --bg-sidebar-hover: #f0f6ff;
 
   --radius-sm: 8px;
   --radius-md: 10px;
@@ -833,7 +833,8 @@
 .inst-admin-layout .ia-modal-mask {
   position: fixed;
   inset: 0;
-  background: rgba(29, 29, 31, 0.45);
+  background: rgba(15, 31, 61, 0.32);
+  backdrop-filter: blur(4px);
   z-index: 400;
   display: flex;
   align-items: center;
@@ -903,7 +904,8 @@
 .inst-admin-layout .ia-drawer-mask {
   position: fixed;
   inset: 0;
-  background: rgba(29, 29, 31, 0.38);
+  background: rgba(15, 31, 61, 0.28);
+  backdrop-filter: blur(4px);
   z-index: 380;
   display: flex;
   justify-content: flex-end;
@@ -975,7 +977,7 @@
 }
 
 .inst-admin-layout .ia-toast-info {
-  background: #1d1d1f;
+  background: linear-gradient(135deg, #0066ff 0%, #0ea5e9 100%);
   color: #fff;
 }
 

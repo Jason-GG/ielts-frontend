@@ -12,16 +12,22 @@ export function SidebarRail() {
 
   return (
     <aside className="flex w-full shrink-0 flex-col gap-3.5 lg:w-[260px]">
-      <div className="rounded-2xl bg-obsidian p-5 text-white shadow-[0_10px_28px_rgba(0,0,0,0.1)]">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">VIP BENEFIT</p>
-        <p className="mt-1 text-[16px] font-semibold tracking-tight">会员费用报销计划</p>
-        <p className="mt-1 text-[12px] leading-relaxed text-white/75">
+      <div className="sci-banner relative overflow-hidden rounded-2xl p-5 text-ink-900">
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0066ff] via-[#06b6d4] to-[#6366f1]"
+        />
+        <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-600">
+          // VIP BENEFIT
+        </p>
+        <p className="mt-1.5 text-[16px] font-semibold tracking-tight text-ink-900">会员费用报销计划</p>
+        <p className="mt-1 text-[12px] leading-relaxed text-ink-600">
           高分出分返现，你的会员费用我们来报销。
         </p>
         <button
           type="button"
           onClick={openMembershipModal}
-          className="mt-3.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#2997ff] hover:underline"
+          className="mt-3.5 inline-flex items-center gap-1 rounded-full bg-brand-600/10 px-3 py-1 text-[12px] font-semibold text-brand-700 transition hover:bg-brand-600 hover:text-white"
         >
           查看会员权益 ›
         </button>

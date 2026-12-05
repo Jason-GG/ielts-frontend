@@ -22,28 +22,28 @@ interface PauseOverlayProps {
 export function ExamPauseOverlay({ open, remainingSeconds, elapsedSeconds, onResume }: PauseOverlayProps) {
   if (!open) return null
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-md">
-      <div className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-7 text-center text-white shadow-2xl">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-600/20 text-blue-400">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1f3d]/35 p-4 backdrop-blur-md">
+      <div className="w-full max-w-md rounded-2xl border border-[#bfdbfe] bg-white/95 p-7 text-center text-[#0f1f3d] shadow-[0_24px_60px_rgba(0,102,255,0.18)]">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#eff6ff] text-[#0066ff]">
           <svg className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
             <rect x="6" y="5" width="4" height="14" rx="1" />
             <rect x="14" y="5" width="4" height="14" rx="1" />
           </svg>
         </div>
-        <h2 className="text-xl font-bold">考试已暂停 · Test Paused</h2>
-        <p className="mt-2 text-xs text-slate-300">
+        <h2 className="text-xl font-bold text-[#0f1f3d]">考试已暂停 · Test Paused</h2>
+        <p className="mt-2 text-xs text-[#5b708f]">
           计时器与音频已暂停，题目内容已隐藏。点击下方按钮随时恢复作答。
         </p>
-        <div className="mt-5 grid grid-cols-2 gap-3 rounded-lg bg-slate-800/80 p-3 text-xs">
+        <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[#d6e4f5] bg-[#f4f8ff] p-3 text-xs">
           <div>
-            <div className="text-slate-400">剩余时间</div>
-            <div className="mt-0.5 font-mono text-base font-bold text-amber-300">
+            <div className="text-[#5b708f]">剩余时间</div>
+            <div className="mt-0.5 font-mono text-base font-bold text-[#0066ff]">
               {formatTimeMMSS(remainingSeconds)}
             </div>
           </div>
           <div>
-            <div className="text-slate-400">已用时间</div>
-            <div className="mt-0.5 font-mono text-base font-bold text-slate-100">
+            <div className="text-[#5b708f]">已用时间</div>
+            <div className="mt-0.5 font-mono text-base font-bold text-[#0891b2]">
               {formatTimeMMSS(elapsedSeconds)}
             </div>
           </div>
@@ -51,7 +51,7 @@ export function ExamPauseOverlay({ open, remainingSeconds, elapsedSeconds, onRes
         <button
           type="button"
           onClick={onResume}
-          className="mt-6 w-full rounded-full bg-[#0071e3] py-2.5 text-sm font-medium text-white transition hover:bg-[#0077ed]"
+          className="mt-6 w-full rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] py-2.5 text-sm font-medium text-white shadow-[0_8px_20px_rgba(0,102,255,0.25)] transition hover:brightness-105"
         >
           继续答题 (Resume)
         </button>
@@ -206,7 +206,7 @@ export function ExamOptionsModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+            className="rounded-full bg-[#0066ff] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0052cc]"
           >
             完成 (Done)
           </button>
@@ -329,7 +329,7 @@ export function ExamSubmitConfirmModal({
             type="button"
             disabled={submitting}
             onClick={onConfirmSubmit}
-            className="rounded-full bg-[#1d1d1f] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#0071e3] disabled:opacity-50"
+            className="rounded-full bg-gradient-to-r from-[#0066ff] to-[#0ea5e9] px-4 py-1.5 text-xs font-medium text-white shadow-xs transition hover:brightness-105 disabled:opacity-50"
           >
             {submitting ? '正在批改...' : '确认交卷'}
           </button>
@@ -535,7 +535,7 @@ export function ExamScoreModal({
         className="flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border bg-white text-slate-900 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between bg-gradient-to-r from-[#1d1d1f] to-[#2d2d30] px-6 py-4 text-white">
+        <div className="flex items-center justify-between bg-gradient-to-r from-[#0066ff] via-[#0284c7] to-[#06b6d4] px-6 py-4 text-white">
           <div>
             <div className="text-[11px] uppercase tracking-wider text-blue-200">IELTS Official Band Conversion</div>
             <div className="mt-0.5 flex items-baseline gap-2.5">
@@ -584,21 +584,21 @@ export function ExamScoreModal({
                     {result.subject_breakdown.map((sb) => {
                       const styleMap: Record<string, { border: string; bg: string; badge: string; en: string }> = {
                         listening: {
-                          border: 'border-[#b8dcff]',
-                          bg: 'bg-[#f0f7ff]',
-                          badge: 'bg-[#0071e3] text-white',
+                          border: 'border-[#bfdbfe]',
+                          bg: 'bg-[#eff6ff]',
+                          badge: 'bg-[#0066ff] text-white',
                           en: 'Listening',
                         },
                         reading: {
-                          border: 'border-[#d2d2d7]',
-                          bg: 'bg-[#f5f5f7]',
-                          badge: 'bg-[#1d1d1f] text-white',
+                          border: 'border-[#a5f3fc]',
+                          bg: 'bg-[#ecfeff]',
+                          badge: 'bg-[#0891b2] text-white',
                           en: 'Reading',
                         },
                         writing: {
-                          border: 'border-[#d2d2d7]',
-                          bg: 'bg-white',
-                          badge: 'bg-[#515154] text-white',
+                          border: 'border-[#c7d2fe]',
+                          bg: 'bg-[#eef2ff]',
+                          badge: 'bg-[#4f46e5] text-white',
                           en: 'Writing',
                         },
                       }

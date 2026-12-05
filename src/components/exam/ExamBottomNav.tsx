@@ -2,10 +2,10 @@ import type { ExamSection, SubmitExamResponse } from '../../types'
 import { countWords, getSectionSkillMeta, isSectionWritingTask, type FlatQuestionRef } from './examTypes'
 
 const SKILL_BADGE_CLASSES: Record<string, string> = {
-  listening: 'bg-[#0071e3] text-white',
-  reading: 'bg-[#1d1d1f] text-white',
-  writing: 'bg-[#515154] text-white',
-  speaking: 'bg-[#6e6e73] text-white',
+  listening: 'bg-[#0066ff] text-white',
+  reading: 'bg-[#0891b2] text-white',
+  writing: 'bg-[#4f46e5] text-white',
+  speaking: 'bg-[#0284c7] text-white',
 }
 
 interface ExamBottomNavProps {
@@ -65,7 +65,7 @@ export function ExamBottomNav({
             onClick={onPrevQuestion}
             aria-label="Previous question"
             title="上一题 (Alt + ←)"
-            className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-md border border-[#2d2d30] bg-[#1d1d1f] text-white shadow-md transition hover:bg-[#111827] disabled:cursor-not-allowed disabled:opacity-35"
+            className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-md border border-[#bfdbfe] bg-white/95 text-[#0052cc] shadow-[0_6px_18px_rgba(0,102,255,0.14)] backdrop-blur-md transition hover:border-[#0066ff] hover:bg-[#0066ff] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
               <path d="M19 12H5" />
@@ -78,7 +78,7 @@ export function ExamBottomNav({
             onClick={onNextQuestion}
             aria-label="Next question"
             title="下一题 (Alt + →)"
-            className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-md border border-[#2d2d30] bg-[#1d1d1f] text-white shadow-md transition hover:bg-[#111827] disabled:cursor-not-allowed disabled:opacity-35"
+            className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-md border border-[#bfdbfe] bg-white/95 text-[#0052cc] shadow-[0_6px_18px_rgba(0,102,255,0.14)] backdrop-blur-md transition hover:border-[#0066ff] hover:bg-[#0066ff] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
               <path d="M5 12h14" />
