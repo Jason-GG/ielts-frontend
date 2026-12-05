@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import { StudentHomeworkModal } from '../homework/StudentHomeworkModal'
 import { BookingModal } from '../membership/BookingModal'
 import { LoginModal } from '../membership/LoginModal'
 import { MembershipModal } from '../membership/MembershipModal'
@@ -71,6 +73,7 @@ const NAV_ITEMS: {
 
 export function Header() {
   const location = useLocation()
+  const [homeworkOpen, setHomeworkOpen] = useState(false)
   const {
     user,
     loginOpen,
@@ -97,19 +100,32 @@ export function Header() {
             <div className="text-[11px] text-ink-400">让雅思学习更简单</div>
           </div>
         </Link>
-        <button
-          type="button"
-          onClick={() =>
-            openBookingModal({
-              serviceType: 'tutor_onboarding',
-              title: '机构 / 独立老师入驻申请',
-              planName: 'B2B 专属教学工作台与白标题库合作',
-            })
-          }
-          className="rounded-full bg-brand-600 px-5 py-2 text-xs font-semibold text-white hover:bg-brand-700"
-        >
-          机构/老师入驻
-        </button>
+        <div className="flex items-center gap-2.5">
+          <Link
+            to="/admin"
+            data-testid="link-teacher-platform"
+            className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-semibold text-brand-700 transition hover:bg-brand-100"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18M9 3v18" />
+            </svg>
+            教学管理平台
+          </Link>
+          <button
+            type="button"
+            onClick={() =>
+              openBookingModal({
+                serviceType: 'tutor_onboarding',
+                title: '机构 / 独立老师入驻申请',
+                planName: 'B2B 专属教学工作台与白标题库合作',
+              })
+            }
+            className="rounded-full bg-brand-600 px-5 py-2 text-xs font-semibold text-white hover:bg-brand-700"
+          >
+            机构/老师入驻
+          </button>
+        </div>
       </div>
       <nav className="border-y border-ink-400/10 bg-surface">
         <div className="mx-auto flex h-[56px] max-w-[1300px] items-center justify-between px-[70px] text-sm font-medium text-ink-800">
@@ -154,6 +170,14 @@ export function Header() {
               <>
                 <button
                   type="button"
+                  data-testid="btn-student-homework"
+                  onClick={() => setHomeworkOpen(true)}
+                  className="rounded-full border border-brand-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50"
+                >
+                  我的作业
+                </button>
+                <button
+                  type="button"
                   onClick={openMembershipModal}
                   className="flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-100"
                 >
@@ -196,6 +220,7 @@ export function Header() {
       <LoginModal open={loginOpen} onClose={closeLoginModal} />
       <MembershipModal open={membershipOpen} onClose={closeMembershipModal} />
       <BookingModal target={bookingTarget} onClose={closeBookingModal} />
+      <StudentHomeworkModal open={homeworkOpen} onClose={() => setHomeworkOpen(false)} />
     </header>
   )
 }

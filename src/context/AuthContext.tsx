@@ -30,6 +30,7 @@ interface AuthContextValue {
   }) => Promise<void>
   loginWithDemoWechat: () => Promise<void>
   logout: () => Promise<void>
+  refreshUser: () => Promise<void>
   updateMemberships: (memberships: UserMembership[]) => void
   updateTargetBand: (band: number) => Promise<void>
 }
@@ -93,6 +94,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }, [])
 
+  const refreshUser = useCallback(async () => {
+    const token = getAuthToken()
+    if (!token) {
+      setUser(null)
+      return
+    }
+    try {
+      const res = await api.getMe()
+      setUser(res.user)
+    } catch {
+      setAuthToken(null)
+      setUser(null)
+    }
+  }, [])
+
   const updateMemberships = useCallback((memberships: UserMembership[]) => {
     setUser((prev) => (prev ? { ...prev, memberships, is_vip: memberships.length > 0 } : prev))
   }, [])
@@ -120,6 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         registerAccount,
         loginWithDemoWechat,
         logout,
+        refreshUser,
         updateMemberships,
         updateTargetBand,
       }}

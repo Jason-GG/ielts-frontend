@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/layout/Layout'
 import { AuthProvider } from './context/AuthContext'
 import { Home } from './pages/Home'
+import { AdminPlatformPage } from './pages/admin/AdminPlatformPage'
 import { FullDictationPage } from './pages/bank/FullDictationPage'
 import { ListeningBankPage } from './pages/bank/ListeningBankPage'
 import { ReadingBankAPage } from './pages/bank/ReadingBankAPage'
@@ -74,6 +75,11 @@ function App() {
         <Route path="/corpus/listening/practice/:bookId" element={<CorpusPracticePage />} />
         <Route path="/corpus/reading/practice/:bookId" element={<ReadingCorpusPracticePage />} />
         <Route path="/corpus/listening-training/practice/:moduleId" element={<ListeningTrainingPracticePage />} />
+        {/* Full-screen Teacher & Institution Management Platform (outside student marketing Layout) */}
+        <Route path="/admin" element={<AdminPlatformPage />} />
+        <Route path="/admin/:module" element={<AdminPlatformPage />} />
+        <Route path="/teacher" element={<AdminPlatformPage />} />
+        <Route path="/teacher/:module" element={<AdminPlatformPage />} />
       </Routes>
     </AuthProvider>
   )
