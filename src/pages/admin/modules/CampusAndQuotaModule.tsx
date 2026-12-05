@@ -3,12 +3,14 @@ import { adminApi } from '../../../api/adminClient'
 import type {
   AdminInstitution,
   AdminLicenseBatch,
+  AdminLicensePoolSummary,
   AdminMockQuotaBatch,
+  AdminRole,
 } from '../../../types/admin'
+import { useAdminLocale } from '../adminI18n'
 import {
   computeCompletionPercent,
   formatAdminDate,
-  summarizeLicenseBatches,
   summarizeMockQuotaBatches,
 } from '../adminUtils'
 import {
@@ -23,6 +25,7 @@ import {
 
 interface CampusAndQuotaModuleProps {
   mode: 'campus' | 'licensePool' | 'mockQuota'
+  userRole?: AdminRole
   institutionId?: number | null
   institutions?: AdminInstitution[]
   onSelectInstitution?: (id: number) => void
@@ -30,14 +33,29 @@ interface CampusAndQuotaModuleProps {
   onDataMutated?: () => void
 }
 
+const EMPTY_POOL_SUMMARY: AdminLicensePoolSummary = {
+  total_count: 0,
+  used_count: 0,
+  remaining_count: 0,
+  available_count: 0,
+  active_batches: 0,
+  expired_batches: 0,
+  shared: { total: 0, authorized: 0, unauthorized: 0, unactivated: 0, active_batches: 0, expired_batches: 0 },
+  exclusive: { total: 0, authorized: 0, unauthorized: 0, unactivated: 0, active_batches: 0, expired_batches: 0 },
+}
+
 export function CampusAndQuotaModule({
   mode,
+  userRole = 'admin',
   institutionId,
   institutions: propInstitutions = [],
   onSelectInstitution,
   onToast,
   onDataMutated,
 }: CampusAndQuotaModuleProps) {
+  const { t } = useAdminLocale()
+  const canManagePool = userRole !== 'tutor'
+
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
@@ -55,12 +73,16 @@ export function CampusAndQuotaModule({
 
   // License Pool state
   const [licenseBatches, setLicenseBatches] = useState<AdminLicenseBatch[]>([])
-  const [poolTypeTab, setPoolTypeTab] = useState<'all' | 'exclusive' | 'shared'>('all')
+  const [poolSummary, setPoolSummary] = useState<AdminLicensePoolSummary>(EMPTY_POOL_SUMMARY)
+  const [sharedExpiredOpen, setSharedExpiredOpen] = useState(false)
+  const [exclusiveExpiredOpen, setExclusiveExpiredOpen] = useState(false)
+
   const [licModalOpen, setLicModalOpen] = useState(false)
   const [editingLic, setEditingLic] = useState<AdminLicenseBatch | null>(null)
   const [licName, setLicName] = useState('')
-  const [licPoolType, setLicPoolType] = useState<'exclusive' | 'shared'>('exclusive')
+  const [licPoolCategory, setLicPoolCategory] = useState<'shared' | 'exclusive'>('shared')
   const [licSeats, setLicSeats] = useState('50')
+  const [licUnactivated, setLicUnactivated] = useState('0')
   const [licDays, setLicDays] = useState('180')
   const [licExpires, setLicExpires] = useState('')
   const [licInstId, setLicInstId] = useState('')
@@ -83,11 +105,9 @@ export function CampusAndQuotaModule({
         const items = await adminApi.listInstitutions({ q: campusKeyword.trim() || undefined })
         setCampuses(items)
       } else if (mode === 'licensePool') {
-        const items = await adminApi.listLicenseBatches({
-          institution_id: institutionId,
-          pool_type: poolTypeTab !== 'all' ? poolTypeTab : undefined,
-        })
-        setLicenseBatches(items)
+        const res = await adminApi.getLicensePool({ institution_id: institutionId })
+        setLicenseBatches(res.items)
+        setPoolSummary(res.summary)
       } else {
         const items = await adminApi.listMockQuotaBatches({ institution_id: institutionId })
         setQuotaBatches(items)
@@ -97,7 +117,7 @@ export function CampusAndQuotaModule({
     } finally {
       setLoading(false)
     }
-  }, [mode, campusKeyword, institutionId, poolTypeTab, onToast])
+  }, [mode, campusKeyword, institutionId, onToast])
 
   useEffect(() => {
     loadData()
@@ -178,11 +198,12 @@ export function CampusAndQuotaModule({
   }
 
   // ===== License Pool Handlers =====
-  function openCreateLic() {
+  function openCreateLic(defaultCategory: 'shared' | 'exclusive' = 'shared') {
     setEditingLic(null)
     setLicName('')
-    setLicPoolType('exclusive')
+    setLicPoolCategory(defaultCategory)
     setLicSeats('50')
+    setLicUnactivated('0')
     setLicDays('180')
     const nextYear = new Date(Date.now() + 365 * 86400 * 1000)
     setLicExpires(nextYear.toISOString().slice(0, 10))
@@ -194,8 +215,9 @@ export function CampusAndQuotaModule({
   function openEditLic(batch: AdminLicenseBatch) {
     setEditingLic(batch)
     setLicName(batch.batch_name)
-    setLicPoolType(batch.pool_type === 'shared' ? 'shared' : 'exclusive')
+    setLicPoolCategory(batch.pool_category === 'exclusive' ? 'exclusive' : 'shared')
     setLicSeats(String(batch.total_seats))
+    setLicUnactivated(String(batch.unactivated_count || 0))
     setLicDays(String(batch.duration_days || 180))
     setLicExpires(batch.expires_at ? batch.expires_at.slice(0, 10) : '')
     setLicInstId(batch.institution_id ? String(batch.institution_id) : '')
@@ -210,8 +232,10 @@ export function CampusAndQuotaModule({
     try {
       const payload = {
         batch_name: licName.trim(),
-        pool_type: licPoolType,
+        pool_type: licPoolCategory,
+        pool_category: licPoolCategory,
         total_seats: Number(licSeats) || 50,
+        unactivated_count: Math.max(0, Number(licUnactivated) || 0),
         duration_days: Number(licDays) || 180,
         expires_at: licExpires ? new Date(licExpires).toISOString() : null,
         notes: licNotes.trim(),
@@ -311,15 +335,40 @@ export function CampusAndQuotaModule({
     }
   }
 
-  const licSummary = useMemo(() => summarizeLicenseBatches(licenseBatches), [licenseBatches])
   const mqSummary = useMemo(() => summarizeMockQuotaBatches(quotaBatches), [quotaBatches])
+
+  // Partition License Batches by Shared / Exclusive & Active / Expired
+  const partitionedPool = useMemo(() => {
+    const isBatchExpired = (b: AdminLicenseBatch) =>
+      b.effective_status === 'expired' ||
+      b.status === 'expired' ||
+      Boolean(b.expires_at && new Date(b.expires_at).getTime() <= Date.now())
+
+    const sharedActive: AdminLicenseBatch[] = []
+    const sharedExpired: AdminLicenseBatch[] = []
+    const exclusiveActive: AdminLicenseBatch[] = []
+    const exclusiveExpired: AdminLicenseBatch[] = []
+
+    for (const b of licenseBatches) {
+      const isExcl = b.pool_category === 'exclusive' || b.pool_type === 'exclusive'
+      const exp = isBatchExpired(b)
+      if (isExcl) {
+        if (exp) exclusiveExpired.push(b)
+        else exclusiveActive.push(b)
+      } else {
+        if (exp) sharedExpired.push(b)
+        else sharedActive.push(b)
+      }
+    }
+    return { sharedActive, sharedExpired, exclusiveActive, exclusiveExpired }
+  }, [licenseBatches])
 
   // ==================== VIEW 1: 机构管理 ====================
   if (mode === 'campus') {
     return (
       <div data-testid="campus-module">
         <div className="ia-kpi-grid" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
-          <KpiCard label="合作机构总数" value={campuses.length} sub="多租户独立数据与白标" accentColor="#2D5CEC" />
+          <KpiCard label="合作机构总数" value={campuses.length} sub="多租户独立数据与白标" accentColor="#2B66FF" />
           <KpiCard
             label="启用中机构"
             value={campuses.filter((c) => c.status === 'active').length}
@@ -345,14 +394,14 @@ export function CampusAndQuotaModule({
             <div className="ia-filters">
               <input
                 className="ia-input"
-                placeholder="搜索机构名称 / 编码 / 联系人"
+                placeholder={t('搜索机构名称 / 编码 / 联系人')}
                 value={campusKeyword}
                 onChange={(e) => setCampusKeyword(e.target.value)}
                 style={{ width: 250 }}
               />
             </div>
             <button type="button" className="ia-btn ia-btn-primary" onClick={openCreateCampus}>
-              + 新增合作机构
+              ＋ {t('新增合作机构')}
             </button>
           </div>
 
@@ -364,7 +413,7 @@ export function CampusAndQuotaModule({
               description="点击「新增合作机构」录入院校或语培校区信息"
               action={
                 <button type="button" className="ia-btn ia-btn-primary" onClick={openCreateCampus}>
-                  + 新增合作机构
+                  ＋ {t('新增合作机构')}
                 </button>
               }
             />
@@ -373,14 +422,14 @@ export function CampusAndQuotaModule({
               <table className="ia-table">
                 <thead>
                   <tr>
-                    <th>机构名称 / 编码</th>
-                    <th>负责人 / 联系方式</th>
-                    <th>师生规模</th>
-                    <th>账号池占用</th>
-                    <th>模考额度</th>
-                    <th>状态</th>
-                    <th>创建时间</th>
-                    <th>操作</th>
+                    <th>{t('机构名称 / 编码')}</th>
+                    <th>{t('负责人 / 联系方式')}</th>
+                    <th>{t('师生规模')}</th>
+                    <th>{t('账号池占用')}</th>
+                    <th>{t('模考额度')}</th>
+                    <th>{t('状态')}</th>
+                    <th>{t('创建时间')}</th>
+                    <th>{t('操作')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -420,18 +469,18 @@ export function CampusAndQuotaModule({
                               className="ia-btn-link"
                               onClick={() => onSelectInstitution(inst.id)}
                             >
-                              切入视图
+                              {t('切入视图')}
                             </button>
                           )}
                           <button type="button" className="ia-btn-link" onClick={() => openEditCampus(inst)}>
-                            编辑
+                            {t('编辑')}
                           </button>
                           <button
                             type="button"
                             className={`ia-btn-link ${inst.status === 'active' ? 'danger' : ''}`}
                             onClick={() => handleToggleCampusStatus(inst)}
                           >
-                            {inst.status === 'active' ? '停用' : '启用'}
+                            {inst.status === 'active' ? t('停用') : t('启用')}
                           </button>
                         </div>
                       </td>
@@ -450,10 +499,10 @@ export function CampusAndQuotaModule({
           footer={
             <>
               <button type="button" className="ia-btn ia-btn-default" onClick={() => setCampusModalOpen(false)}>
-                取消
+                {t('取消')}
               </button>
               <button type="submit" form="campus-form" className="ia-btn ia-btn-primary" disabled={saving}>
-                {saving ? '保存中...' : '保存'}
+                {saving ? t('保存中...') : t('保存')}
               </button>
             </>
           }
@@ -461,17 +510,17 @@ export function CampusAndQuotaModule({
           <form id="campus-form" onSubmit={handleSaveCampus}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 160px', gap: 12 }}>
               <div className="ia-form-group">
-                <label className="ia-form-label">机构名称 *</label>
+                <label className="ia-form-label">{t('机构名称')} *</label>
                 <input
                   className="ia-input"
                   required
                   value={instName}
                   onChange={(e) => setInstName(e.target.value)}
-                  placeholder="例如：启航雅思国际学院"
+                  placeholder={t('例如：启航雅思国际学院')}
                 />
               </div>
               <div className="ia-form-group">
-                <label className="ia-form-label">机构编码</label>
+                <label className="ia-form-label">{t('机构编码')}</label>
                 <input
                   className="ia-input"
                   value={instCode}
@@ -482,7 +531,7 @@ export function CampusAndQuotaModule({
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               <div className="ia-form-group">
-                <label className="ia-form-label">负责人姓名 *</label>
+                <label className="ia-form-label">{t('负责人姓名')} *</label>
                 <input
                   className="ia-input"
                   required
@@ -491,16 +540,16 @@ export function CampusAndQuotaModule({
                 />
               </div>
               <div className="ia-form-group">
-                <label className="ia-form-label">联系电话</label>
+                <label className="ia-form-label">{t('联系电话')}</label>
                 <input className="ia-input" value={instPhone} onChange={(e) => setInstPhone(e.target.value)} />
               </div>
             </div>
             <div className="ia-form-group">
-              <label className="ia-form-label">联系邮箱</label>
+              <label className="ia-form-label">{t('联系邮箱')}</label>
               <input className="ia-input" type="email" value={instEmail} onChange={(e) => setInstEmail(e.target.value)} />
             </div>
             <div className="ia-form-group" style={{ marginBottom: 0 }}>
-              <label className="ia-form-label">备注</label>
+              <label className="ia-form-label">{t('备注')}</label>
               <textarea className="ia-textarea" rows={2} value={instNotes} onChange={(e) => setInstNotes(e.target.value)} />
             </div>
           </form>
@@ -509,147 +558,261 @@ export function CampusAndQuotaModule({
     )
   }
 
-  // ==================== VIEW 2: 账号池管理 ====================
+  // ==================== VIEW 2: 账号池管理 (Live ieltspartner.com Split Dual Banner) ====================
   if (mode === 'licensePool') {
-    return (
-      <div data-testid="license-pool-module">
-        <div className="ia-kpi-grid">
-          <KpiCard label="总授权账号额度" value={licSummary.total} sub="专属池 + 共享池累计席位" accentColor="#2D5CEC" />
-          <KpiCard
-            label="已分配使用"
-            value={licSummary.used}
-            sub={`使用率 ${computeCompletionPercent(licSummary.used, licSummary.total)}%`}
-            accentColor="#1A9D6D"
-          />
-          <KpiCard label="剩余可用额度" value={licSummary.remaining} sub="可立即授权给名下学生" accentColor="#D4940A" />
-          <KpiCard
-            label="活跃批次 / 临期预警"
-            value={`${licSummary.activeCount} / ${licSummary.expiringCount}`}
-            sub="30 天内到期批次预警"
-            accentColor={licSummary.expiringCount > 0 ? '#D94040' : '#5B6B8A'}
-          />
-        </div>
+    const renderBatchTable = (rows: AdminLicenseBatch[], isExpiredSection = false) => (
+      <div className="ia-table-wrap">
+        <table className="ia-table">
+          <thead>
+            <tr>
+              <th>{t('批次名称')}</th>
+              <th>{t('会员权益')}</th>
+              <th>{t('授权消耗进度')}</th>
+              <th>{t('未授权')}</th>
+              <th>{t('未启用')}</th>
+              <th>{t('单席有效期')}</th>
+              <th>{t('有效期至')}</th>
+              <th>{t('状态')}</th>
+              {canManagePool && <th>{t('操作')}</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((b) => {
+              const pct = computeCompletionPercent(b.used_seats, b.total_seats)
+              const unauthorized = Math.max(0, b.total_seats - b.used_seats - (b.unactivated_count || 0))
+              const effStatus = isExpiredSection ? 'expired' : b.effective_status || b.status
+              return (
+                <tr key={b.id} style={isExpiredSection ? { opacity: 0.78 } : undefined}>
+                  <td>
+                    <div style={{ fontWeight: 700 }}>{b.batch_name}</div>
+                    {b.notes && <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{b.notes}</div>}
+                  </td>
+                  <td>
+                    <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                      {b.membership_tier === 'question-bank-vip' ? t('雅思题库 VIP') : b.membership_tier || t('题库 VIP')}
+                    </span>
+                  </td>
+                  <td style={{ minWidth: 170 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 4 }}>
+                      <span>
+                        {t('已授权')} <strong>{b.used_seats}</strong> / {b.total_seats}
+                      </span>
+                      <span style={{ color: 'var(--text-tertiary)' }}>{pct}%</span>
+                    </div>
+                    <ProgressBar
+                      percent={pct}
+                      tone={isExpiredSection ? 'warning' : pct >= 90 ? 'danger' : pct >= 70 ? 'warning' : 'primary'}
+                    />
+                  </td>
+                  <td style={{ fontWeight: 700, color: unauthorized > 0 && !isExpiredSection ? 'var(--primary)' : 'var(--text-tertiary)' }}>
+                    {unauthorized}
+                  </td>
+                  <td>{b.unactivated_count || 0}</td>
+                  <td>{b.duration_days} {t('天')}</td>
+                  <td>{formatAdminDate(b.expires_at)}</td>
+                  <td>
+                    <StatusBadge
+                      label={
+                        effStatus === 'active'
+                          ? '生效中'
+                          : effStatus === 'exhausted'
+                            ? '已用尽'
+                            : effStatus === 'expired'
+                              ? '已过期'
+                              : '已停用'
+                      }
+                      tone={
+                        effStatus === 'active'
+                          ? 'success'
+                          : effStatus === 'exhausted'
+                            ? 'warning'
+                            : 'neutral'
+                      }
+                    />
+                  </td>
+                  {canManagePool && (
+                    <td>
+                      <div style={{ display: 'flex', gap: 6 }}>
+                        <button type="button" className="ia-btn-link" onClick={() => openEditLic(b)}>
+                          {t('编辑')}
+                        </button>
+                        {!isExpiredSection && (
+                          <button
+                            type="button"
+                            className={`ia-btn-link ${b.status === 'active' ? 'danger' : ''}`}
+                            onClick={() => handleToggleLicStatus(b)}
+                          >
+                            {b.status === 'active' ? t('停用') : t('启用')}
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  )}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    )
 
-        <div className="ia-card">
-          <div className="ia-card-header">
-            <div className="ia-seg-tabs">
-              {(
-                [
-                  { key: 'all', label: '全部账号池' },
-                  { key: 'exclusive', label: '专属账号池' },
-                  { key: 'shared', label: '共享账号池' },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.key}
-                  type="button"
-                  className={`ia-seg-tab ${poolTypeTab === tab.key ? 'active' : ''}`}
-                  onClick={() => setPoolTypeTab(tab.key)}
-                >
-                  {tab.label}
-                </button>
-              ))}
+    return (
+      <div data-testid="license-pool-module" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        {/* Split Dual KPI Banner: 共享账号 (Blue) | 独占账号 (Green) */}
+        <div className="ia-pool-split-banner" data-testid="license-pool-split-banner">
+          <div className="ia-pool-banner-card shared">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span style={{ fontSize: 15, fontWeight: 700, color: '#1D4ED8' }}>🌐 {t('共享账号')}</span>
+              <span style={{ fontSize: 12, color: '#3B6FD8', fontWeight: 600 }}>
+                {t(`活跃批次 ${poolSummary.shared.active_batches} 个`)}
+              </span>
             </div>
-            <button type="button" className="ia-btn ia-btn-primary" onClick={openCreateLic}>
-              + 新增账号池批次
-            </button>
+            <div style={{ fontSize: 30, fontWeight: 800, color: '#1E3A8A', lineHeight: 1.1 }}>
+              {poolSummary.shared.total}
+              <span style={{ fontSize: 13, fontWeight: 500, color: '#4B6FA8', marginLeft: 6 }}>{t('总席位')}</span>
+            </div>
+            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#334E7B', marginTop: 2 }}>
+              <span>
+                {t('已授权')} <strong style={{ color: '#1D4ED8' }}>{poolSummary.shared.authorized}</strong>
+              </span>
+              <span>
+                {t('未授权')} <strong style={{ color: '#1A9D6D' }}>{poolSummary.shared.unauthorized}</strong>
+              </span>
+              <span>
+                {t('未启用')} <strong style={{ color: '#6E7A90' }}>{poolSummary.shared.unactivated}</strong>
+              </span>
+            </div>
           </div>
 
-          {loading ? (
-            <LoadingBlock label="加载账号池批次..." />
-          ) : licenseBatches.length === 0 ? (
-            <EmptyState
-              title="暂无账号池批次"
-              description="创建专属或共享授权批次后，教师可直接在「我的学生」中为学员一键开通 VIP 学习权限"
-              action={
-                <button type="button" className="ia-btn ia-btn-primary" onClick={openCreateLic}>
-                  + 新增账号池批次
-                </button>
-              }
-            />
-          ) : (
-            <div className="ia-table-wrap">
-              <table className="ia-table">
-                <thead>
-                  <tr>
-                    <th>批次名称</th>
-                    <th>池类型</th>
-                    <th>额度消耗进度</th>
-                    <th>单席有效期</th>
-                    <th>激活截止日</th>
-                    <th>状态</th>
-                    <th>操作</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {licenseBatches.map((b) => {
-                    const pct = computeCompletionPercent(b.used_seats, b.total_seats)
-                    const remaining = Math.max(0, b.total_seats - b.used_seats)
-                    return (
-                      <tr key={b.id}>
-                        <td>
-                          <div style={{ fontWeight: 700 }}>{b.batch_name}</div>
-                          {b.notes && <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{b.notes}</div>}
-                        </td>
-                        <td>
-                          <StatusBadge
-                            label={b.pool_type === 'shared' ? '共享池' : '专属池'}
-                            tone={b.pool_type === 'shared' ? 'warning' : 'primary'}
-                          />
-                        </td>
-                        <td style={{ minWidth: 180 }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 4 }}>
-                            <span>
-                              已用 {b.used_seats} / 总计 {b.total_seats}
-                            </span>
-                            <span style={{ color: 'var(--text-secondary)' }}>剩 {remaining}</span>
-                          </div>
-                          <ProgressBar percent={pct} tone={pct >= 90 ? 'danger' : pct >= 70 ? 'warning' : 'primary'} />
-                        </td>
-                        <td>{b.duration_days} 天</td>
-                        <td>{formatAdminDate(b.expires_at)}</td>
-                        <td>
-                          <StatusBadge
-                            label={
-                              b.status === 'active'
-                                ? '生效中'
-                                : b.status === 'exhausted'
-                                  ? '已用尽'
-                                  : b.status === 'expired'
-                                    ? '已过期'
-                                    : '已停用'
-                            }
-                            tone={
-                              b.status === 'active'
-                                ? 'success'
-                                : b.status === 'exhausted'
-                                  ? 'warning'
-                                  : 'neutral'
-                            }
-                          />
-                        </td>
-                        <td>
-                          <div style={{ display: 'flex', gap: 6 }}>
-                            <button type="button" className="ia-btn-link" onClick={() => openEditLic(b)}>
-                              编辑
-                            </button>
-                            <button
-                              type="button"
-                              className={`ia-btn-link ${b.status === 'active' ? 'danger' : ''}`}
-                              onClick={() => handleToggleLicStatus(b)}
-                            >
-                              {b.status === 'active' ? '停用' : '启用'}
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
+          <div className="ia-pool-banner-card exclusive">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span style={{ fontSize: 15, fontWeight: 700, color: '#117A53' }}>🔒 {t('独占账号')}</span>
+              <span style={{ fontSize: 12, color: '#1A9D6D', fontWeight: 600 }}>
+                {t(`活跃批次 ${poolSummary.exclusive.active_batches} 个`)}
+              </span>
             </div>
-          )}
+            <div style={{ fontSize: 30, fontWeight: 800, color: '#0F5C3F', lineHeight: 1.1 }}>
+              {poolSummary.exclusive.total}
+              <span style={{ fontSize: 13, fontWeight: 500, color: '#3C7F65', marginLeft: 6 }}>{t('总席位')}</span>
+            </div>
+            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontSize: 13, color: '#2B614C', marginTop: 2 }}>
+              <span>
+                {t('已授权')} <strong style={{ color: '#117A53' }}>{poolSummary.exclusive.authorized}</strong>
+              </span>
+              <span>
+                {t('未授权')} <strong style={{ color: '#1A9D6D' }}>{poolSummary.exclusive.unauthorized}</strong>
+              </span>
+            </div>
+          </div>
         </div>
+
+        {loading ? (
+          <div className="ia-card">
+            <LoadingBlock label="加载账号池批次..." />
+          </div>
+        ) : (
+          <>
+            {/* Section 1: 🌐 共享账号 */}
+            <div className="ia-card" data-testid="license-section-shared">
+              <div className="ia-card-header">
+                <div>
+                  <div className="ia-card-title">🌐 {t('共享账号')}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 2 }}>
+                    {t('机构全体教师可共同使用的授权账号池批次')}
+                  </div>
+                </div>
+                {canManagePool && (
+                  <button type="button" className="ia-btn ia-btn-primary ia-btn-sm" onClick={() => openCreateLic('shared')}>
+                    ＋ {t('新增账号池批次')}
+                  </button>
+                )}
+              </div>
+
+              <div className="ia-card-body" style={{ paddingTop: 12 }}>
+                {partitionedPool.sharedActive.length === 0 ? (
+                  <EmptyState
+                    title="暂无生效中的共享账号批次"
+                    description={canManagePool ? '点击右上角新增共享账号池批次' : '请联系机构管理员分配共享账号额度'}
+                  />
+                ) : (
+                  renderBatchTable(partitionedPool.sharedActive, false)
+                )}
+
+                {partitionedPool.sharedExpired.length > 0 && (
+                  <div className="ia-dashed-accordion" data-testid="shared-expired-accordion">
+                    <button
+                      type="button"
+                      className="ia-dashed-accordion-trigger"
+                      onClick={() => setSharedExpiredOpen((v) => !v)}
+                    >
+                      <span>
+                        {sharedExpiredOpen ? '▲' : '▼'} {t(`已过期批次（${partitionedPool.sharedExpired.length} 个）`)}
+                      </span>
+                      <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--text-tertiary)' }}>
+                        {sharedExpiredOpen ? t('点击收起') : t('点击展开历史过期记录')}
+                      </span>
+                    </button>
+                    {sharedExpiredOpen && (
+                      <div style={{ borderTop: '1px dashed var(--border)', background: '#fff' }}>
+                        {renderBatchTable(partitionedPool.sharedExpired, true)}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Section 2: 🔒 独占账号 */}
+            <div className="ia-card" data-testid="license-section-exclusive">
+              <div className="ia-card-header">
+                <div>
+                  <div className="ia-card-title">🔒 {t('独占账号')}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 2 }}>
+                    {t('仅限指定教师或专项班型独享的账号批次')}
+                  </div>
+                </div>
+                {canManagePool && (
+                  <button type="button" className="ia-btn ia-btn-default ia-btn-sm" onClick={() => openCreateLic('exclusive')}>
+                    ＋ {t('新增独占批次')}
+                  </button>
+                )}
+              </div>
+
+              <div className="ia-card-body" style={{ paddingTop: 12 }}>
+                {partitionedPool.exclusiveActive.length === 0 ? (
+                  <EmptyState
+                    title="暂无独占账号批次"
+                    description="当前机构尚未配置独占账号池批次，可直接使用上方共享账号池为学生授权"
+                  />
+                ) : (
+                  renderBatchTable(partitionedPool.exclusiveActive, false)
+                )}
+
+                {partitionedPool.exclusiveExpired.length > 0 && (
+                  <div className="ia-dashed-accordion">
+                    <button
+                      type="button"
+                      className="ia-dashed-accordion-trigger"
+                      onClick={() => setExclusiveExpiredOpen((v) => !v)}
+                    >
+                      <span>
+                        {exclusiveExpiredOpen ? '▲' : '▼'} {t(`已过期批次（${partitionedPool.exclusiveExpired.length} 个）`)}
+                      </span>
+                      <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--text-tertiary)' }}>
+                        {exclusiveExpiredOpen ? t('点击收起') : t('点击展开历史过期记录')}
+                      </span>
+                    </button>
+                    {exclusiveExpiredOpen && (
+                      <div style={{ borderTop: '1px dashed var(--border)', background: '#fff' }}>
+                        {renderBatchTable(partitionedPool.exclusiveExpired, true)}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </>
+        )}
 
         <AdminModal
           open={licModalOpen}
@@ -658,39 +821,39 @@ export function CampusAndQuotaModule({
           footer={
             <>
               <button type="button" className="ia-btn ia-btn-default" onClick={() => setLicModalOpen(false)}>
-                取消
+                {t('取消')}
               </button>
               <button type="submit" form="lic-batch-form" className="ia-btn ia-btn-primary" disabled={saving}>
-                {saving ? '保存中...' : '保存批次'}
+                {saving ? t('保存中...') : t('保存批次')}
               </button>
             </>
           }
         >
           <form id="lic-batch-form" onSubmit={handleSaveLic}>
             <div className="ia-form-group">
-              <label className="ia-form-label">批次名称 *</label>
+              <label className="ia-form-label">{t('批次名称')} *</label>
               <input
                 className="ia-input"
                 required
                 value={licName}
                 onChange={(e) => setLicName(e.target.value)}
-                placeholder="例如：2026 秋季专属授权 100 席"
+                placeholder={t('例如：2026 秋季共享账号池 100 席')}
               />
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               <div className="ia-form-group">
-                <label className="ia-form-label">账号池类型</label>
+                <label className="ia-form-label">{t('账号池类型')}</label>
                 <select
                   className="ia-select"
-                  value={licPoolType}
-                  onChange={(e) => setLicPoolType(e.target.value as 'exclusive' | 'shared')}
+                  value={licPoolCategory}
+                  onChange={(e) => setLicPoolCategory(e.target.value as 'shared' | 'exclusive')}
                 >
-                  <option value="exclusive">专属账号池 (Exclusive)</option>
-                  <option value="shared">共享账号池 (Shared)</option>
+                  <option value="shared">{t('共享账号 (Shared)')}</option>
+                  <option value="exclusive">{t('独占账号 (Exclusive)')}</option>
                 </select>
               </div>
               <div className="ia-form-group">
-                <label className="ia-form-label">席位总数 *</label>
+                <label className="ia-form-label">{t('席位总数')} *</label>
                 <input
                   className="ia-input"
                   type="number"
@@ -701,9 +864,19 @@ export function CampusAndQuotaModule({
                 />
               </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
               <div className="ia-form-group">
-                <label className="ia-form-label">单席授权天数</label>
+                <label className="ia-form-label">{t('未启用席位')}</label>
+                <input
+                  className="ia-input"
+                  type="number"
+                  min={0}
+                  value={licUnactivated}
+                  onChange={(e) => setLicUnactivated(e.target.value)}
+                />
+              </div>
+              <div className="ia-form-group">
+                <label className="ia-form-label">{t('单席授权天数')}</label>
                 <input
                   className="ia-input"
                   type="number"
@@ -713,7 +886,7 @@ export function CampusAndQuotaModule({
                 />
               </div>
               <div className="ia-form-group">
-                <label className="ia-form-label">批次激活截止日</label>
+                <label className="ia-form-label">{t('批次有效期至')}</label>
                 <input
                   className="ia-input"
                   type="date"
@@ -724,9 +897,9 @@ export function CampusAndQuotaModule({
             </div>
             {propInstitutions.length > 0 && !editingLic && (
               <div className="ia-form-group">
-                <label className="ia-form-label">所属机构</label>
+                <label className="ia-form-label">{t('所属机构')}</label>
                 <select className="ia-select" value={licInstId} onChange={(e) => setLicInstId(e.target.value)}>
-                  <option value="">当前选中机构</option>
+                  <option value="">{t('当前选中机构')}</option>
                   {propInstitutions.map((inst) => (
                     <option key={inst.id} value={String(inst.id)}>
                       {inst.name}
@@ -736,7 +909,7 @@ export function CampusAndQuotaModule({
               </div>
             )}
             <div className="ia-form-group" style={{ marginBottom: 0 }}>
-              <label className="ia-form-label">备注</label>
+              <label className="ia-form-label">{t('备注')}</label>
               <textarea className="ia-textarea" rows={2} value={licNotes} onChange={(e) => setLicNotes(e.target.value)} />
             </div>
           </form>
@@ -749,7 +922,7 @@ export function CampusAndQuotaModule({
   return (
     <div data-testid="mock-quota-module">
       <div className="ia-kpi-grid">
-        <KpiCard label="总模考次数额度" value={mqSummary.total} sub="全机构采购 / 分配次数总和" accentColor="#2D5CEC" />
+        <KpiCard label="总模考次数额度" value={mqSummary.total} sub="全机构采购 / 分配次数总和" accentColor="#2B66FF" />
         <KpiCard
           label="已消耗模考次数"
           value={mqSummary.used}
@@ -769,7 +942,7 @@ export function CampusAndQuotaModule({
         <div className="ia-warning-banner">
           <span>⚠️</span>
           <span>
-            当前有 <strong>{mqSummary.expiringCount}</strong> 个模考次数批次将在 30 天内到期，请合理安排班级模考消化额度。
+            {t(`当前有 ${mqSummary.expiringCount} 个模考次数批次将在 30 天内到期，请合理安排班级模考消化额度。`)}
           </span>
         </div>
       )}
@@ -777,13 +950,13 @@ export function CampusAndQuotaModule({
       <div className="ia-card">
         <div className="ia-card-header">
           <div>
-            <div className="ia-card-title">模考次数批次明细</div>
+            <div className="ia-card-title">{t('模考次数批次明细')}</div>
             <div style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 2 }}>
-              支持新增、调整额度上限与有效期，实时追踪全校模考消耗情况
+              {t('支持新增、调整额度上限与有效期，实时追踪全校模考消耗情况')}
             </div>
           </div>
           <button type="button" className="ia-btn ia-btn-primary" onClick={openCreateMq}>
-            + 新增模考次数批次
+            ＋ {t('新增模考次数批次')}
           </button>
         </div>
 
@@ -795,7 +968,7 @@ export function CampusAndQuotaModule({
             description="点击「新增模考次数批次」为机构配置学校模考可用次数"
             action={
               <button type="button" className="ia-btn ia-btn-primary" onClick={openCreateMq}>
-                + 新增模考次数批次
+                ＋ {t('新增模考次数批次')}
               </button>
             }
           />
@@ -804,13 +977,13 @@ export function CampusAndQuotaModule({
             <table className="ia-table">
               <thead>
                 <tr>
-                  <th>批次名称</th>
-                  <th>消耗进度</th>
-                  <th>剩余次数</th>
-                  <th>有效期至</th>
-                  <th>状态</th>
-                  <th>创建时间</th>
-                  <th>操作</th>
+                  <th>{t('批次名称')}</th>
+                  <th>{t('消耗进度')}</th>
+                  <th>{t('剩余次数')}</th>
+                  <th>{t('有效期至')}</th>
+                  <th>{t('状态')}</th>
+                  <th>{t('创建时间')}</th>
+                  <th>{t('操作')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -860,14 +1033,14 @@ export function CampusAndQuotaModule({
                       <td>
                         <div style={{ display: 'flex', gap: 6 }}>
                           <button type="button" className="ia-btn-link" onClick={() => openEditMq(b)}>
-                            编辑
+                            {t('编辑')}
                           </button>
                           <button
                             type="button"
                             className={`ia-btn-link ${b.status === 'active' ? 'danger' : ''}`}
                             onClick={() => handleToggleMqStatus(b)}
                           >
-                            {b.status === 'active' ? '停用' : '启用'}
+                            {b.status === 'active' ? t('停用') : t('启用')}
                           </button>
                         </div>
                       </td>
@@ -887,28 +1060,28 @@ export function CampusAndQuotaModule({
         footer={
           <>
             <button type="button" className="ia-btn ia-btn-default" onClick={() => setMqModalOpen(false)}>
-              取消
+              {t('取消')}
             </button>
             <button type="submit" form="mq-batch-form" className="ia-btn ia-btn-primary" disabled={saving}>
-              {saving ? '保存中...' : '保存批次'}
+              {saving ? t('保存中...') : t('保存批次')}
             </button>
           </>
         }
       >
         <form id="mq-batch-form" onSubmit={handleSaveMq}>
           <div className="ia-form-group">
-            <label className="ia-form-label">批次名称 *</label>
+            <label className="ia-form-label">{t('批次名称')} *</label>
             <input
               className="ia-input"
               required
               value={mqName}
               onChange={(e) => setMqName(e.target.value)}
-              placeholder="例如：2026 Q4 全真模考 200 人次包"
+              placeholder={t('例如：2026 Q4 全真模考 200 人次包')}
             />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div className="ia-form-group">
-              <label className="ia-form-label">模考总次数 *</label>
+              <label className="ia-form-label">{t('模考总次数')} *</label>
               <input
                 className="ia-input"
                 type="number"
@@ -919,7 +1092,7 @@ export function CampusAndQuotaModule({
               />
             </div>
             <div className="ia-form-group">
-              <label className="ia-form-label">有效截止日</label>
+              <label className="ia-form-label">{t('有效截止日')}</label>
               <input
                 className="ia-input"
                 type="date"
@@ -930,9 +1103,9 @@ export function CampusAndQuotaModule({
           </div>
           {propInstitutions.length > 0 && !editingMq && (
             <div className="ia-form-group">
-              <label className="ia-form-label">所属机构</label>
+              <label className="ia-form-label">{t('所属机构')}</label>
               <select className="ia-select" value={mqInstId} onChange={(e) => setMqInstId(e.target.value)}>
-                <option value="">当前选中机构</option>
+                <option value="">{t('当前选中机构')}</option>
                 {propInstitutions.map((inst) => (
                   <option key={inst.id} value={String(inst.id)}>
                     {inst.name}
@@ -942,7 +1115,7 @@ export function CampusAndQuotaModule({
             </div>
           )}
           <div className="ia-form-group" style={{ marginBottom: 0 }}>
-            <label className="ia-form-label">备注说明</label>
+            <label className="ia-form-label">{t('备注说明')}</label>
             <textarea className="ia-textarea" rows={2} value={mqNotes} onChange={(e) => setMqNotes(e.target.value)} />
           </div>
         </form>

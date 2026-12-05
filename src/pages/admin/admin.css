@@ -6,12 +6,12 @@
 
 .inst-admin-layout,
 .inst-admin-gate {
-  --primary: #2D5CEC;
-  --primary-hover: #4A7AFF;
-  --primary-active: #1A3FA8;
+  --primary: #2B66FF;
+  --primary-hover: #477BFF;
+  --primary-active: #1D4ED8;
   --primary-bg: #EEF3FF;
-  --primary-light: #D6E4FF;
-  --primary-ring: rgba(45, 92, 236, 0.16);
+  --primary-light: #DCE7FF;
+  --primary-ring: rgba(43, 102, 255, 0.16);
   --primary-subtle: #F5F8FF;
 
   --success: #1A9D6D;
@@ -32,16 +32,16 @@
   --border: #D8DEE8;
   --border-light: #E8EDF4;
   --border-lighter: #F0F3F8;
-  --bg-layout: #F5F7FA;
+  --bg-layout: #F4F6FA;
   --bg-container: #FFFFFF;
   --bg-hover: #F8F9FC;
-  --bg-sidebar: #F5F8FF;
-  --bg-sidebar-hover: #E8EEFC;
+  --bg-sidebar: #FFFFFF;
+  --bg-sidebar-hover: #F3F6FD;
 
   --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-lg: 11px;
+  --radius-xl: 14px;
   --radius-full: 999px;
 
   --shadow-xs: 0 1px 2px rgba(26, 29, 41, 0.04);
@@ -982,5 +982,467 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at top left, #EEF3FF 0%, #F5F7FA 55%, #E8EEFC 100%);
+  background: radial-gradient(circle at top left, #EEF3FF 0%, #F4F6FA 55%, #E8EEFC 100%);
+}
+
+/* ========== ieltspartner.com Parity Primitives ========== */
+.inst-admin-layout .ia-sidebar-divider {
+  height: 1px;
+  background: var(--border-lighter);
+  margin: 10px 16px;
+}
+
+.inst-admin-layout .ia-role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.inst-admin-layout .ia-page-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Underline Tabs (练习记录 | 模考记录, 雅思题库作业 | 雅思语料库作业, 三科组卷 | 单科组卷) */
+.inst-admin-layout .ia-underline-tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-light);
+  padding: 0 20px;
+  background: var(--bg-container);
+}
+
+.inst-admin-layout .ia-underline-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 13px 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.16s;
+}
+
+.inst-admin-layout .ia-underline-tab:hover {
+  color: var(--primary);
+}
+
+.inst-admin-layout .ia-underline-tab.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.inst-admin-layout .ia-underline-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+/* Pill Tabs (听力 / 阅读 / 写作 / 口语, 全部 / 做题 / 精听 / 口语) */
+.inst-admin-layout .ia-pill-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inst-admin-layout .ia-pill-tab {
+  border: 1px solid var(--border-light);
+  background: #fff;
+  color: var(--text-secondary);
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.16s;
+}
+
+.inst-admin-layout .ia-pill-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.inst-admin-layout .ia-pill-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* iOS Toggle Switch */
+.inst-admin-layout .ia-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.inst-admin-layout .ia-switch {
+  position: relative;
+  width: 38px;
+  height: 21px;
+  border-radius: 999px;
+  border: none;
+  background: #CBD3E1;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.inst-admin-layout .ia-switch.checked {
+  background: var(--primary);
+}
+
+.inst-admin-layout .ia-switch.checked.green {
+  background: var(--success);
+}
+
+.inst-admin-layout .ia-switch:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.inst-admin-layout .ia-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.inst-admin-layout .ia-switch.checked .ia-switch-knob {
+  transform: translateX(17px);
+}
+
+/* Boxed Pagination (共 N 条 ‹ 1 2 › 10/20/50条/页) */
+.inst-admin-layout .ia-boxed-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-lighter);
+  font-size: 13px;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.inst-admin-layout .ia-page-btn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.inst-admin-layout .ia-page-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.inst-admin-layout .ia-page-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.inst-admin-layout .ia-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Homework 2-Column Card Grid */
+.inst-admin-layout .ia-hw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .inst-admin-layout .ia-hw-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inst-admin-layout .ia-hw-card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.18s, box-shadow 0.18s;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inst-admin-layout .ia-hw-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-sm);
+}
+
+/* License Pool Split Dual Banner */
+.inst-admin-layout .ia-pool-split-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  .inst-admin-layout .ia-pool-split-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inst-admin-layout .ia-pool-banner-card {
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inst-admin-layout .ia-pool-banner-card.shared {
+  background: linear-gradient(135deg, #EEF4FF 0%, #F7FAFF 100%);
+  border-color: #D0E0FF;
+}
+
+.inst-admin-layout .ia-pool-banner-card.exclusive {
+  background: linear-gradient(135deg, #EAF9F2 0%, #F5FCF8 100%);
+  border-color: #C4EDD9;
+}
+
+/* Collapsible Dashed Accordion (▼ 已过期批次) */
+.inst-admin-layout .ia-dashed-accordion {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  background: #FAFBFD;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.inst-admin-layout .ia-dashed-accordion-trigger {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.inst-admin-layout .ia-dashed-accordion-trigger:hover {
+  color: var(--primary);
+}
+
+/* Wizard Stepper & Selectable Choice Cards */
+.inst-admin-layout .ia-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-lighter);
+}
+
+.inst-admin-layout .ia-step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.inst-admin-layout .ia-step-item.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.inst-admin-layout .ia-step-item.done {
+  color: var(--success);
+}
+
+.inst-admin-layout .ia-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-layout);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.inst-admin-layout .ia-step-item.active .ia-step-num {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.inst-admin-layout .ia-step-item.done .ia-step-num {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.inst-admin-layout .ia-choice-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.inst-admin-layout .ia-choice-card {
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.inst-admin-layout .ia-choice-card:hover {
+  border-color: var(--primary);
+}
+
+.inst-admin-layout .ia-choice-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+/* Removable Chip */
+.inst-admin-layout .ia-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.inst-admin-layout .ia-chip-remove {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.inst-admin-layout .ia-chip-remove:hover {
+  color: var(--danger);
+}
+
+/* Inline Speaking Audio Player */
+.inst-admin-layout .ia-audio-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  background: #F4F7FE;
+  border: 1px solid #DCE7FF;
+  min-width: 250px;
+}
+
+.inst-admin-layout .ia-audio-play-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.inst-admin-layout .ia-audio-speed-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-secondary);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Compact Filter Grid */
+.inst-admin-layout .ia-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inst-admin-layout .ia-filter-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.inst-admin-layout .ia-filter-item .ia-select,
+.inst-admin-layout .ia-filter-item .ia-input {
+  height: 32px;
+  font-size: 12px;
+  padding: 4px 10px;
 }

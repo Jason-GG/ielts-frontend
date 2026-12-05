@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { adminApi } from '../../../api/adminClient'
 import type { AdminPaper, AdminPaperSectionOption } from '../../../types/admin'
+import { useAdminLocale } from '../adminI18n'
 import { formatAdminDate, getSubjectLabelZh } from '../adminUtils'
 import {
   AdminModal,
+  BoxedPagination,
   ConfirmModal,
   EmptyState,
-  KpiCard,
+  IosSwitch,
   LoadingBlock,
   StatusBadge,
+  UnderlineTabs,
   type ToastState,
 } from '../components/AdminUI'
 
@@ -19,17 +22,27 @@ interface PaperModuleProps {
 }
 
 export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModuleProps) {
+  const { t } = useAdminLocale()
+
+  const [modeTab, setModeTab] = useState<'three_subjects' | 'single'>('three_subjects')
   const [papers, setPapers] = useState<AdminPaper[]>([])
+  const [total, setTotal] = useState(0)
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
   const [sectionsPool, setSectionsPool] = useState<AdminPaperSectionOption[]>([])
   const [loading, setLoading] = useState(true)
+
+  const [statusFilter, setStatusFilter] = useState('all')
   const [keyword, setKeyword] = useState('')
-  const [examTypeFilter, setExamTypeFilter] = useState('all')
+  const [appliedKeyword, setAppliedKeyword] = useState('')
 
   // Builder Modal
   const [builderOpen, setBuilderOpen] = useState(false)
   const [editingPaper, setEditingPaper] = useState<AdminPaper | null>(null)
   const [paperTitle, setPaperTitle] = useState('')
+  const [paperTestName, setPaperTestName] = useState('Test 1')
   const [paperDesc, setPaperDesc] = useState('')
+  const [paperMode, setPaperMode] = useState<'three_subjects' | 'single'>('three_subjects')
   const [paperExamType, setPaperExamType] = useState<'Academic' | 'General'>('Academic')
   const [pickedSectionIds, setPickedSectionIds] = useState<number[]>([])
   const [sectionSubjectTab, setSectionSubjectTab] = useState<'listening' | 'reading' | 'writing'>('listening')
@@ -44,17 +57,21 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
     setLoading(true)
     try {
       const res = await adminApi.listPapers({
-        q: keyword.trim() || undefined,
-        exam_type: examTypeFilter !== 'all' ? examTypeFilter : undefined,
+        paper_mode: modeTab,
+        status: statusFilter !== 'all' ? statusFilter : undefined,
+        q: appliedKeyword.trim() || undefined,
+        page,
+        page_size: pageSize,
         institution_id: institutionId,
       })
       setPapers(res.items)
+      setTotal(res.total)
     } catch (err) {
       onToast({ type: 'error', message: err instanceof Error ? err.message : '加载套题列表失败' })
     } finally {
       setLoading(false)
     }
-  }, [institutionId, keyword, examTypeFilter, onToast])
+  }, [institutionId, modeTab, statusFilter, appliedKeyword, page, pageSize, onToast])
 
   useEffect(() => {
     loadPapers()
@@ -73,7 +90,9 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
   function openCreate() {
     setEditingPaper(null)
     setPaperTitle('')
+    setPaperTestName('Test 1')
     setPaperDesc('')
+    setPaperMode(modeTab)
     setPaperExamType('Academic')
     setPickedSectionIds([])
     setSectionSubjectTab('listening')
@@ -85,12 +104,21 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
   function openEdit(paper: AdminPaper) {
     setEditingPaper(paper)
     setPaperTitle(paper.title)
+    setPaperTestName(paper.test_name || 'Test 1')
     setPaperDesc(paper.description || '')
+    setPaperMode(paper.paper_mode === 'three_subjects' ? 'three_subjects' : 'single')
     setPaperExamType(paper.exam_type === 'General' ? 'General' : 'Academic')
     setPickedSectionIds(paper.section_ids)
     setSectionSearch('')
     setBuilderOpen(true)
     loadSections()
+  }
+
+  function handleResetFilters() {
+    setStatusFilter('all')
+    setKeyword('')
+    setAppliedKeyword('')
+    setPage(1)
   }
 
   const filteredSections = useMemo(() => {
@@ -125,11 +153,13 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
     setSaving(true)
     try {
       const subjects = Array.from(new Set(pickedSectionDetails.map((s) => s.subject)))
-      const inferredSubject = subjects.length === 1 ? subjects[0] : 'mixed'
+      const inferredSubject = paperMode === 'three_subjects' ? 'mixed' : subjects[0] || 'listening'
       if (editingPaper) {
         await adminApi.updatePaper(editingPaper.id, {
           title: paperTitle.trim(),
+          test_name: paperTestName.trim() || 'Test 1',
           description: paperDesc.trim(),
+          paper_mode: paperMode,
           exam_type: paperExamType,
           section_ids: pickedSectionIds,
         })
@@ -137,7 +167,9 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
       } else {
         await adminApi.createPaper({
           title: paperTitle.trim(),
+          test_name: paperTestName.trim() || 'Test 1',
           description: paperDesc.trim(),
+          paper_mode: paperMode,
           exam_type: paperExamType,
           subject: inferredSubject,
           section_ids: pickedSectionIds,
@@ -156,14 +188,15 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
   }
 
   async function handleToggleEnabled(paper: AdminPaper) {
+    const nextEnabled = !paper.is_enabled
     try {
       await adminApi.updatePaper(paper.id, {
-        is_enabled: !paper.is_enabled,
-        status: !paper.is_enabled ? 'active' : 'disabled',
+        is_enabled: nextEnabled,
+        status: nextEnabled ? 'published' : 'disabled',
       })
       onToast({
         type: 'success',
-        message: !paper.is_enabled ? `已启用套题「${paper.title}」` : `已停用套题「${paper.title}」`,
+        message: nextEnabled ? `已启用套题「${paper.title}」` : `已停用套题「${paper.title}」`,
       })
       await loadPapers()
     } catch (err) {
@@ -187,164 +220,223 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
     }
   }
 
+  const createBtnLabel = modeTab === 'three_subjects' ? '+ 创建三科套题' : '+ 创建单科套题'
+
   return (
     <div data-testid="paper-module">
-      <div className="ia-kpi-grid" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
-        <KpiCard label="自定义套题数" value={papers.length} sub="可直接用于作业与学校模考" accentColor="#2D5CEC" />
-        <KpiCard
-          label="已启用套题"
-          value={papers.filter((p) => p.is_enabled).length}
-          sub="启用后可供模考与班级调用"
-          accentColor="#1A9D6D"
-        />
-        <KpiCard
-          label="累计题目数"
-          value={papers.reduce((sum, p) => sum + p.total_questions, 0)}
-          sub="来自剑雅 C1–C21 & 九分真实 Section"
-          accentColor="#D4940A"
-        />
-      </div>
-
       <div className="ia-card">
-        <div className="ia-card-header">
-          <div className="ia-filters">
-            <input
-              className="ia-input"
-              placeholder="搜索套题名称 / 描述"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              style={{ width: 230 }}
-            />
-            <select
-              className="ia-select"
-              value={examTypeFilter}
-              onChange={(e) => setExamTypeFilter(e.target.value)}
-              aria-label="按考试类型筛选套题"
+        {/* Top Underline Tabs: 三科组卷 | 单科组卷 */}
+        <UnderlineTabs
+          tabs={[
+            { key: 'three_subjects', label: '三科组卷' },
+            { key: 'single', label: '单科组卷' },
+          ]}
+          active={modeTab}
+          onChange={(next) => {
+            setModeTab(next)
+            setPage(1)
+          }}
+          rightSlot={
+            <button type="button" className="ia-btn ia-btn-primary ia-btn-sm" onClick={openCreate}>
+              {t(createBtnLabel)}
+            </button>
+          }
+        />
+
+        {/* Filter Bar matching ieltspartner.com */}
+        <div className="ia-card-header" style={{ flexWrap: 'wrap', gap: 12 }}>
+          <div className="ia-filter-row">
+            <div className="ia-filter-item">
+              <span>{t('状态')}</span>
+              <select
+                className="ia-select"
+                aria-label="按套题启用状态筛选"
+                value={statusFilter}
+                onChange={(e) => {
+                  setStatusFilter(e.target.value)
+                  setPage(1)
+                }}
+              >
+                <option value="all">{t('全部')}</option>
+                <option value="has_enabled">{t('含启用 Test')}</option>
+                <option value="no_enabled">{t('无启用 Test')}</option>
+              </select>
+            </div>
+            <div className="ia-filter-item">
+              <input
+                className="ia-input"
+                style={{ width: 230 }}
+                placeholder={t('搜索套题名称')}
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    setAppliedKeyword(keyword)
+                    setPage(1)
+                  }
+                }}
+              />
+            </div>
+            <button
+              type="button"
+              className="ia-btn ia-btn-primary ia-btn-sm"
+              onClick={() => {
+                setAppliedKeyword(keyword)
+                setPage(1)
+              }}
             >
-              <option value="all">全部类型 (A/G)</option>
-              <option value="Academic">Academic (A类)</option>
-              <option value="General">General (G类)</option>
-            </select>
+              {t('搜索')}
+            </button>
+            <button type="button" className="ia-btn ia-btn-default ia-btn-sm" onClick={handleResetFilters}>
+              {t('重置')}
+            </button>
           </div>
-          <button type="button" className="ia-btn ia-btn-primary" onClick={openCreate}>
-            + 新建组卷
-          </button>
         </div>
 
         {loading ? (
           <LoadingBlock label="加载自定义套题..." />
         ) : papers.length === 0 ? (
           <EmptyState
-            title="暂无自定义套题"
-            description="点击「新建组卷」，从真实剑雅听/读/写题库中自由挑选 Section 组装专属模考试卷"
+            title="📝 还没有创建任何套题"
+            description="自由挑选剑雅或机经听/读/写 Section 组装机构专属套题，可用于布置作业与学校模考"
             action={
               <button type="button" className="ia-btn ia-btn-primary" onClick={openCreate}>
-                + 新建第一套试卷
+                {modeTab === 'three_subjects' ? t('创建第一份三科套题') : t('创建第一份单科套题')}
               </button>
             }
           />
         ) : (
-          <div className="ia-table-wrap">
-            <table className="ia-table">
-              <thead>
-                <tr>
-                  <th>套题名称</th>
-                  <th>类型 / 科目</th>
-                  <th>包含 Section</th>
-                  <th>总题数</th>
-                  <th>创建人</th>
-                  <th>状态</th>
-                  <th>创建时间</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                {papers.map((paper) => (
-                  <tr key={paper.id}>
-                    <td>
-                      <div style={{ fontWeight: 700 }}>{paper.title}</div>
-                      {paper.description && (
-                        <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{paper.description}</div>
-                      )}
-                    </td>
-                    <td>
-                      <div style={{ display: 'flex', gap: 6 }}>
-                        <StatusBadge label={paper.exam_type === 'General' ? 'G 类' : 'A 类'} tone="primary" />
-                        <StatusBadge label={getSubjectLabelZh(paper.subject)} tone="neutral" />
-                      </div>
-                    </td>
-                    <td>{paper.section_ids.length} 个 Section</td>
-                    <td style={{ fontWeight: 600 }}>{paper.total_questions} 题</td>
-                    <td>{paper.creator_name || '系统教师'}</td>
-                    <td>
-                      <StatusBadge
-                        label={paper.is_enabled ? '已启用' : '已停用'}
-                        tone={paper.is_enabled ? 'success' : 'neutral'}
-                      />
-                    </td>
-                    <td>{formatAdminDate(paper.created_at)}</td>
-                    <td>
-                      <div style={{ display: 'flex', gap: 6 }}>
-                        <button type="button" className="ia-btn-link" onClick={() => setPreviewPaper(paper)}>
-                          预览
-                        </button>
-                        <button type="button" className="ia-btn-link" onClick={() => openEdit(paper)}>
-                          编辑
-                        </button>
-                        <button type="button" className="ia-btn-link" onClick={() => handleToggleEnabled(paper)}>
-                          {paper.is_enabled ? '停用' : '启用'}
-                        </button>
-                        <button
-                          type="button"
-                          className="ia-btn-link danger"
-                          onClick={() => setDeleteTarget(paper)}
-                        >
-                          删除
-                        </button>
-                      </div>
-                    </td>
+          <>
+            <div className="ia-table-wrap">
+              <table className="ia-table">
+                <thead>
+                  <tr>
+                    <th>{t('套题名称')}</th>
+                    <th>{t('Test名称')}</th>
+                    <th>{t('编辑时间')}</th>
+                    <th>{t('状态')}</th>
+                    <th>{t('操作')}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {papers.map((paper) => (
+                    <tr key={paper.id}>
+                      <td>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                          <span style={{ fontWeight: 700 }}>{paper.title}</span>
+                          <StatusBadge label={paper.exam_type === 'General' ? 'G类' : 'A类'} tone="primary" />
+                          <StatusBadge label={getSubjectLabelZh(paper.subject)} tone="neutral" />
+                        </div>
+                        {paper.description && (
+                          <div style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 3 }}>
+                            {paper.description}
+                          </div>
+                        )}
+                      </td>
+                      <td>
+                        <div style={{ fontWeight: 600 }}>{paper.test_name || 'Test 1'}</div>
+                        <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
+                          {paper.section_ids.length} 个 Section · {paper.total_questions} 题
+                        </div>
+                      </td>
+                      <td style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                        {formatAdminDate(paper.updated_at || paper.created_at, true)}
+                      </td>
+                      <td>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <StatusBadge
+                            label={paper.is_enabled ? '已启用' : '已停用'}
+                            tone={paper.is_enabled ? 'success' : 'neutral'}
+                          />
+                          <IosSwitch checked={paper.is_enabled} onChange={() => handleToggleEnabled(paper)} tone="green" />
+                        </div>
+                      </td>
+                      <td>
+                        <div style={{ display: 'flex', gap: 6 }}>
+                          <button type="button" className="ia-btn-link" onClick={() => setPreviewPaper(paper)}>
+                            {t('预览')}
+                          </button>
+                          <button type="button" className="ia-btn-link" onClick={() => openEdit(paper)}>
+                            {t('编辑')}
+                          </button>
+                          <button type="button" className="ia-btn-link" onClick={() => handleToggleEnabled(paper)}>
+                            {paper.is_enabled ? t('停用') : t('启用')}
+                          </button>
+                          <button
+                            type="button"
+                            className="ia-btn-link danger"
+                            onClick={() => setDeleteTarget(paper)}
+                          >
+                            {t('删除')}
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <BoxedPagination
+              page={page}
+              pageSize={pageSize}
+              total={total}
+              onChange={setPage}
+              onPageSizeChange={setPageSize}
+            />
+          </>
         )}
       </div>
 
       {/* Paper Builder Modal */}
       <AdminModal
         open={builderOpen}
-        title={editingPaper ? '编辑自定义套题' : '套题组卷 · 挑选真题 Section'}
+        title={
+          editingPaper
+            ? '编辑自定义套题'
+            : paperMode === 'three_subjects'
+              ? '创建三科套题 · 挑选真题 Section'
+              : '创建单科套题 · 挑选真题 Section'
+        }
         onClose={() => setBuilderOpen(false)}
-        maxWidth={820}
+        maxWidth={840}
         footer={
           <>
             <span style={{ marginRight: 'auto', fontSize: 12, color: 'var(--text-secondary)' }}>
-              已选 <strong>{pickedSectionIds.length}</strong> 个 Section，共 <strong>{pickedTotalQuestions}</strong> 题
+              {t('已选')} <strong>{pickedSectionIds.length}</strong> 个 Section，{t('共')}{' '}
+              <strong>{pickedTotalQuestions}</strong> 题
             </span>
             <button type="button" className="ia-btn ia-btn-default" onClick={() => setBuilderOpen(false)}>
-              取消
+              {t('取消')}
             </button>
             <button type="submit" form="paper-builder-form" className="ia-btn ia-btn-primary" disabled={saving}>
-              {saving ? '保存中...' : '保存套题'}
+              {saving ? t('保存中...') : t('保存套题')}
             </button>
           </>
         }
       >
         <form id="paper-builder-form" onSubmit={handleSavePaper}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 160px', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 160px 150px', gap: 12 }}>
             <div className="ia-form-group">
-              <label className="ia-form-label">套题名称 *</label>
+              <label className="ia-form-label">{t('套题名称')} *</label>
               <input
                 className="ia-input"
                 required
                 value={paperTitle}
                 onChange={(e) => setPaperTitle(e.target.value)}
-                placeholder="例如：机构秋季模考卷 A（剑19听力+剑18阅读+大作文）"
+                placeholder={t('例如：秋季冲刺三科套题 A')}
               />
             </div>
             <div className="ia-form-group">
-              <label className="ia-form-label">考试类别</label>
+              <label className="ia-form-label">{t('Test名称')}</label>
+              <input
+                className="ia-input"
+                value={paperTestName}
+                onChange={(e) => setPaperTestName(e.target.value)}
+                placeholder="如 Test 1"
+              />
+            </div>
+            <div className="ia-form-group">
+              <label className="ia-form-label">{t('考试类别')}</label>
               <select
                 className="ia-select"
                 value={paperExamType}
@@ -356,21 +448,34 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
             </div>
           </div>
 
-          <div className="ia-form-group">
-            <label className="ia-form-label">组卷说明</label>
-            <input
-              className="ia-input"
-              value={paperDesc}
-              onChange={(e) => setPaperDesc(e.target.value)}
-              placeholder="选填：适用班型或难度说明"
-            />
+          <div style={{ display: 'grid', gridTemplateColumns: '200px 1fr', gap: 12 }}>
+            <div className="ia-form-group">
+              <label className="ia-form-label">{t('组卷模式')}</label>
+              <select
+                className="ia-select"
+                value={paperMode}
+                onChange={(e) => setPaperMode(e.target.value as 'three_subjects' | 'single')}
+              >
+                <option value="three_subjects">{t('三科组卷 (听+读+写)')}</option>
+                <option value="single">{t('单科组卷')}</option>
+              </select>
+            </div>
+            <div className="ia-form-group">
+              <label className="ia-form-label">{t('组卷说明')}</label>
+              <input
+                className="ia-input"
+                value={paperDesc}
+                onChange={(e) => setPaperDesc(e.target.value)}
+                placeholder={t('选填：适用班型或难度说明')}
+              />
+            </div>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1.35fr 1fr', gap: 14 }}>
             {/* Left: Section Picker */}
             <div style={{ border: '1px solid var(--border-light)', borderRadius: 10, padding: 12 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
-                <div className="ia-seg-tabs">
+                <div className="ia-pill-tabs">
                   {(
                     [
                       { key: 'listening', label: '听力' },
@@ -381,26 +486,26 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
                     <button
                       key={tab.key}
                       type="button"
-                      className={`ia-seg-tab ${sectionSubjectTab === tab.key ? 'active' : ''}`}
+                      className={`ia-pill-tab ${sectionSubjectTab === tab.key ? 'active' : ''}`}
                       onClick={() => setSectionSubjectTab(tab.key)}
                     >
-                      {tab.label}
+                      {t(tab.label)}
                     </button>
                   ))}
                 </div>
                 <input
                   className="ia-input"
-                  placeholder="筛选书号/篇目"
+                  placeholder={t('筛选书号/篇目')}
                   value={sectionSearch}
                   onChange={(e) => setSectionSearch(e.target.value)}
-                  style={{ height: 32, width: 140 }}
+                  style={{ height: 30, width: 130, fontSize: 12 }}
                 />
               </div>
 
               <div style={{ maxHeight: 260, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {filteredSections.length === 0 ? (
                   <div style={{ padding: 20, textAlign: 'center', fontSize: 12, color: 'var(--text-tertiary)' }}>
-                    暂无匹配的 {getSubjectLabelZh(sectionSubjectTab)} Section
+                    {t(`暂无匹配的 ${getSubjectLabelZh(sectionSubjectTab)} Section`)}
                   </div>
                 ) : (
                   filteredSections.slice(0, 80).map((sec) => {
@@ -446,11 +551,11 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
             {/* Right: Selected Order */}
             <div style={{ border: '1px solid var(--border-light)', borderRadius: 10, padding: 12 }}>
               <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 10 }}>
-                已选试卷结构 ({pickedSectionIds.length})
+                {t('已选试卷结构')} ({pickedSectionIds.length})
               </div>
               {pickedSectionDetails.length === 0 ? (
                 <div style={{ padding: 24, textAlign: 'center', fontSize: 12, color: 'var(--text-tertiary)' }}>
-                  请从左侧点击添加听/读/写 Section
+                  {t('请从左侧点击添加听/读/写 Section')}
                 </div>
               ) : (
                 <div style={{ maxHeight: 260, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -480,7 +585,7 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
                         className="ia-btn-link danger"
                         onClick={() => setPickedSectionIds((prev) => prev.filter((id) => id !== sec.id))}
                       >
-                        移除
+                        {t('移除')}
                       </button>
                     </div>
                   ))}
@@ -496,31 +601,32 @@ export function PaperModule({ institutionId, onToast, onDataMutated }: PaperModu
         open={previewPaper !== null}
         title={previewPaper ? `套题详情预览 · ${previewPaper.title}` : '套题预览'}
         onClose={() => setPreviewPaper(null)}
-        maxWidth={620}
+        maxWidth={640}
         footer={
           <button type="button" className="ia-btn ia-btn-primary" onClick={() => setPreviewPaper(null)}>
-            关闭预览
+            {t('关闭预览')}
           </button>
         }
       >
         {previewPaper && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <StatusBadge label={previewPaper.exam_type === 'General' ? 'G 类' : 'A 类'} tone="primary" />
-              <StatusBadge label={getSubjectLabelZh(previewPaper.subject)} tone="neutral" />
+              <StatusBadge label={previewPaper.exam_type === 'General' ? 'G类' : 'A类'} tone="primary" />
+              <StatusBadge label={previewPaper.paper_mode === 'three_subjects' ? '三科组卷' : '单科组卷'} tone="neutral" />
+              <StatusBadge label={previewPaper.test_name || 'Test 1'} tone="neutral" />
               <StatusBadge label={`共 ${previewPaper.total_questions} 题`} tone="success" />
             </div>
             {previewPaper.description && (
-              <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{previewPaper.description}</p>
+              <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: 0 }}>{previewPaper.description}</p>
             )}
             <div style={{ border: '1px solid var(--border-light)', borderRadius: 10, overflow: 'hidden' }}>
               <table className="ia-table">
                 <thead>
                   <tr>
-                    <th>序号</th>
-                    <th>科目</th>
-                    <th>来源与 Section 标题</th>
-                    <th>题数</th>
+                    <th>{t('序号')}</th>
+                    <th>{t('科目')}</th>
+                    <th>{t('来源与 Section 标题')}</th>
+                    <th>{t('题数')}</th>
                   </tr>
                 </thead>
                 <tbody>

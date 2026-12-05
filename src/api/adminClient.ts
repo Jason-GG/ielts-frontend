@@ -6,9 +6,11 @@ import type {
   AdminClassMember,
   AdminDashboardSummary,
   AdminHomework,
+  AdminHomeworkDetailBundle,
   AdminHomeworkSubmission,
   AdminInstitution,
   AdminLicenseBatch,
+  AdminLicensePoolSummary,
   AdminMeResponse,
   AdminMockQuotaBatch,
   AdminPaper,
@@ -25,9 +27,13 @@ import type {
   AdminTeacher,
   AdminUserProfile,
   BatchImportStudentRow,
+  HomeworkControls,
   HomeworkResourceOption,
+  SchoolExamControls,
+  StudentAiPermissions,
   StudentAuthStatus,
   StudentHomeworkItem,
+  StudentSkillScores,
   TeacherPermissions,
 } from '../types/admin'
 
@@ -179,11 +185,11 @@ function normalizeBranding(raw: RawObj): AdminBranding {
     favicon_url: asStr(raw.favicon_url || raw.favicon),
     footer_text: asStr(raw.footer_text || raw.copyright, '© 点对点英语学习网 · 教学管理平台'),
     custom_domain: asStr(raw.custom_domain || raw.domain),
-    sidebar_promo_enabled: asBool(raw.sidebar_promo_enabled ?? promo.enabled, false),
-    sidebar_promo_title: asStr(raw.sidebar_promo_title ?? promo.title, '2026 雅思冲刺班招生中'),
-    sidebar_promo_desc: asStr(raw.sidebar_promo_desc ?? promo.description ?? promo.desc, '名师 1v1 精批写作与口语模考，点击了解机构专属方案。'),
-    sidebar_promo_link: asStr(raw.sidebar_promo_link ?? promo.link ?? promo.url),
-    sidebar_promo_cta: asStr(raw.sidebar_promo_cta ?? promo.cta, '了解详情'),
+    sidebar_promo_enabled: asBool(raw.sidebar_promo_enabled ?? raw.promo_enabled ?? promo.enabled, false),
+    sidebar_promo_title: asStr(raw.sidebar_promo_title ?? raw.promo_title ?? promo.title, '2026 雅思冲刺班招生中'),
+    sidebar_promo_desc: asStr(raw.sidebar_promo_desc ?? raw.promo_desc ?? promo.description ?? promo.desc, '名师 1v1 精批写作与口语模考，点击了解机构专属方案。'),
+    sidebar_promo_link: asStr(raw.sidebar_promo_link ?? raw.promo_link ?? promo.link ?? promo.url),
+    sidebar_promo_cta: asStr(raw.sidebar_promo_cta ?? raw.promo_cta ?? promo.cta, '了解详情'),
     updated_at: asNullableStr(raw.updated_at),
   }
 }
@@ -238,11 +244,13 @@ function normalizeAuthStatus(raw: RawObj): StudentAuthStatus {
 }
 
 function normalizeClassMember(raw: RawObj): AdminClassMember {
-  const isActive = asBool(raw.is_active ?? (raw.status !== 'disabled'), true)
+  const accStatus = asStr(raw.account_status || raw.status, asBool(raw.is_active, true) ? 'active' : 'disabled')
+  const isActive = accStatus !== 'disabled' && accStatus !== 'inactive'
   return {
     id: asNum(raw.id ?? raw.student_id ?? raw.user_id),
     username: asStr(raw.username),
     display_name: asStr(raw.display_name || raw.name || raw.username, '学生'),
+    english_name: asNullableStr(raw.english_name),
     phone: asNullableStr(raw.phone),
     email: asNullableStr(raw.email),
     target_band: asNum(raw.target_band, 7.0),
@@ -254,8 +262,28 @@ function normalizeClassMember(raw: RawObj): AdminClassMember {
   }
 }
 
+function normalizeSkillScores(raw: unknown): StudentSkillScores {
+  const o = asObj(raw)
+  return {
+    overall: asNullableNum(o.overall),
+    listening: asNullableNum(o.listening),
+    reading: asNullableNum(o.reading),
+    writing: asNullableNum(o.writing),
+    speaking: asNullableNum(o.speaking),
+  }
+}
+
+function normalizeAiPermissions(raw: unknown): StudentAiPermissions {
+  const o = asObj(raw)
+  return {
+    speaking_ai: asBool(o.speaking_ai, true),
+    writing_ai: asBool(o.writing_ai, true),
+  }
+}
+
 function normalizeTeacher(raw: RawObj): AdminTeacher {
-  const isActive = asBool(raw.is_active ?? (raw.status !== 'disabled'), true)
+  const accStatus = asStr(raw.account_status || raw.status, asBool(raw.is_active, true) ? 'active' : 'disabled')
+  const isActive = accStatus !== 'disabled' && accStatus !== 'inactive'
   return {
     id: asNum(raw.id ?? raw.user_id),
     institution_id: asNullableNum(raw.institution_id),
@@ -274,35 +302,52 @@ function normalizeTeacher(raw: RawObj): AdminTeacher {
 }
 
 function normalizeStudent(raw: RawObj): AdminStudent {
-  const isActive = asBool(raw.is_active ?? (raw.status !== 'disabled'), true)
+  const accStatus = asStr(raw.account_status || raw.status, asBool(raw.is_active, true) ? 'active' : 'disabled')
+  const isActive = accStatus !== 'disabled' && accStatus !== 'inactive'
   const rawClasses = Array.isArray(raw.classes) ? raw.classes.map(asObj) : []
+  const rawTeachers = Array.isArray(raw.teachers) ? raw.teachers.map(asObj) : []
   const classIds = Array.isArray(raw.class_ids)
     ? (raw.class_ids as unknown[]).map((x) => asNum(x)).filter((x) => x > 0)
     : rawClasses.map((c) => asNum(c.id)).filter((x) => x > 0)
   const classNames = Array.isArray(raw.class_names)
     ? (raw.class_names as unknown[]).map((x) => asStr(x)).filter(Boolean)
     : rawClasses.map((c) => asStr(c.name)).filter(Boolean)
+  const teachers = rawTeachers.map((t) => ({
+    id: asNum(t.id),
+    display_name: asStr(t.display_name || t.name || t.username, '老师'),
+    username: asStr(t.username),
+  }))
+  const teacherIds = Array.isArray(raw.teacher_ids)
+    ? (raw.teacher_ids as unknown[]).map((x) => asNum(x)).filter((x) => x > 0)
+    : teachers.map((t) => t.id).filter((x) => x > 0)
 
   return {
     id: asNum(raw.id ?? raw.user_id ?? raw.student_id),
     institution_id: asNullableNum(raw.institution_id),
     username: asStr(raw.username),
     display_name: asStr(raw.display_name || raw.name || raw.username, '学生'),
+    english_name: asNullableStr(raw.english_name),
     phone: asNullableStr(raw.phone),
     email: asNullableStr(raw.email),
     target_band: asNum(raw.target_band, 7.0),
+    base_scores: normalizeSkillScores(raw.base_scores ?? raw.base_scores_json),
+    target_scores: normalizeSkillScores(raw.target_scores ?? raw.target_scores_json),
+    ai_permissions: normalizeAiPermissions(raw.ai_permissions ?? raw.ai_permissions_json),
     status: isActive ? 'active' : 'disabled',
     is_active: isActive,
     auth_status: normalizeAuthStatus(raw),
     auth_expires_at: asNullableStr(raw.auth_expires_at ?? raw.license_expires_at ?? raw.expires_at),
     license_batch_id: asNullableNum(raw.license_batch_id),
-    teacher_id: asNullableNum(raw.teacher_id),
-    teacher_name: asNullableStr(raw.teacher_name),
+    teacher_id: asNullableNum(raw.teacher_id) ?? (teacherIds[0] ?? null),
+    teacher_ids: teacherIds,
+    teacher_name: asNullableStr(raw.teacher_name) ?? (teachers.length > 0 ? teachers.map((t) => t.display_name).join('、') : null),
+    teachers,
     class_ids: classIds,
     class_names: classNames,
     attempt_count: asNum(raw.attempt_count ?? raw.records_count),
     avg_band: asNullableNum(raw.avg_band),
-    last_active_at: asNullableStr(raw.last_active_at),
+    last_login_at: asNullableStr(raw.last_login_at),
+    last_active_at: asNullableStr(raw.last_active_at ?? raw.latest_attempt_at),
     notes: asNullableStr(raw.notes),
     created_at: asStr(raw.created_at),
   }
@@ -317,11 +362,19 @@ function normalizeRecord(raw: RawObj): AdminRecord {
       : total > 0
         ? Math.round((score / total) * 100)
         : 0
+  const secNum = asNullableNum(raw.section_number)
+  const rawDims = asObj(raw.writing_dimensions ?? raw.writing_dimensions_json)
+  const dims: Record<string, number> = {}
+  for (const [k, v] of Object.entries(rawDims)) {
+    const n = asNullableNum(v)
+    if (n !== null) dims[k] = n
+  }
   return {
     id: asNum(raw.id ?? raw.attempt_id),
     student_id: asNum(raw.student_id ?? raw.user_id),
-    student_name: asStr(raw.student_name || raw.display_name || raw.username, '学生'),
+    student_name: asStr(raw.student_display_name || raw.student_name || raw.display_name || raw.username, '学生'),
     student_username: asStr(raw.student_username || raw.username),
+    student_english_name: asNullableStr(raw.student_english_name),
     class_names: Array.isArray(raw.class_names)
       ? (raw.class_names as unknown[]).map((c) => asStr(c)).filter(Boolean)
       : raw.class_name
@@ -329,13 +382,26 @@ function normalizeRecord(raw: RawObj): AdminRecord {
         : [],
     test_id: asNullableNum(raw.test_id),
     section_id: asNullableNum(raw.section_id),
-    test_title: asStr(raw.test_title || raw.title || raw.paper_title, '雅思练习记录'),
+    section_number: secNum,
+    part_label: asStr(raw.part_label || raw.speaking_part || (secNum ? `P${secNum}` : '整套')),
+    test_title: asStr(raw.mock_exam_name || raw.test_title || raw.title || raw.paper_title, '雅思练习记录'),
     subject: asStr(raw.subject || raw.module, 'listening'),
+    record_kind: asStr(raw.record_kind, 'practice'),
+    practice_type: asStr(raw.practice_type, 'single_part'),
+    source_type: asStr(raw.source_type, 'cambridge'),
+    scene: asNullableStr(raw.scene),
+    question_type: asNullableStr(raw.question_type),
+    speaking_part: asNullableStr(raw.speaking_part),
+    speaking_topic: asNullableStr(raw.speaking_topic),
+    audio_url: asNullableStr(raw.audio_url),
+    mock_exam_name: asNullableStr(raw.mock_exam_name),
+    writing_status: asNullableStr(raw.writing_status),
+    writing_dimensions: dims,
     score,
     total_questions: total,
     accuracy,
     band_score: asNullableNum(raw.band_score),
-    teacher_band_score: asNullableNum(raw.teacher_band_score ?? raw.graded_band_score),
+    teacher_band_score: asNullableNum(raw.teacher_band_score ?? raw.teacher_band ?? raw.graded_band_score),
     teacher_feedback: asNullableStr(raw.teacher_feedback ?? raw.feedback ?? raw.comment),
     graded_by: asNullableStr(raw.graded_by ?? raw.grader_name),
     graded_at: asNullableStr(raw.graded_at),
@@ -358,14 +424,28 @@ function normalizeHomework(raw: RawObj): AdminHomework {
   const targetStudentIds = Array.isArray(raw.target_student_ids)
     ? (raw.target_student_ids as unknown[]).map((x) => asNum(x)).filter((x) => x > 0)
     : []
+  const rawControls = asObj(raw.controls ?? raw.controls_json)
+  const controls: HomeworkControls = {
+    show_correct_answer: asBool(rawControls.show_correct_answer, true),
+    show_explanation: asBool(rawControls.show_explanation, true),
+    show_transcript: asBool(rawControls.show_transcript, true),
+    anti_cheat_screen_switch: asBool(rawControls.anti_cheat_screen_switch, false),
+  }
+  const rType = asStr(raw.resource_type, 'test')
+  const rawCat = asStr(raw.homework_category, rType === 'corpus_book' || rType === 'listening_training' ? 'corpus' : 'bank')
 
   return {
     id: asNum(raw.id),
     institution_id: asNullableNum(raw.institution_id),
     title: asStr(raw.title, '未命名作业'),
     description: asStr(raw.description || raw.instructions),
-    subject: asStr(raw.subject, 'mixed'),
-    resource_type: asStr(raw.resource_type, 'test'),
+    subject: asStr(raw.subject, 'listening'),
+    homework_category: rawCat === 'corpus' ? 'corpus' : 'bank',
+    homework_type: asStr(raw.homework_type, rawCat === 'corpus' ? 'corpus_learn' : 'practice'),
+    exam_category: asStr(raw.exam_category, 'Academic'),
+    corpus_subject: asNullableStr(raw.corpus_subject),
+    controls,
+    resource_type: rType,
     resource_id: asStr(raw.resource_id ?? raw.test_id ?? raw.book_id),
     resource_title: asStr(raw.resource_title || raw.test_title || raw.title),
     teacher_id: asNullableNum(raw.teacher_id ?? raw.created_by),
@@ -379,6 +459,7 @@ function normalizeHomework(raw: RawObj): AdminHomework {
     total_assigned: asNum(raw.total_assigned ?? raw.total_students ?? raw.submission_total),
     completed_count: asNum(raw.completed_count ?? raw.submitted_count),
     graded_count: asNum(raw.graded_count),
+    total_screen_switches: asNum(raw.total_screen_switches),
     created_at: asStr(raw.created_at),
   }
 }
@@ -389,11 +470,16 @@ function normalizeHomeworkSubmission(raw: RawObj): AdminHomeworkSubmission {
     homework_id: asNum(raw.homework_id),
     student_id: asNum(raw.student_id ?? raw.user_id),
     student_name: asStr(raw.student_name || raw.display_name || raw.username, '学生'),
+    student_english_name: asNullableStr(raw.student_english_name),
     student_username: asStr(raw.student_username || raw.username),
     class_name: asNullableStr(raw.class_name),
     status: asStr(raw.status, 'pending'),
     score: asNullableNum(raw.score),
+    accuracy: asNullableNum(raw.accuracy),
     band_score: asNullableNum(raw.band_score),
+    screen_switch_count: asNum(raw.screen_switch_count),
+    lock_count: asNum(raw.lock_count),
+    progress_percent: asNum(raw.progress_percent),
     teacher_comment: asNullableStr(raw.teacher_comment ?? raw.feedback ?? raw.comment),
     submitted_at: asNullableStr(raw.submitted_at),
     graded_at: asNullableStr(raw.graded_at),
@@ -442,22 +528,34 @@ function normalizePaper(raw: RawObj): AdminPaper {
   const sectionIds = Array.isArray(raw.section_ids)
     ? (raw.section_ids as unknown[]).map((x) => asNum(x)).filter((x) => x > 0)
     : sections.map((s) => s.id).filter((x) => x > 0)
+  const rawTests = Array.isArray(raw.tests) ? raw.tests.map(asObj) : []
+  const tests = rawTests.map((t, idx) => ({
+    name: asStr(t.name, `Test ${idx + 1}`),
+    enabled: asBool(t.enabled, true),
+    section_ids: Array.isArray(t.section_ids) ? (t.section_ids as unknown[]).map((x) => asNum(x)) : sectionIds,
+  }))
+  const subj = asStr(raw.subject, 'mixed')
+  const modeRaw = asStr(raw.paper_mode, subj === 'mixed' ? 'three_subjects' : 'single')
   return {
     id: asNum(raw.id),
     institution_id: asNullableNum(raw.institution_id),
     title: asStr(raw.title || raw.name, '自定义套题'),
     description: asStr(raw.description),
+    paper_mode: modeRaw === 'three_subjects' ? 'three_subjects' : 'single',
     exam_type: asStr(raw.exam_type, 'Academic'),
-    subject: asStr(raw.subject, 'mixed'),
+    subject: subj,
+    test_name: asStr(raw.test_name, tests[0]?.name || 'Test 1'),
+    tests,
     section_ids: sectionIds,
     sections,
     total_questions: asNum(
       raw.total_questions,
       sections.reduce((acc, s) => acc + s.question_count, 0),
     ),
-    is_enabled: asBool(raw.is_enabled ?? raw.is_active ?? (raw.status !== 'disabled'), true),
+    is_enabled: asBool(raw.is_enabled ?? raw.is_active ?? (raw.status !== 'disabled' && raw.status !== 'archived'), true),
     creator_name: asNullableStr(raw.creator_name ?? raw.teacher_name),
     created_at: asStr(raw.created_at),
+    updated_at: asNullableStr(raw.updated_at),
   }
 }
 
@@ -467,46 +565,69 @@ function normalizeSchoolExam(raw: RawObj): AdminSchoolExam {
     : Array.isArray(raw.class_ids)
       ? (raw.class_ids as unknown[]).map((x) => asNum(x)).filter((x) => x > 0)
       : []
+  const rawClasses = Array.isArray(raw.classes) ? raw.classes.map(asObj) : []
   const targetClassNames = Array.isArray(raw.target_class_names)
     ? (raw.target_class_names as unknown[]).map((x) => asStr(x)).filter(Boolean)
     : Array.isArray(raw.class_names)
       ? (raw.class_names as unknown[]).map((x) => asStr(x)).filter(Boolean)
-      : []
+      : rawClasses.map((c) => asStr(c.name)).filter(Boolean)
+  const rawCtrl = asObj(raw.controls ?? raw.controls_json)
+  const controls: SchoolExamControls = {
+    show_correct_answer: asBool(rawCtrl.show_correct_answer, true),
+    show_explanation: asBool(rawCtrl.show_explanation, true),
+    show_transcript: asBool(rawCtrl.show_transcript, true),
+  }
 
   return {
     id: asNum(raw.id),
     institution_id: asNullableNum(raw.institution_id),
     title: asStr(raw.title || raw.name, '学校模考'),
     exam_type: asStr(raw.exam_type || raw.category, 'Academic'),
+    subject: asStr(raw.subject, 'listening'),
+    source_type: asStr(raw.source_type, 'cambridge'),
+    content_mode: asStr(raw.content_mode, 'existing_set'),
     paper_id: asNullableNum(raw.paper_id),
     test_id: asNullableNum(raw.test_id),
     paper_title: asStr(raw.paper_title || raw.test_title || '标准模考试卷'),
     target_class_ids: targetClassIds,
     target_class_names: targetClassNames,
-    start_time: asNullableStr(raw.start_time ?? raw.starts_at),
-    end_time: asNullableStr(raw.end_time ?? raw.ends_at),
-    duration_minutes: asNum(raw.duration_minutes, 165),
-    status: asStr(raw.status, 'draft'),
+    start_time: asNullableStr(raw.start_time ?? raw.start_at ?? raw.starts_at),
+    end_time: asNullableStr(raw.end_time ?? raw.end_at ?? raw.ends_at),
+    duration_minutes: asNum(raw.duration_minutes, 60),
+    anti_cheat_enabled: asBool(raw.anti_cheat_enabled, true),
+    lock_on_switch_limit: asBool(raw.lock_on_switch_limit, true),
+    switch_limit: asNum(raw.switch_limit, 25),
+    controls,
+    status: asStr(raw.status, 'scheduled'),
     candidate_count: asNum(raw.candidate_count ?? raw.total_candidates),
     completed_count: asNum(raw.completed_count ?? raw.submitted_count),
     avg_band: asNullableNum(raw.avg_band),
+    creator_name: asNullableStr(raw.creator_name),
     notes: asNullableStr(raw.notes || raw.description),
     created_at: asStr(raw.created_at),
   }
 }
 
 function normalizeLicenseBatch(raw: RawObj): AdminLicenseBatch {
+  const poolType = asStr(raw.pool_type || raw.batch_type || raw.type, 'shared')
+  const poolCatRaw = asStr(raw.pool_category, poolType === 'exclusive' ? 'exclusive' : 'shared')
+  const st = asStr(raw.status, 'active')
   return {
     id: asNum(raw.id),
     institution_id: asNullableNum(raw.institution_id),
     institution_name: asNullableStr(raw.institution_name),
     batch_name: asStr(raw.batch_name || raw.name || raw.title, `批次 #${asNum(raw.id)}`),
-    pool_type: asStr(raw.pool_type || raw.batch_type || raw.type, 'exclusive'),
+    pool_type: poolType,
+    pool_category: poolCatRaw === 'exclusive' ? 'exclusive' : 'shared',
+    membership_tier: asStr(raw.membership_tier, 'question-bank-vip'),
+    source: asStr(raw.source, 'purchase'),
     total_seats: asNum(raw.total_seats ?? raw.total_count ?? raw.quota),
     used_seats: asNum(raw.used_seats ?? raw.used_count),
+    unactivated_count: asNum(raw.unactivated_count),
     duration_days: asNum(raw.duration_days ?? raw.valid_days, 180),
     expires_at: asNullableStr(raw.expires_at ?? raw.valid_until),
-    status: asStr(raw.status, 'active'),
+    status: st,
+    effective_status: asStr(raw.effective_status, st),
     notes: asNullableStr(raw.notes),
     created_at: asStr(raw.created_at),
   }
@@ -732,6 +853,8 @@ export const adminApi = {
     teacher_id?: number
     class_id?: number
     status?: string
+    page?: number
+    page_size?: number
     institution_id?: number | null
   }): Promise<{ items: AdminStudent[]; total: number; counts: AdminStudentCounts }> => {
     const qs = buildQueryString(params)
@@ -751,10 +874,14 @@ export const adminApi = {
   createStudent: async (payload: {
     username: string
     display_name: string
+    english_name?: string
     password?: string
     phone?: string
     email?: string
     target_band?: number
+    base_scores?: StudentSkillScores
+    target_scores?: StudentSkillScores
+    ai_permissions?: StudentAiPermissions
     teacher_id?: number | null
     class_ids?: number[]
     notes?: string
@@ -796,7 +923,7 @@ export const adminApi = {
     const raw = asObj(
       await adminRequest('/api/admin/students/batch-import', {
         method: 'POST',
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, rows: payload.students }),
       }),
     )
     return {
@@ -810,10 +937,15 @@ export const adminApi = {
     id: number,
     payload: {
       display_name?: string
+      english_name?: string
       phone?: string
       email?: string
       target_band?: number
+      base_scores?: StudentSkillScores
+      target_scores?: StudentSkillScores
+      ai_permissions?: StudentAiPermissions
       teacher_id?: number | null
+      teacher_ids?: number[]
       class_ids?: number[]
       status?: 'active' | 'disabled'
       is_active?: boolean
@@ -832,7 +964,7 @@ export const adminApi = {
   authorizeStudent: async (
     id: number,
     payload: {
-      action: 'authorize' | 'revoke'
+      action: 'authorize' | 'grant' | 'revoke'
       license_batch_id?: number | null
       duration_days?: number
     },
@@ -854,7 +986,7 @@ export const adminApi = {
       }),
     )
     return {
-      new_password: asStr(raw.new_password ?? raw.temp_password ?? raw.password, 'ielts123456'),
+      new_password: asStr(raw.new_password ?? raw.temporary_password ?? raw.temp_password ?? raw.password, 'Stu123456'),
     }
   },
 
@@ -866,17 +998,89 @@ export const adminApi = {
       id: asNum(t.id),
       display_name: asStr(t.display_name || t.name),
     }))
-    const recent_records = extractList(raw, ['recent_records', 'records', 'attempts']).map(normalizeRecord)
-    const homework = extractList(raw, ['homework', 'assignments', 'submissions']).map(normalizeStudentHomework)
-    return { student, classes, teachers, recent_records, homework }
+    const recent_records = extractList(raw, ['recent_records', 'recent_attempts', 'records', 'attempts']).map(normalizeRecord)
+    const mock_records = extractList(raw, ['mock_records']).map(normalizeRecord)
+    const homework = extractList(raw, ['homework_submissions', 'homework', 'assignments', 'submissions']).map(normalizeStudentHomework)
+    const corpus_records = extractList(raw, ['corpus_records']).map((c) => ({
+      id: asNum(c.id),
+      book_id: asStr(c.book_id),
+      book_title: asStr(c.book_title),
+      subject: asStr(c.corpus_subject || c.subject, 'listening'),
+      word_count: asNum(c.word_count),
+      correct_count: asNum(c.correct_count),
+      accuracy: asNum(c.accuracy),
+      duration_seconds: asNum(c.duration_seconds),
+      created_at: asStr(c.created_at),
+    }))
+    const rawAn = asObj(raw.analytics)
+    const analytics = {
+      weeks: Array.isArray(rawAn.weeks) ? (rawAn.weeks as unknown[]).map((w) => asStr(w)) : ['3周前', '2周前', '上周', '本周'],
+      part_trends: Array.isArray(rawAn.part_trends)
+        ? (rawAn.part_trends as unknown[]).map((s) => {
+            const so = asObj(s)
+            return {
+              name: asStr(so.name),
+              points: Array.isArray(so.points) ? (so.points as unknown[]).map((p) => asNullableNum(p)) : [],
+            }
+          })
+        : [],
+      question_type_trends: Array.isArray(rawAn.question_type_trends)
+        ? (rawAn.question_type_trends as unknown[]).map((s) => {
+            const so = asObj(s)
+            return {
+              name: asStr(so.name),
+              points: Array.isArray(so.points) ? (so.points as unknown[]).map((p) => asNullableNum(p)) : [],
+            }
+          })
+        : [],
+      this_week_bank: Array.isArray(rawAn.this_week_bank)
+        ? (rawAn.this_week_bank as unknown[]).map((r) => {
+            const ro = asObj(r)
+            return {
+              subject: asStr(ro.subject),
+              part: asStr(ro.part),
+              attempts: asNum(ro.attempts),
+              questions: asNum(ro.questions),
+              avg_accuracy: asNum(ro.avg_accuracy),
+              avg_duration: asNum(ro.avg_duration),
+            }
+          })
+        : [],
+      this_week_corpus: Array.isArray(rawAn.this_week_corpus)
+        ? (rawAn.this_week_corpus as unknown[]).map((c) => {
+            const co = asObj(c)
+            return {
+              book_id: asStr(co.book_id),
+              book_title: asStr(co.book_title),
+              subject: asStr(co.subject, 'listening'),
+              word_count: asNum(co.word_count),
+              correct_count: asNum(co.correct_count),
+              accuracy: asNum(co.accuracy),
+              duration_seconds: asNum(co.duration_seconds),
+              created_at: asStr(co.created_at),
+            }
+          })
+        : [],
+    }
+    return { student, classes, teachers, recent_records, mock_records, homework, corpus_records, analytics }
   },
 
   // ===== 做题记录 =====
   listRecords: async (params?: {
+    record_kind?: string
     subject?: string
     class_id?: number
     student_id?: number
+    practice_type?: string
+    source_type?: string
+    time_range?: string
+    scene?: string
+    question_type?: string
+    speaking_part?: string
+    speaking_topic?: string
     q?: string
+    page?: number
+    page_size?: number
     institution_id?: number | null
   }): Promise<{ items: AdminRecord[]; total: number }> => {
     const qs = buildQueryString(params)
@@ -909,7 +1113,13 @@ export const adminApi = {
 
   gradeRecord: async (
     id: number,
-    payload: { band_score?: number | null; teacher_band_score?: number | null; teacher_feedback: string },
+    payload: {
+      band_score?: number | null
+      teacher_band_score?: number | null
+      teacher_feedback: string
+      writing_status?: string
+      writing_dimensions?: Record<string, number>
+    },
   ): Promise<AdminRecord> => {
     const band = payload.teacher_band_score ?? payload.band_score ?? null
     const raw = asObj(
@@ -917,9 +1127,12 @@ export const adminApi = {
         method: 'PUT',
         body: JSON.stringify({
           band_score: band,
+          teacher_band: band,
           teacher_band_score: band,
           teacher_feedback: payload.teacher_feedback,
           feedback: payload.teacher_feedback,
+          writing_status: payload.writing_status || 'graded',
+          writing_dimensions: payload.writing_dimensions,
         }),
       }),
     )
@@ -930,8 +1143,14 @@ export const adminApi = {
   listHomework: async (params?: {
     q?: string
     class_id?: number
+    student_id?: number
     subject?: string
     status?: string
+    homework_category?: string
+    homework_type?: string
+    time_range?: string
+    page?: number
+    page_size?: number
     institution_id?: number | null
   }): Promise<{ items: AdminHomework[]; total: number }> => {
     const qs = buildQueryString(params)
@@ -956,6 +1175,8 @@ export const adminApi = {
         subtitle: asStr(r.subtitle || r.tag),
         test_id: asNullableNum(r.test_id),
         section_id: asNullableNum(r.section_id),
+        total_words: asNum(r.total_words),
+        question_count: asNum(r.question_count),
       })
     }
 
@@ -982,6 +1203,11 @@ export const adminApi = {
     resource_type: string
     resource_id: string
     resource_title?: string
+    homework_category?: 'bank' | 'corpus'
+    homework_type?: string
+    exam_category?: string
+    corpus_subject?: string
+    controls?: Partial<HomeworkControls>
     target_class_ids?: number[]
     target_student_ids?: number[]
     due_at?: string | null
@@ -1003,6 +1229,9 @@ export const adminApi = {
       description?: string
       due_at?: string | null
       status?: string
+      homework_type?: string
+      exam_category?: string
+      controls?: Partial<HomeworkControls>
       target_class_ids?: number[]
       target_student_ids?: number[]
     },
@@ -1025,10 +1254,35 @@ export const adminApi = {
     return extractList(raw, ['items', 'submissions', 'students', 'list']).map(normalizeHomeworkSubmission)
   },
 
+  getHomeworkDetail: async (id: number): Promise<AdminHomeworkDetailBundle> => {
+    const raw = asObj(await adminRequest<unknown>(`/api/admin/homework/${id}/submissions`))
+    const homework = normalizeHomework(asObj(raw.homework))
+    const submissions = extractList(raw, ['submissions', 'items', 'students']).map(normalizeHomeworkSubmission)
+    const rawSum = asObj(raw.summary)
+    return {
+      homework,
+      submissions,
+      summary: {
+        total: asNum(rawSum.total, submissions.length),
+        not_started: asNum(rawSum.not_started),
+        in_progress: asNum(rawSum.in_progress),
+        completed: asNum(rawSum.completed),
+        overdue_unsubmitted: asNum(rawSum.overdue_unsubmitted),
+        total_screen_switches: asNum(rawSum.total_screen_switches),
+      },
+    }
+  },
+
   updateHomeworkSubmission: async (
     homeworkId: number,
     submissionId: number,
-    payload: { status?: string; band_score?: number | null; score?: number | null; teacher_comment: string },
+    payload: {
+      status?: string
+      band_score?: number | null
+      score?: number | null
+      accuracy?: number | null
+      teacher_comment: string
+    },
   ): Promise<AdminHomeworkSubmission> => {
     const raw = asObj(
       await adminRequest(`/api/admin/homework/${homeworkId}/submissions/${submissionId}`, {
@@ -1047,7 +1301,11 @@ export const adminApi = {
   // ===== 套题组卷 =====
   listPapers: async (params?: {
     q?: string
+    paper_mode?: string
     exam_type?: string
+    status?: string
+    page?: number
+    page_size?: number
     institution_id?: number | null
   }): Promise<{ items: AdminPaper[]; total: number }> => {
     const qs = buildQueryString(params)
@@ -1065,8 +1323,10 @@ export const adminApi = {
   createPaper: async (payload: {
     title: string
     description?: string
+    paper_mode?: 'three_subjects' | 'single'
     exam_type?: 'Academic' | 'General'
     subject?: string
+    test_name?: string
     section_ids: number[]
     institution_id?: number | null
   }): Promise<AdminPaper> => {
@@ -1084,7 +1344,9 @@ export const adminApi = {
     payload: {
       title?: string
       description?: string
+      paper_mode?: 'three_subjects' | 'single'
       exam_type?: string
+      test_name?: string
       section_ids?: number[]
       is_enabled?: boolean
       status?: string
@@ -1108,6 +1370,9 @@ export const adminApi = {
     q?: string
     status?: string
     exam_type?: string
+    creator_id?: number
+    page?: number
+    page_size?: number
     institution_id?: number | null
   }): Promise<{ items: AdminSchoolExam[]; total: number }> => {
     const qs = buildQueryString(params)
@@ -1118,13 +1383,21 @@ export const adminApi = {
 
   createSchoolExam: async (payload: {
     title: string
-    exam_type: 'Academic' | 'General'
+    exam_type: string
+    subject?: string
+    source_type?: string
+    content_mode?: string
     paper_id?: number | null
     test_id?: number | null
+    paper_title?: string
     target_class_ids: number[]
     start_time?: string | null
     end_time?: string | null
     duration_minutes: number
+    anti_cheat_enabled?: boolean
+    lock_on_switch_limit?: boolean
+    switch_limit?: number
+    controls?: Partial<SchoolExamControls>
     notes?: string
     institution_id?: number | null
   }): Promise<AdminSchoolExam> => {
@@ -1141,13 +1414,20 @@ export const adminApi = {
     id: number,
     payload: {
       title?: string
-      exam_type?: 'Academic' | 'General'
+      exam_type?: string
+      subject?: string
+      source_type?: string
+      content_mode?: string
       paper_id?: number | null
       test_id?: number | null
       target_class_ids?: number[]
       start_time?: string | null
       end_time?: string | null
       duration_minutes?: number
+      anti_cheat_enabled?: boolean
+      lock_on_switch_limit?: boolean
+      switch_limit?: number
+      controls?: Partial<SchoolExamControls>
       status?: string
       notes?: string
     },
@@ -1171,10 +1451,17 @@ export const adminApi = {
       id: asNum(c.id ?? c.candidate_id),
       student_id: asNum(c.student_id ?? c.user_id),
       student_name: asStr(c.student_name || c.display_name || c.username, '考生'),
+      student_english_name: asNullableStr(c.student_english_name),
       student_username: asStr(c.student_username || c.username),
       class_name: asNullableStr(c.class_name),
       status: asStr(c.status, 'not_started'),
+      screen_switch_count: asNum(c.screen_switch_count),
+      lock_count: asNum(c.lock_count),
+      listening_score: asNullableNum(c.listening_score),
+      listening_total: asNullableNum(c.listening_total),
       listening_band: asNullableNum(c.listening_band),
+      reading_score: asNullableNum(c.reading_score),
+      reading_total: asNullableNum(c.reading_total),
       reading_band: asNullableNum(c.reading_band),
       writing_band: asNullableNum(c.writing_band),
       speaking_band: asNullableNum(c.speaking_band),
@@ -1239,11 +1526,47 @@ export const adminApi = {
     return extractList(raw, ['items', 'batches', 'license_batches', 'list']).map(normalizeLicenseBatch)
   },
 
+  getLicensePool: async (params?: {
+    institution_id?: number | null
+    pool_type?: string
+    status?: string
+  }): Promise<{ summary: AdminLicensePoolSummary; items: AdminLicenseBatch[] }> => {
+    const qs = buildQueryString(params)
+    const raw = asObj(await adminRequest<unknown>(`/api/admin/license-batches${qs}`))
+    const items = extractList(raw, ['items', 'batches', 'license_batches', 'list']).map(normalizeLicenseBatch)
+    const rawSum = asObj(raw.summary)
+    const rawShared = asObj(rawSum.shared)
+    const rawExcl = asObj(rawSum.exclusive)
+    const parseCat = (o: RawObj) => ({
+      total: asNum(o.total),
+      authorized: asNum(o.authorized),
+      unauthorized: asNum(o.unauthorized),
+      unactivated: asNum(o.unactivated),
+      active_batches: asNum(o.active_batches),
+      expired_batches: asNum(o.expired_batches),
+    })
+    return {
+      items,
+      summary: {
+        total_count: asNum(rawSum.total_count),
+        used_count: asNum(rawSum.used_count),
+        remaining_count: asNum(rawSum.remaining_count),
+        available_count: asNum(rawSum.available_count),
+        active_batches: asNum(rawSum.active_batches),
+        expired_batches: asNum(rawSum.expired_batches),
+        shared: parseCat(rawShared),
+        exclusive: parseCat(rawExcl),
+      },
+    }
+  },
+
   createLicenseBatch: async (payload: {
     institution_id?: number | null
     batch_name: string
     pool_type: 'exclusive' | 'shared'
+    pool_category?: 'shared' | 'exclusive'
     total_seats: number
+    unactivated_count?: number
     duration_days: number
     expires_at?: string | null
     notes?: string
@@ -1262,7 +1585,9 @@ export const adminApi = {
     payload: {
       batch_name?: string
       pool_type?: 'exclusive' | 'shared'
+      pool_category?: 'shared' | 'exclusive'
       total_seats?: number
+      unactivated_count?: number
       duration_days?: number
       expires_at?: string | null
       status?: string
@@ -1326,7 +1651,7 @@ export const adminApi = {
   getBranding: async (institutionId?: number | null): Promise<AdminBranding> => {
     const qs = buildQueryString({ institution_id: institutionId ?? undefined })
     const raw = asObj(await adminRequest(`/api/admin/branding${qs}`))
-    return normalizeBranding(asObj(raw.branding ?? raw))
+    return normalizeBranding(asObj(raw.branding ?? raw.item ?? raw))
   },
 
   updateBranding: async (payload: Partial<AdminBranding> & { institution_id?: number | null }): Promise<AdminBranding> => {
@@ -1336,6 +1661,6 @@ export const adminApi = {
         body: JSON.stringify(payload),
       }),
     )
-    return normalizeBranding(asObj(raw.branding ?? raw))
+    return normalizeBranding(asObj(raw.branding ?? raw.item ?? raw))
   },
 }

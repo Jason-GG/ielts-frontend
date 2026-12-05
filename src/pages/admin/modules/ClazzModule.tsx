@@ -7,14 +7,13 @@ import type {
   AdminStudent,
   AdminTeacher,
 } from '../../../types/admin'
-import { formatAdminDate } from '../adminUtils'
+import { useAdminLocale } from '../adminI18n'
 import {
   AdminModal,
+  BoxedPagination,
   ConfirmModal,
   EmptyState,
-  KpiCard,
   LoadingBlock,
-  PaginationBar,
   StatusBadge,
   type ToastState,
 } from '../components/AdminUI'
@@ -23,23 +22,25 @@ interface ClazzModuleProps {
   institutionId?: number | null
   onToast: (toast: ToastState) => void
   onBreadcrumbDetailChange?: (detailLabel: string | null) => void
+  onOpenStudentDetail?: (studentId: number) => void
   onDataMutated?: () => void
 }
-
-const MEMBER_PAGE_SIZE = 10
 
 export function ClazzModule({
   institutionId,
   onToast,
   onBreadcrumbDetailChange,
+  onOpenStudentDetail,
   onDataMutated,
 }: ClazzModuleProps) {
+  const { t } = useAdminLocale()
   const [classes, setClasses] = useState<AdminClass[]>([])
   const [teachers, setTeachers] = useState<AdminTeacher[]>([])
   const [loading, setLoading] = useState(true)
   const [keyword, setKeyword] = useState('')
   const [teacherFilter, setTeacherFilter] = useState('')
-  const [statusFilter, setStatusFilter] = useState('all')
+  const [listPage, setListPage] = useState(1)
+  const [listPageSize, setListPageSize] = useState(10)
 
   // Detail state
   const [selectedClassId, setSelectedClassId] = useState<number | null>(null)
@@ -47,6 +48,7 @@ export function ClazzModule({
   const [detailLoading, setDetailLoading] = useState(false)
   const [memberKeyword, setMemberKeyword] = useState('')
   const [memberPage, setMemberPage] = useState(1)
+  const [memberPageSize, setMemberPageSize] = useState(10)
 
   // Modals
   const [editModalOpen, setEditModalOpen] = useState(false)
@@ -55,6 +57,12 @@ export function ClazzModule({
   const [formDesc, setFormDesc] = useState('')
   const [formTeacherIds, setFormTeacherIds] = useState<number[]>([])
   const [saving, setSaving] = useState(false)
+
+  // Quick edit student modal inside Class Detail
+  const [editStudentTarget, setEditStudentTarget] = useState<AdminClassMember | null>(null)
+  const [stuCnName, setStuCnName] = useState('')
+  const [stuEnName, setStuEnName] = useState('')
+  const [stuPhone, setStuPhone] = useState('')
 
   const [dissolveTarget, setDissolveTarget] = useState<AdminClass | null>(null)
   const [removeTarget, setRemoveTarget] = useState<AdminClassMember | null>(null)
@@ -71,7 +79,6 @@ export function ClazzModule({
         adminApi.listClasses({
           q: keyword.trim() || undefined,
           teacher_id: teacherFilter ? Number(teacherFilter) : undefined,
-          status: statusFilter !== 'all' ? statusFilter : undefined,
           institution_id: institutionId,
         }),
         adminApi.listTeachers({ institution_id: institutionId }).catch(() => ({ items: [], total: 0 })),
@@ -83,7 +90,7 @@ export function ClazzModule({
     } finally {
       setLoading(false)
     }
-  }, [institutionId, keyword, teacherFilter, statusFilter, onToast])
+  }, [institutionId, keyword, teacherFilter, onToast])
 
   useEffect(() => {
     loadList()
@@ -131,6 +138,33 @@ export function ClazzModule({
     setFormDesc(clazz.description || '')
     setFormTeacherIds(clazz.teacher_ids)
     setEditModalOpen(true)
+  }
+
+  function openEditStudentModal(stu: AdminClassMember) {
+    setEditStudentTarget(stu)
+    setStuCnName(stu.display_name)
+    setStuEnName(stu.english_name || '')
+    setStuPhone(stu.phone || '')
+  }
+
+  async function handleSaveStudentQuickEdit(e: FormEvent) {
+    e.preventDefault()
+    if (!editStudentTarget || !selectedClassId) return
+    setSaving(true)
+    try {
+      await adminApi.updateStudent(editStudentTarget.id, {
+        display_name: stuCnName.trim() || editStudentTarget.display_name,
+        english_name: stuEnName.trim() || undefined,
+        phone: stuPhone.trim() || undefined,
+      })
+      onToast({ type: 'success', message: '学生信息已更新' })
+      setEditStudentTarget(null)
+      await loadDetail(selectedClassId)
+    } catch (err) {
+      onToast({ type: 'error', message: err instanceof Error ? err.message : '更新学生失败' })
+    } finally {
+      setSaving(false)
+    }
   }
 
   function toggleTeacherSelection(id: number) {
@@ -240,15 +274,22 @@ export function ClazzModule({
     return list.filter(
       (s) =>
         s.display_name.toLowerCase().includes(q) ||
+        (s.english_name || '').toLowerCase().includes(q) ||
         s.username.toLowerCase().includes(q) ||
+        String(s.id).includes(q) ||
         (s.phone || '').includes(q),
     )
   }, [detail, memberKeyword])
 
   const paginatedMembers = useMemo(() => {
-    const start = (memberPage - 1) * MEMBER_PAGE_SIZE
-    return filteredMembers.slice(start, start + MEMBER_PAGE_SIZE)
-  }, [filteredMembers, memberPage])
+    const start = (memberPage - 1) * memberPageSize
+    return filteredMembers.slice(start, start + memberPageSize)
+  }, [filteredMembers, memberPage, memberPageSize])
+
+  const paginatedClasses = useMemo(() => {
+    const start = (listPage - 1) * listPageSize
+    return classes.slice(start, start + listPageSize)
+  }, [classes, listPage, listPageSize])
 
   const existingMemberIds = useMemo(() => new Set((detail?.students || []).map((s) => s.id)), [detail])
   const availableStudents = useMemo(() => {
@@ -258,167 +299,163 @@ export function ClazzModule({
       if (!q) return true
       return (
         s.display_name.toLowerCase().includes(q) ||
+        (s.english_name || '').toLowerCase().includes(q) ||
         s.username.toLowerCase().includes(q) ||
         (s.phone || '').includes(q)
       )
     })
   }, [candidateStudents, existingMemberIds, studentPickerQuery])
 
-  const activeCount = classes.filter((c) => c.status === 'active').length
-  const totalStudentsInClasses = classes.reduce((sum, c) => sum + c.student_count, 0)
-
-  // ========== Detail View ==========
+  // ========== Class Detail View (8 exact columns matching ieltspartner.com) ==========
   if (selectedClassId !== null) {
     return (
       <div data-testid="clazz-detail-view">
         <div className="ia-toolbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <button
               type="button"
-              className="ia-btn ia-btn-default"
+              className="ia-btn ia-btn-default ia-btn-sm"
               onClick={() => {
                 setSelectedClassId(null)
                 setMemberPage(1)
                 setMemberKeyword('')
               }}
             >
-              ← 返回班级列表
+              ← {t('返回班级列表')}
             </button>
             <div>
-              <h2 style={{ fontSize: 18, fontWeight: 700 }}>{detail?.clazz.name || '班级详情'}</h2>
-              <p style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
-                {detail?.clazz.description || '管理该班级的授课教师与学员名册'}
-              </p>
+              <h2 className="ia-page-title">{detail?.clazz.name || t('班级详情')}</h2>
+              {detail && detail.clazz.teachers.length > 0 && (
+                <div style={{ display: 'flex', gap: 6, marginTop: 4 }}>
+                  {detail.clazz.teachers.map((tch) => (
+                    <span key={tch.id} className="ia-role-pill">
+                      {tch.display_name}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
           {detail && (
             <div style={{ display: 'flex', gap: 8 }}>
               <button type="button" className="ia-btn ia-btn-default" onClick={() => openEditModal(detail.clazz)}>
-                调整授课老师 / 信息
+                {t('调整授课老师')}
               </button>
               <button type="button" className="ia-btn ia-btn-primary" onClick={openAddStudentsModal}>
-                + 添加学生
+                ＋ {t('添加学生')}
               </button>
             </div>
           )}
         </div>
 
-        {detailLoading && !detail ? (
-          <div className="ia-card">
-            <LoadingBlock label="加载班级成员数据..." />
+        <div className="ia-card">
+          <div className="ia-card-header">
+            <div className="ia-card-title">
+              {t('班级学生')} ({filteredMembers.length})
+            </div>
+            <div className="ia-filters">
+              <input
+                className="ia-input"
+                placeholder={t('搜索学生ID / 账号 / 中文名 / 英文名 / 手机号')}
+                value={memberKeyword}
+                onChange={(e) => {
+                  setMemberKeyword(e.target.value)
+                  setMemberPage(1)
+                }}
+                style={{ width: 280, height: 34 }}
+              />
+            </div>
           </div>
-        ) : detail ? (
-          <>
-            <div className="ia-kpi-grid" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
-              <KpiCard
-                label="班级学员数"
-                value={detail.students.length}
-                sub={`已授权 ${detail.students.filter((s) => s.auth_status === 'authorized').length} 人`}
-                accentColor="#2D5CEC"
-              />
-              <KpiCard
-                label="授课教师"
-                value={detail.clazz.teachers.length > 0 ? detail.clazz.teachers.map((t) => t.display_name).join('、') : '未分配'}
-                sub={`共 ${detail.clazz.teachers.length} 位老师负责`}
-                accentColor="#1A9D6D"
-              />
-              <KpiCard
-                label="班级状态"
-                value={detail.clazz.status === 'active' ? '开班中' : '已解散'}
-                sub={`创建于 ${formatAdminDate(detail.clazz.created_at)}`}
-                accentColor="#D4940A"
-              />
-            </div>
 
-            <div className="ia-card">
-              <div className="ia-card-header">
-                <div className="ia-card-title">班级成员名册 ({filteredMembers.length})</div>
-                <div className="ia-filters">
-                  <input
-                    className="ia-input"
-                    placeholder="搜索学生姓名 / 用户名 / 手机号"
-                    value={memberKeyword}
-                    onChange={(e) => {
-                      setMemberKeyword(e.target.value)
-                      setMemberPage(1)
-                    }}
-                    style={{ width: 240 }}
-                  />
-                </div>
+          {detailLoading && !detail ? (
+            <LoadingBlock label="加载班级成员数据..." />
+          ) : filteredMembers.length === 0 ? (
+            <EmptyState
+              title="班级暂无匹配学员"
+              description="点击右上角「添加学生」将机构学生加入本班"
+              action={
+                <button type="button" className="ia-btn ia-btn-primary" onClick={openAddStudentsModal}>
+                  ＋ {t('添加学生')}
+                </button>
+              }
+            />
+          ) : (
+            <>
+              <div className="ia-table-wrap">
+                <table className="ia-table">
+                  <thead>
+                    <tr>
+                      <th>{t('学生ID')}</th>
+                      <th>{t('账号')}</th>
+                      <th>{t('中文名')}</th>
+                      <th>{t('英文名')}</th>
+                      <th>{t('手机号')}</th>
+                      <th>{t('授权状态')}</th>
+                      <th>{t('账号状态')}</th>
+                      <th>{t('操作')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {paginatedMembers.map((stu) => (
+                      <tr key={stu.id}>
+                        <td style={{ fontFamily: 'monospace', color: 'var(--text-secondary)' }}>{stu.id}</td>
+                        <td>{stu.username}</td>
+                        <td>
+                          <button
+                            type="button"
+                            className="ia-btn-link"
+                            style={{ padding: 0, fontWeight: 600 }}
+                            onClick={() => onOpenStudentDetail?.(stu.id)}
+                          >
+                            {stu.display_name}
+                          </button>
+                        </td>
+                        <td style={{ color: 'var(--text-secondary)' }}>{stu.english_name || '—'}</td>
+                        <td>{stu.phone || '—'}</td>
+                        <td>
+                          {stu.auth_status === 'authorized' ? (
+                            <StatusBadge label="已授权" tone="success" />
+                          ) : stu.auth_status === 'expired' ? (
+                            <StatusBadge label="已过期" tone="warning" />
+                          ) : (
+                            <StatusBadge label="无授权" tone="neutral" />
+                          )}
+                        </td>
+                        <td>
+                          <StatusBadge
+                            label={stu.status === 'active' ? '正常' : '已停用'}
+                            tone={stu.status === 'active' ? 'success' : 'danger'}
+                          />
+                        </td>
+                        <td>
+                          <div style={{ display: 'flex', gap: 6 }}>
+                            <button type="button" className="ia-btn-link" onClick={() => openEditStudentModal(stu)}>
+                              {t('编辑')}
+                            </button>
+                            <button
+                              type="button"
+                              className="ia-btn-link danger"
+                              onClick={() => setRemoveTarget(stu)}
+                            >
+                              {t('移除')}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-
-              {filteredMembers.length === 0 ? (
-                <EmptyState
-                  title="班级暂无匹配学员"
-                  description="点击右上角「添加学生」将机构学生加入本班"
-                  action={
-                    <button type="button" className="ia-btn ia-btn-primary" onClick={openAddStudentsModal}>
-                      + 添加学生
-                    </button>
-                  }
-                />
-              ) : (
-                <>
-                  <div className="ia-table-wrap">
-                    <table className="ia-table">
-                      <thead>
-                        <tr>
-                          <th>学生姓名</th>
-                          <th>账号 / 联系方式</th>
-                          <th>目标分</th>
-                          <th>授权状态</th>
-                          <th>做题次数</th>
-                          <th>入班时间</th>
-                          <th>操作</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {paginatedMembers.map((stu) => (
-                          <tr key={stu.id}>
-                            <td style={{ fontWeight: 600 }}>{stu.display_name}</td>
-                            <td>
-                              <div>{stu.username}</div>
-                              <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
-                                {stu.phone || stu.email || '—'}
-                              </div>
-                            </td>
-                            <td>Band {stu.target_band.toFixed(1)}</td>
-                            <td>
-                              {stu.auth_status === 'authorized' ? (
-                                <StatusBadge label="已授权" tone="success" />
-                              ) : stu.auth_status === 'expired' ? (
-                                <StatusBadge label="已过期" tone="warning" />
-                              ) : (
-                                <StatusBadge label="无授权" tone="neutral" />
-                              )}
-                            </td>
-                            <td>{stu.attempt_count ?? 0} 次</td>
-                            <td>{formatAdminDate(stu.joined_at)}</td>
-                            <td>
-                              <button
-                                type="button"
-                                className="ia-btn-link danger"
-                                onClick={() => setRemoveTarget(stu)}
-                              >
-                                移出班级
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <PaginationBar
-                    page={memberPage}
-                    pageSize={MEMBER_PAGE_SIZE}
-                    total={filteredMembers.length}
-                    onChange={setMemberPage}
-                  />
-                </>
-              )}
-            </div>
-          </>
-        ) : null}
+              <BoxedPagination
+                page={memberPage}
+                pageSize={memberPageSize}
+                total={filteredMembers.length}
+                onChange={setMemberPage}
+                onPageSizeChange={setMemberPageSize}
+              />
+            </>
+          )}
+        </div>
 
         {/* Add Students Modal */}
         <AdminModal
@@ -429,7 +466,7 @@ export function ClazzModule({
           footer={
             <>
               <button type="button" className="ia-btn ia-btn-default" onClick={() => setAddStudentModalOpen(false)}>
-                取消
+                {t('取消')}
               </button>
               <button
                 type="button"
@@ -437,7 +474,7 @@ export function ClazzModule({
                 disabled={saving || pickedStudentIds.length === 0}
                 onClick={handleAddStudentsConfirm}
               >
-                {saving ? '添加中...' : `确认添加 (${pickedStudentIds.length})`}
+                {saving ? t('添加中...') : `${t('确认添加')} (${pickedStudentIds.length})`}
               </button>
             </>
           }
@@ -445,7 +482,7 @@ export function ClazzModule({
           <div className="ia-form-group">
             <input
               className="ia-input"
-              placeholder="搜索未入班学生姓名 / 用户名 / 手机号"
+              placeholder={t('搜索未入班学生姓名 / 用户名 / 手机号')}
               value={studentPickerQuery}
               onChange={(e) => setStudentPickerQuery(e.target.value)}
             />
@@ -460,7 +497,7 @@ export function ClazzModule({
           >
             {availableStudents.length === 0 ? (
               <div style={{ padding: 24, textAlign: 'center', color: 'var(--text-tertiary)', fontSize: 13 }}>
-                暂无可添加的未入班学生
+                {t('暂无可添加的未入班学生')}
               </div>
             ) : (
               availableStudents.map((stu) => {
@@ -489,9 +526,16 @@ export function ClazzModule({
                         }
                       />
                       <div>
-                        <div style={{ fontWeight: 600, fontSize: 13 }}>{stu.display_name}</div>
+                        <div style={{ fontWeight: 600, fontSize: 13 }}>
+                          {stu.display_name}
+                          {stu.english_name && (
+                            <span style={{ color: 'var(--text-tertiary)', fontWeight: 400, marginLeft: 6 }}>
+                              {stu.english_name}
+                            </span>
+                          )}
+                        </div>
                         <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
-                          {stu.username} · {stu.phone || stu.email || '未填联系方式'}
+                          ID:{stu.id} · {stu.username} · {stu.phone || '—'}
                         </div>
                       </div>
                     </div>
@@ -506,25 +550,58 @@ export function ClazzModule({
           </div>
         </AdminModal>
 
+        {/* Quick Edit Student Modal */}
+        <AdminModal
+          open={editStudentTarget !== null}
+          title="编辑班级学员信息"
+          onClose={() => setEditStudentTarget(null)}
+          maxWidth={460}
+          footer={
+            <>
+              <button type="button" className="ia-btn ia-btn-default" onClick={() => setEditStudentTarget(null)}>
+                {t('取消')}
+              </button>
+              <button type="submit" form="clazz-stu-edit-form" className="ia-btn ia-btn-primary" disabled={saving}>
+                {saving ? t('保存中...') : t('保存')}
+              </button>
+            </>
+          }
+        >
+          <form id="clazz-stu-edit-form" onSubmit={handleSaveStudentQuickEdit}>
+            <div className="ia-form-group">
+              <label className="ia-form-label">{t('中文名')} *</label>
+              <input className="ia-input" required value={stuCnName} onChange={(e) => setStuCnName(e.target.value)} />
+            </div>
+            <div className="ia-form-group">
+              <label className="ia-form-label">{t('英文名')}</label>
+              <input className="ia-input" value={stuEnName} onChange={(e) => setStuEnName(e.target.value)} />
+            </div>
+            <div className="ia-form-group" style={{ marginBottom: 0 }}>
+              <label className="ia-form-label">{t('手机号')}</label>
+              <input className="ia-input" value={stuPhone} onChange={(e) => setStuPhone(e.target.value)} />
+            </div>
+          </form>
+        </AdminModal>
+
         {/* Edit / Adjust Teachers Modal */}
         <AdminModal
           open={editModalOpen}
-          title={editingClass ? '编辑班级 / 调整教师' : '创建班级'}
+          title={editingClass ? '编辑班级 / 调整授课老师' : '创建班级'}
           onClose={() => setEditModalOpen(false)}
           footer={
             <>
               <button type="button" className="ia-btn ia-btn-default" onClick={() => setEditModalOpen(false)}>
-                取消
+                {t('取消')}
               </button>
               <button type="submit" form="clazz-edit-form" className="ia-btn ia-btn-primary" disabled={saving}>
-                {saving ? '保存中...' : '保存'}
+                {saving ? t('保存中...') : t('保存')}
               </button>
             </>
           }
         >
           <form id="clazz-edit-form" onSubmit={handleSaveClass}>
             <div className="ia-form-group">
-              <label className="ia-form-label">班级名称 *</label>
+              <label className="ia-form-label">{t('班级名称')} *</label>
               <input
                 className="ia-input"
                 required
@@ -534,36 +611,31 @@ export function ClazzModule({
               />
             </div>
             <div className="ia-form-group">
-              <label className="ia-form-label">班级备注 / 课程说明</label>
+              <label className="ia-form-label">{t('班级说明')}</label>
               <textarea
                 className="ia-textarea"
                 rows={3}
                 value={formDesc}
                 onChange={(e) => setFormDesc(e.target.value)}
-                placeholder="选填：如每周二四晚直播精讲、配套剑19真题作业"
               />
             </div>
             <div className="ia-form-group">
-              <label className="ia-form-label">分配授课教师</label>
+              <label className="ia-form-label">{t('负责老师')}</label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {teachers.length === 0 ? (
-                  <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>暂无可选教师</span>
-                ) : (
-                  teachers.map((t) => {
-                    const selected = formTeacherIds.includes(t.id)
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => toggleTeacherSelection(t.id)}
-                        className={`ia-btn ia-btn-sm ${selected ? 'ia-btn-primary' : 'ia-btn-default'}`}
-                      >
-                        {selected ? '✓ ' : ''}
-                        {t.display_name}
-                      </button>
-                    )
-                  })
-                )}
+                {teachers.map((tch) => {
+                  const selected = formTeacherIds.includes(tch.id)
+                  return (
+                    <button
+                      key={tch.id}
+                      type="button"
+                      onClick={() => toggleTeacherSelection(tch.id)}
+                      className={`ia-btn ia-btn-sm ${selected ? 'ia-btn-primary' : 'ia-btn-default'}`}
+                    >
+                      {selected ? '✓ ' : ''}
+                      {tch.display_name}
+                    </button>
+                  )
+                })}
               </div>
             </div>
           </form>
@@ -572,8 +644,8 @@ export function ClazzModule({
         <ConfirmModal
           open={removeTarget !== null}
           title="移出班级确认"
-          message={`确定将学生「${removeTarget?.display_name || ''}」移出「${detail?.clazz.name || ''}」吗？移出后不会删除该学生账号及历史做题记录。`}
-          confirmText="确认移出"
+          message={`确定将学生「${removeTarget?.display_name || ''}」移出「${detail?.clazz.name || ''}」吗？`}
+          confirmText="确认移除"
           danger
           busy={saving}
           onCancel={() => setRemoveTarget(null)}
@@ -583,51 +655,41 @@ export function ClazzModule({
     )
   }
 
-  // ========== List View ==========
+  // ========== Clean Class List View (matching ieltspartner.com) ==========
   return (
     <div data-testid="clazz-list-view">
-      <div className="ia-kpi-grid" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
-        <KpiCard label="班级总数" value={classes.length} sub={`开班中 ${activeCount} 个`} accentColor="#2D5CEC" />
-        <KpiCard label="在班学员人次" value={totalStudentsInClasses} sub="支持多班并发管理" accentColor="#1A9D6D" />
-        <KpiCard label="授课教师团队" value={teachers.length} sub="可按负责老师筛选班级" accentColor="#D4940A" />
-      </div>
-
       <div className="ia-card">
         <div className="ia-card-header">
           <div className="ia-filters">
             <input
               className="ia-input"
-              placeholder="搜索班级名称 / 描述"
+              placeholder={t('搜索班级名称')}
               value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
+              onChange={(e) => {
+                setKeyword(e.target.value)
+                setListPage(1)
+              }}
               style={{ width: 220 }}
             />
             <select
               className="ia-select"
               value={teacherFilter}
-              onChange={(e) => setTeacherFilter(e.target.value)}
+              onChange={(e) => {
+                setTeacherFilter(e.target.value)
+                setListPage(1)
+              }}
               aria-label="按负责教师筛选"
             >
-              <option value="">全部负责老师</option>
-              {teachers.map((t) => (
-                <option key={t.id} value={String(t.id)}>
-                  {t.display_name}
+              <option value="">{t('全部负责老师')}</option>
+              {teachers.map((tch) => (
+                <option key={tch.id} value={String(tch.id)}>
+                  {tch.display_name}
                 </option>
               ))}
             </select>
-            <select
-              className="ia-select"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              aria-label="按班级状态筛选"
-            >
-              <option value="all">全部状态</option>
-              <option value="active">开班中</option>
-              <option value="dissolved">已解散</option>
-            </select>
           </div>
           <button type="button" className="ia-btn ia-btn-primary" onClick={openCreateModal}>
-            + 创建班级
+            ＋ {t('创建班级')}
           </button>
         </div>
 
@@ -636,97 +698,86 @@ export function ClazzModule({
         ) : classes.length === 0 ? (
           <EmptyState
             title="暂无班级"
-            description="创建班级后可分配授课老师、添加学员并统一布置真题与语料库作业"
+            description="创建班级后可分配负责老师、添加学生并统一布置作业与模考"
             action={
               <button type="button" className="ia-btn ia-btn-primary" onClick={openCreateModal}>
-                + 创建第一个班级
+                ＋ {t('创建第一个班级')}
               </button>
             }
           />
         ) : (
-          <div className="ia-table-wrap">
-            <table className="ia-table">
-              <thead>
-                <tr>
-                  <th>班级名称</th>
-                  <th>授课教师</th>
-                  <th>学员人数</th>
-                  <th>说明</th>
-                  <th>状态</th>
-                  <th>创建时间</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                {classes.map((cls) => (
-                  <tr key={cls.id}>
-                    <td>
-                      <button
-                        type="button"
-                        className="ia-btn-link"
-                        style={{ fontWeight: 700, padding: 0 }}
-                        onClick={() => setSelectedClassId(cls.id)}
-                      >
-                        {cls.name}
-                      </button>
-                    </td>
-                    <td>
-                      {cls.teachers.length > 0 ? (
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                          {cls.teachers.map((t) => (
-                            <span
-                              key={t.id}
-                              style={{
-                                background: 'var(--primary-bg)',
-                                color: 'var(--primary)',
-                                padding: '2px 8px',
-                                borderRadius: 999,
-                                fontSize: 12,
-                              }}
-                            >
-                              {t.display_name}
-                            </span>
-                          ))}
-                        </div>
-                      ) : (
-                        <span style={{ color: 'var(--text-tertiary)' }}>未分配</span>
-                      )}
-                    </td>
-                    <td style={{ fontWeight: 600 }}>{cls.student_count} 人</td>
-                    <td style={{ color: 'var(--text-secondary)', maxWidth: 220 }}>{cls.description || '—'}</td>
-                    <td>
-                      <StatusBadge
-                        label={cls.status === 'active' ? '开班中' : '已解散'}
-                        tone={cls.status === 'active' ? 'success' : 'neutral'}
-                      />
-                    </td>
-                    <td>{formatAdminDate(cls.created_at)}</td>
-                    <td>
-                      <div style={{ display: 'flex', gap: 6 }}>
+          <>
+            <div className="ia-table-wrap">
+              <table className="ia-table">
+                <thead>
+                  <tr>
+                    <th>{t('班级名称')}</th>
+                    <th>{t('负责老师')}</th>
+                    <th>{t('学生数')}</th>
+                    <th>{t('操作')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {paginatedClasses.map((cls) => (
+                    <tr key={cls.id}>
+                      <td>
                         <button
                           type="button"
                           className="ia-btn-link"
+                          style={{ fontWeight: 700, padding: 0 }}
                           onClick={() => setSelectedClassId(cls.id)}
                         >
-                          成员详情
+                          {cls.name}
                         </button>
-                        <button type="button" className="ia-btn-link" onClick={() => openEditModal(cls)}>
-                          编辑
-                        </button>
-                        <button
-                          type="button"
-                          className="ia-btn-link danger"
-                          onClick={() => setDissolveTarget(cls)}
-                        >
-                          解散
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                      </td>
+                      <td>
+                        {cls.teachers.length > 0 ? (
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                            {cls.teachers.map((tch) => (
+                              <span key={tch.id} className="ia-role-pill">
+                                {tch.display_name}
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <span style={{ color: 'var(--text-tertiary)' }}>{t('未分配')}</span>
+                        )}
+                      </td>
+                      <td style={{ fontWeight: 600 }}>{cls.student_count}</td>
+                      <td>
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          <button
+                            type="button"
+                            className="ia-btn-link"
+                            onClick={() => setSelectedClassId(cls.id)}
+                          >
+                            {t('查看学生')}
+                          </button>
+                          <button type="button" className="ia-btn-link" onClick={() => openEditModal(cls)}>
+                            {t('编辑')}
+                          </button>
+                          <button
+                            type="button"
+                            className="ia-btn-link danger"
+                            onClick={() => setDissolveTarget(cls)}
+                          >
+                            {t('解散')}
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <BoxedPagination
+              page={listPage}
+              pageSize={listPageSize}
+              total={classes.length}
+              onChange={setListPage}
+              onPageSizeChange={setListPageSize}
+            />
+          </>
         )}
       </div>
 
@@ -738,17 +789,17 @@ export function ClazzModule({
         footer={
           <>
             <button type="button" className="ia-btn ia-btn-default" onClick={() => setEditModalOpen(false)}>
-              取消
+              {t('取消')}
             </button>
             <button type="submit" form="clazz-list-form" className="ia-btn ia-btn-primary" disabled={saving}>
-              {saving ? '保存中...' : '保存'}
+              {saving ? t('保存中...') : t('保存')}
             </button>
           </>
         }
       >
         <form id="clazz-list-form" onSubmit={handleSaveClass}>
           <div className="ia-form-group">
-            <label className="ia-form-label">班级名称 *</label>
+            <label className="ia-form-label">{t('班级名称')} *</label>
             <input
               className="ia-input"
               required
@@ -758,7 +809,7 @@ export function ClazzModule({
             />
           </div>
           <div className="ia-form-group">
-            <label className="ia-form-label">班级说明</label>
+            <label className="ia-form-label">{t('班级说明')}</label>
             <textarea
               className="ia-textarea"
               rows={3}
@@ -768,22 +819,22 @@ export function ClazzModule({
             />
           </div>
           <div className="ia-form-group">
-            <label className="ia-form-label">负责教师</label>
+            <label className="ia-form-label">{t('负责老师')}</label>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {teachers.length === 0 ? (
-                <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>暂无可选教师</span>
+                <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{t('暂无可选教师')}</span>
               ) : (
-                teachers.map((t) => {
-                  const selected = formTeacherIds.includes(t.id)
+                teachers.map((tch) => {
+                  const selected = formTeacherIds.includes(tch.id)
                   return (
                     <button
-                      key={t.id}
+                      key={tch.id}
                       type="button"
-                      onClick={() => toggleTeacherSelection(t.id)}
+                      onClick={() => toggleTeacherSelection(tch.id)}
                       className={`ia-btn ia-btn-sm ${selected ? 'ia-btn-primary' : 'ia-btn-default'}`}
                     >
                       {selected ? '✓ ' : ''}
-                      {t.display_name}
+                      {tch.display_name}
                     </button>
                   )
                 })

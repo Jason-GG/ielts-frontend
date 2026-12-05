@@ -11,7 +11,7 @@ interface AdminLoginGateProps {
 
 export function AdminLoginGate({ currentStudentName, onAuthenticated }: AdminLoginGateProps) {
   const [account, setAccount] = useState('super_admin')
-  const [password, setPassword] = useState('ielts123456')
+  const [password, setPassword] = useState('admin123456')
   const [busyRole, setBusyRole] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 

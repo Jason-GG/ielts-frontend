@@ -66,16 +66,42 @@ test('admin.css defines exact reference design tokens scoped under .inst-admin-l
   for (const token of [
     '.inst-admin-layout',
     '.inst-admin-gate',
-    '--primary: #2D5CEC',
+    '--primary: #2B66FF',
     '--primary-bg: #EEF3FF',
-    '--bg-sidebar: #F5F8FF',
-    '--bg-layout: #F5F7FA',
+    '--bg-sidebar: #FFFFFF',
+    '--bg-layout: #F4F6FA',
     '--success: #1A9D6D',
     '--warning: #D4940A',
     '--danger: #D94040',
+    '.ia-underline-tabs',
+    '.ia-pill-tabs',
+    '.ia-switch',
+    '.ia-boxed-pagination',
+    '.ia-hw-grid',
+    '.ia-pool-split-banner',
+    '.ia-dashed-accordion',
+    '.ia-audio-bar',
   ]) {
     assert.equal(css.includes(token), true, `admin.css missing required token/scope: ${token}`)
   }
+})
+
+function loadAdminI18nModule() {
+  const fullPath = path.join(ROOT, 'src', 'pages', 'admin', 'adminI18n.ts')
+  let source = fs.readFileSync(fullPath, 'utf8')
+  source = source.replace("import { createContext, useContext } from 'react'", 'const createContext = (v) => ({ defaultValue: v }); const useContext = (c) => c.defaultValue;')
+  const stripped = stripTypeScriptTypes(source)
+  const encoded = Buffer.from(stripped, 'utf8').toString('base64')
+  return import(`data:text/javascript;base64,${encoded}`)
+}
+
+test('adminI18n.ts converts Simplified Chinese UI strings to Traditional Chinese accurately', async () => {
+  const i18n = await loadAdminI18nModule()
+  assert.equal(i18n.translateAdminText('班级管理', 'zh-CN'), '班级管理')
+  assert.equal(i18n.translateAdminText('班级管理', 'zh-TW'), '班級管理')
+  assert.equal(i18n.translateAdminText('做题记录', 'zh-TW'), '做題記錄')
+  assert.equal(i18n.translateAdminText('账号池管理', 'zh-TW'), '帳號池管理')
+  assert.equal(i18n.translateAdminText('学校模考', 'zh-TW'), '學校模考')
 })
 
 test('adminUtils role menu filtering, CSV batch import parser, quota summaries, and homework launch URLs work accurately', async () => {
@@ -96,7 +122,11 @@ test('adminUtils role menu filtering, CSV batch import parser, quota summaries, 
   assert.equal(campusAdminMenus.includes('branding'), true)
 
   const tutorMenus = utils.getVisibleMenuItems('tutor').map((m) => m.key)
-  assert.deepEqual(tutorMenus, ['clazz', 'student', 'record', 'homework', 'paper', 'schoolExam'])
+  assert.deepEqual(tutorMenus, ['clazz', 'record', 'student', 'homework', 'licensePool', 'paper', 'schoolExam'])
+  assert.equal(utils.IELTS_SCENES.length, 10)
+  assert.equal(utils.getHomeworkTypeLabelZh('intensive'), '精听')
+  assert.equal(utils.getHomeworkTypeLabelZh('corpus_test'), '测试模式')
+  assert.equal(utils.getSourceLabelZh('jijing'), '机经')
 
   assert.deepEqual(utils.getVisibleMenuItems('student'), [])
   assert.equal(utils.isAdminPortalRole('admin'), true)
@@ -271,9 +301,9 @@ test('adminClient.ts covers all locked /api/admin/* and /api/student/homework en
   }
 })
 
-test('AdminLoginGate, AdminPlatformPage, and all 9 modules expose required UI workflows', () => {
+test('AdminLoginGate, AdminPlatformPage, and all modules expose live ieltspartner.com UI workflows', () => {
   const loginGateSrc = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'admin', 'AdminLoginGate.tsx'), 'utf8')
-  for (const token of ['超级管理员体验', '机构管理员体验', '老师端体验', 'adminApi.demoLogin', 'api.login']) {
+  for (const token of ['超级管理员体验', '机构管理员体验', '老师端体验', 'adminApi.demoLogin', 'api.login', 'admin123456']) {
     assert.equal(loginGateSrc.includes(token), true, `AdminLoginGate missing: ${token}`)
   }
 
@@ -283,6 +313,8 @@ test('AdminLoginGate, AdminPlatformPage, and all 9 modules expose required UI wo
     '去学生端',
     '收起菜单',
     'select-role-switcher',
+    'select-admin-locale',
+    '繁體中文',
     'ClazzModule',
     'TeacherModule',
     'StudentModule',
@@ -297,14 +329,17 @@ test('AdminLoginGate, AdminPlatformPage, and all 9 modules expose required UI wo
   }
 
   const moduleChecks = [
-    ['ClazzModule.tsx', ['返回班级列表', '添加学生', '解散班级确认', '调整授课老师']],
+    ['ClazzModule.tsx', ['返回班级列表', '添加学生', '解散班级确认', '学生ID', '中文名', '英文名']],
     ['TeacherModule.tsx', ['授权权限', '添加学生', '套题管理', '一键复制']],
-    ['StudentModule.tsx', ['已授权', '无授权', '已过期', '更多筛选', '批量导入', '学生档案']],
-    ['RecordModule.tsx', ['全部科目', '听力', '阅读', '写作', '答题卡详情', '教师人工复核']],
-    ['HomeworkModule.tsx', ['布置作业', '剑雅 / 真题', '雅思语料库', '提交追踪']],
-    ['PaperModule.tsx', ['新建组卷', '套题详情预览', 'getPaperSections']],
-    ['SchoolExamModule.tsx', ['创建学校模考', 'Academic', 'General', '考生名册与成绩']],
-    ['CampusAndQuotaModule.tsx', ['新增合作机构', '专属账号池', '共享账号池', '新增模考次数批次']],
+    ['StudentModule.tsx', ['有授权', '无授权', '更多筛选', '批量导入', 'StudentDetailView']],
+    ['StudentDetailView.tsx', ['重新授权', '雅思目标分和基础分', 'AI 功能权限', '题库数据', '语料库数据', 'TrendLineChart']],
+    ['RecordModule.tsx', ['练习记录', '模考记录', '听力', '阅读', '写作', '口语', '查看答题卡', '查看答案解析', '查看学生作文', 'InlineSpeakingAudioPlayer']],
+    ['HomeworkModule.tsx', ['雅思题库作业', '雅思语料库作业', '布置作业', '进行中', '已截止', 'ia-hw-grid']],
+    ['HomeworkWizardModal.tsx', ['homework-wizard-stepper', '做题', '精听', '口语', '学习模式', '测试模式', '开启切屏检测']],
+    ['HomeworkDetailView.tsx', ['返回作业列表', '作答管控', '任务汇总', '截止未提交', '保存批阅']],
+    ['PaperModule.tsx', ['三科组卷', '单科组卷', '含启用 Test', '无启用 Test', '还没有创建任何套题', 'Test名称']],
+    ['SchoolExamModule.tsx', ['模考管理', '发布模考', '导出模考数据', '模考配置', '作答管控', '成绩汇总', '切屏次数']],
+    ['CampusAndQuotaModule.tsx', ['新增合作机构', '共享账号', '独占账号', 'license-pool-split-banner', '已过期批次', '暂无独占账号批次', '新增模考次数批次']],
     ['BrandingModule.tsx', ['Logo 设置', '侧栏宣传', '实时视觉预览', '保存品牌设置']],
   ]
 

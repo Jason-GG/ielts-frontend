@@ -23,22 +23,48 @@ export interface AdminMenuItemConfig {
     | 'mockQuota'
     | 'branding'
   roles: AdminRole[]
-  group: 'teaching' | 'exam' | 'operations'
+  group: 'core' | 'admin'
 }
 
+// Sidebar order matches live ieltspartner.com:
+// Core 7: 班级管理, 做题记录, 我的学生, 布置作业, 账号池管理, 套题组卷, 学校模考
+// Extended Admin: 教师管理, 模考额度, 品牌设置, 机构管理
 export const ADMIN_MENU_ITEMS: AdminMenuItemConfig[] = [
-  { key: 'clazz', name: '班级管理', icon: 'clazz', roles: ['admin', 'campus_admin', 'tutor'], group: 'teaching' },
-  { key: 'teacher', name: '教师管理', icon: 'teacher', roles: ['admin', 'campus_admin'], group: 'teaching' },
-  { key: 'student', name: '我的学生', icon: 'student', roles: ['admin', 'campus_admin', 'tutor'], group: 'teaching' },
-  { key: 'record', name: '做题记录', icon: 'record', roles: ['admin', 'campus_admin', 'tutor'], group: 'teaching' },
-  { key: 'homework', name: '布置作业', icon: 'homework', roles: ['admin', 'campus_admin', 'tutor'], group: 'teaching' },
-  { key: 'paper', name: '套题组卷', icon: 'paper', roles: ['admin', 'campus_admin', 'tutor'], group: 'exam' },
-  { key: 'schoolExam', name: '学校模考', icon: 'schoolExam', roles: ['admin', 'campus_admin', 'tutor'], group: 'exam' },
-  { key: 'campus', name: '机构管理', icon: 'campus', roles: ['admin'], group: 'operations' },
-  { key: 'licensePool', name: '账号池管理', icon: 'licensePool', roles: ['admin', 'campus_admin'], group: 'operations' },
-  { key: 'mockQuota', name: '模考额度', icon: 'mockQuota', roles: ['admin', 'campus_admin'], group: 'operations' },
-  { key: 'branding', name: '品牌设置', icon: 'branding', roles: ['admin', 'campus_admin'], group: 'operations' },
+  { key: 'clazz', name: '班级管理', icon: 'clazz', roles: ['admin', 'campus_admin', 'tutor'], group: 'core' },
+  { key: 'record', name: '做题记录', icon: 'record', roles: ['admin', 'campus_admin', 'tutor'], group: 'core' },
+  { key: 'student', name: '我的学生', icon: 'student', roles: ['admin', 'campus_admin', 'tutor'], group: 'core' },
+  { key: 'homework', name: '布置作业', icon: 'homework', roles: ['admin', 'campus_admin', 'tutor'], group: 'core' },
+  { key: 'licensePool', name: '账号池管理', icon: 'licensePool', roles: ['admin', 'campus_admin', 'tutor'], group: 'core' },
+  { key: 'paper', name: '套题组卷', icon: 'paper', roles: ['admin', 'campus_admin', 'tutor'], group: 'core' },
+  { key: 'schoolExam', name: '学校模考', icon: 'schoolExam', roles: ['admin', 'campus_admin', 'tutor'], group: 'core' },
+  { key: 'teacher', name: '教师管理', icon: 'teacher', roles: ['admin', 'campus_admin'], group: 'admin' },
+  { key: 'mockQuota', name: '模考额度', icon: 'mockQuota', roles: ['admin', 'campus_admin'], group: 'admin' },
+  { key: 'branding', name: '品牌设置', icon: 'branding', roles: ['admin', 'campus_admin'], group: 'admin' },
+  { key: 'campus', name: '机构管理', icon: 'campus', roles: ['admin'], group: 'admin' },
 ]
+
+export const IELTS_SCENES = [
+  '日常生活与社交活动',
+  '求职与工作',
+  '旅游与参观',
+  '城市规划与设施建设',
+  '文化与历史交流',
+  '自然与环境保护',
+  '商业与人文研究',
+  '教育与学习',
+  '食品与健康',
+  '科技与自然科学',
+] as const
+
+export const IELTS_QUESTION_TYPES = [
+  '填空',
+  '单选',
+  '配对题',
+  '地图题',
+  '多选题',
+] as const
+
+export const PAGE_SIZE_OPTIONS = [10, 20, 50] as const
 
 export function isAdminPortalRole(role?: string | null): role is AdminRole {
   return role === 'admin' || role === 'campus_admin' || role === 'tutor'
@@ -52,7 +78,7 @@ export function getVisibleMenuItems(role?: string | null): AdminMenuItemConfig[]
 export function getRoleLabelZh(role?: string | null): string {
   if (role === 'admin') return '超级管理员'
   if (role === 'campus_admin') return '机构管理员'
-  if (role === 'tutor') return '授课教师'
+  if (role === 'tutor') return '独立老师'
   return '学生账号'
 }
 
@@ -65,6 +91,24 @@ export function getSubjectLabelZh(subject?: string | null): string {
   if (s === 'mixed' || s === '综合' || s === 'all') return '三科综合'
   if (s === 'corpus' || s === '语料库') return '语料库'
   return subject || '综合'
+}
+
+export function getSourceLabelZh(source?: string | null): string {
+  const s = (source || '').toLowerCase()
+  if (s === 'jijing' || s === '机经') return '机经'
+  if (s === 'cambridge' || s === '剑雅') return '剑雅'
+  if (s === 'custom_paper') return '自定义套题'
+  return source || '剑雅'
+}
+
+export function getHomeworkTypeLabelZh(hwType?: string | null): string {
+  const t = (hwType || '').toLowerCase()
+  if (t === 'practice') return '做题'
+  if (t === 'intensive') return '精听'
+  if (t === 'speaking') return '口语'
+  if (t === 'corpus_learn') return '学习模式'
+  if (t === 'corpus_test') return '测试模式'
+  return hwType || '做题'
 }
 
 export function formatAdminDate(iso?: string | null, withTime = false): string {
@@ -145,11 +189,6 @@ export function summarizeMockQuotaBatches(batches: AdminMockQuotaBatch[], nowMs 
   }
 }
 
-/**
- * Parse pasted CSV / TSV / comma-separated lines for batch student import.
- * Supported column order: 姓名, 用户名(可选), 手机号(可选), 邮箱(可选), 目标分(可选)
- * Skips blank lines and obvious header rows.
- */
 export function parseBatchImportLines(rawText: string): BatchImportStudentRow[] {
   const lines = rawText
     .split(/\r?\n/)
@@ -193,9 +232,6 @@ export function parseBatchImportLines(rawText: string): BatchImportStudentRow[] 
   return rows
 }
 
-/**
- * Resolve direct practice URL for a student homework assignment.
- */
 export function buildStudentHomeworkLaunchUrl(item: Pick<StudentHomeworkItem, 'resource_type' | 'resource_id' | 'test_id' | 'section_id'>): string {
   const rType = (item.resource_type || '').toLowerCase()
   const rId = String(item.resource_id || '').trim()
@@ -230,4 +266,21 @@ export function buildStudentHomeworkLaunchUrl(item: Pick<StudentHomeworkItem, 'r
       : `/practice/test/${numericTestId}`
   }
   return '/bank/listening'
+}
+
+export function exportRowsToCsv(filename: string, headers: string[], rows: Array<Array<string | number | null | undefined>>): void {
+  const escapeCell = (val: string | number | null | undefined) => {
+    const s = val === null || val === undefined ? '' : String(val)
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+  }
+  const csv = [headers.map(escapeCell).join(','), ...rows.map((r) => r.map(escapeCell).join(','))].join('\r\n')
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename.endsWith('.csv') ? filename : `${filename}.csv`
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
 }

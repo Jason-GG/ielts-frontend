@@ -19,6 +19,32 @@ export interface TeacherPermissions {
   can_manage_papers: boolean
 }
 
+export interface StudentSkillScores {
+  overall?: number | null
+  listening?: number | null
+  reading?: number | null
+  writing?: number | null
+  speaking?: number | null
+}
+
+export interface StudentAiPermissions {
+  speaking_ai: boolean
+  writing_ai: boolean
+}
+
+export interface HomeworkControls {
+  show_correct_answer: boolean
+  show_explanation: boolean
+  show_transcript: boolean
+  anti_cheat_screen_switch: boolean
+}
+
+export interface SchoolExamControls {
+  show_correct_answer: boolean
+  show_explanation: boolean
+  show_transcript: boolean
+}
+
 export interface AdminUserProfile {
   id: number
   username: string
@@ -118,6 +144,7 @@ export interface AdminClassMember {
   id: number
   username: string
   display_name: string
+  english_name?: string | null
   phone?: string | null
   email?: string | null
   target_band: number
@@ -157,20 +184,27 @@ export interface AdminStudent {
   institution_id?: number | null
   username: string
   display_name: string
+  english_name?: string | null
   phone?: string | null
   email?: string | null
   target_band: number
+  base_scores?: StudentSkillScores
+  target_scores?: StudentSkillScores
+  ai_permissions?: StudentAiPermissions
   status: 'active' | 'disabled'
   is_active: boolean
   auth_status: StudentAuthStatus
   auth_expires_at?: string | null
   license_batch_id?: number | null
   teacher_id?: number | null
+  teacher_ids?: number[]
   teacher_name?: string | null
+  teachers?: Array<{ id: number; display_name: string; username?: string }>
   class_ids: number[]
   class_names: string[]
   attempt_count: number
   avg_band?: number | null
+  last_login_at?: string | null
   last_active_at?: string | null
   notes?: string | null
   created_at: string
@@ -183,12 +217,49 @@ export interface AdminStudentCounts {
   expired: number
 }
 
+export interface StudentTrendSeries {
+  name: string
+  points: Array<number | null>
+}
+
+export interface StudentWeeklyBankRow {
+  subject: string
+  part: string
+  attempts: number
+  questions: number
+  avg_accuracy: number
+  avg_duration: number
+}
+
+export interface StudentCorpusRecord {
+  id?: number
+  book_id: string
+  book_title: string
+  subject: string
+  word_count: number
+  correct_count: number
+  accuracy: number
+  duration_seconds: number
+  created_at: string
+}
+
+export interface StudentAnalyticsBundle {
+  weeks: string[]
+  part_trends: StudentTrendSeries[]
+  question_type_trends: StudentTrendSeries[]
+  this_week_bank: StudentWeeklyBankRow[]
+  this_week_corpus: StudentCorpusRecord[]
+}
+
 export interface AdminStudentProfile {
   student: AdminStudent
   classes: Array<{ id: number; name: string }>
   teachers: Array<{ id: number; display_name: string }>
   recent_records: AdminRecord[]
+  mock_records: AdminRecord[]
   homework: StudentHomeworkItem[]
+  corpus_records: StudentCorpusRecord[]
+  analytics: StudentAnalyticsBundle
 }
 
 export interface AdminRecord {
@@ -196,11 +267,25 @@ export interface AdminRecord {
   student_id: number
   student_name: string
   student_username?: string
+  student_english_name?: string | null
   class_names: string[]
   test_id?: number | null
   section_id?: number | null
+  section_number?: number | null
+  part_label?: string
   test_title: string
   subject: 'listening' | 'reading' | 'writing' | 'speaking' | 'mixed' | string
+  record_kind?: 'practice' | 'mock' | string
+  practice_type?: 'single_part' | 'single_subject' | 'three_subjects' | string
+  source_type?: 'cambridge' | 'jijing' | string
+  scene?: string | null
+  question_type?: string | null
+  speaking_part?: string | null
+  speaking_topic?: string | null
+  audio_url?: string | null
+  mock_exam_name?: string | null
+  writing_status?: string | null
+  writing_dimensions?: Record<string, number>
   score: number
   total_questions: number
   accuracy: number
@@ -239,6 +324,8 @@ export interface HomeworkResourceOption {
   subtitle?: string
   test_id?: number | null
   section_id?: number | null
+  total_words?: number
+  question_count?: number
 }
 
 export interface AdminHomework {
@@ -247,6 +334,11 @@ export interface AdminHomework {
   title: string
   description: string
   subject: string
+  homework_category: 'bank' | 'corpus'
+  homework_type: string
+  exam_category?: string
+  corpus_subject?: string | null
+  controls: HomeworkControls
   resource_type: string
   resource_id: string
   resource_title: string
@@ -261,6 +353,7 @@ export interface AdminHomework {
   total_assigned: number
   completed_count: number
   graded_count: number
+  total_screen_switches: number
   created_at: string
 }
 
@@ -269,15 +362,35 @@ export interface AdminHomeworkSubmission {
   homework_id: number
   student_id: number
   student_name: string
+  student_english_name?: string | null
   student_username?: string
   class_name?: string | null
   status: 'pending' | 'in_progress' | 'submitted' | 'graded' | string
   score?: number | null
+  accuracy?: number | null
   band_score?: number | null
+  screen_switch_count: number
+  lock_count: number
+  progress_percent: number
   teacher_comment?: string | null
   submitted_at?: string | null
   graded_at?: string | null
   attempt_id?: number | null
+}
+
+export interface AdminHomeworkSummary {
+  total: number
+  not_started: number
+  in_progress: number
+  completed: number
+  overdue_unsubmitted: number
+  total_screen_switches: number
+}
+
+export interface AdminHomeworkDetailBundle {
+  homework: AdminHomework
+  submissions: AdminHomeworkSubmission[]
+  summary: AdminHomeworkSummary
 }
 
 export interface StudentHomeworkItem {
@@ -286,6 +399,8 @@ export interface StudentHomeworkItem {
   title: string
   description?: string
   subject: string
+  homework_category?: string
+  homework_type?: string
   resource_type: string
   resource_id: string
   resource_title: string
@@ -294,7 +409,10 @@ export interface StudentHomeworkItem {
   due_at?: string | null
   status: 'pending' | 'in_progress' | 'submitted' | 'graded' | string
   score?: number | null
+  accuracy?: number | null
   band_score?: number | null
+  screen_switch_count?: number
+  progress_percent?: number
   teacher_comment?: string | null
   submitted_at?: string | null
   test_id?: number | null
@@ -312,26 +430,39 @@ export interface AdminPaperSectionOption {
   question_count: number
 }
 
+export interface AdminPaperTestUnit {
+  name: string
+  enabled: boolean
+  section_ids: number[]
+}
+
 export interface AdminPaper {
   id: number
   institution_id?: number | null
   title: string
   description: string
+  paper_mode: 'three_subjects' | 'single'
   exam_type: 'Academic' | 'General' | string
   subject: string
+  test_name: string
+  tests: AdminPaperTestUnit[]
   section_ids: number[]
   sections: AdminPaperSectionOption[]
   total_questions: number
   is_enabled: boolean
   creator_name?: string | null
   created_at: string
+  updated_at?: string | null
 }
 
 export interface AdminSchoolExam {
   id: number
   institution_id?: number | null
   title: string
-  exam_type: 'Academic' | 'General' | string
+  exam_type: 'Academic' | 'General' | 'full_mock' | 'listening' | 'reading' | 'writing' | 'placement' | string
+  subject: string
+  source_type: string
+  content_mode: string
   paper_id?: number | null
   test_id?: number | null
   paper_title: string
@@ -340,10 +471,15 @@ export interface AdminSchoolExam {
   start_time?: string | null
   end_time?: string | null
   duration_minutes: number
-  status: 'draft' | 'published' | 'closed' | string
+  anti_cheat_enabled: boolean
+  lock_on_switch_limit: boolean
+  switch_limit: number
+  controls: SchoolExamControls
+  status: 'draft' | 'scheduled' | 'published' | 'ongoing' | 'completed' | 'closed' | string
   candidate_count: number
   completed_count: number
   avg_band?: number | null
+  creator_name?: string | null
   notes?: string | null
   created_at: string
 }
@@ -352,10 +488,17 @@ export interface AdminSchoolExamCandidate {
   id: number
   student_id: number
   student_name: string
+  student_english_name?: string | null
   student_username?: string
   class_name?: string | null
-  status: 'not_started' | 'in_progress' | 'submitted' | 'graded' | string
+  status: 'registered' | 'not_started' | 'in_progress' | 'submitted' | 'graded' | string
+  screen_switch_count: number
+  lock_count: number
+  listening_score?: number | null
+  listening_total?: number | null
   listening_band?: number | null
+  reading_score?: number | null
+  reading_total?: number | null
   reading_band?: number | null
   writing_band?: number | null
   speaking_band?: number | null
@@ -370,13 +513,38 @@ export interface AdminLicenseBatch {
   institution_name?: string | null
   batch_name: string
   pool_type: 'exclusive' | 'shared' | string
+  pool_category: 'shared' | 'exclusive'
+  membership_tier?: string
+  source?: string
   total_seats: number
   used_seats: number
+  unactivated_count: number
   duration_days: number
   expires_at?: string | null
   status: 'active' | 'exhausted' | 'expired' | 'disabled' | string
+  effective_status: 'active' | 'exhausted' | 'expired' | 'disabled' | string
   notes?: string | null
   created_at: string
+}
+
+export interface AdminLicenseCategoryStats {
+  total: number
+  authorized: number
+  unauthorized: number
+  unactivated: number
+  active_batches: number
+  expired_batches: number
+}
+
+export interface AdminLicensePoolSummary {
+  total_count: number
+  used_count: number
+  remaining_count: number
+  available_count: number
+  active_batches: number
+  expired_batches: number
+  shared: AdminLicenseCategoryStats
+  exclusive: AdminLicenseCategoryStats
 }
 
 export interface AdminMockQuotaBatch {
@@ -384,6 +552,7 @@ export interface AdminMockQuotaBatch {
   institution_id?: number | null
   institution_name?: string | null
   batch_name: string
+  source?: string
   total_quota: number
   used_quota: number
   expires_at?: string | null
@@ -394,6 +563,7 @@ export interface AdminMockQuotaBatch {
 
 export interface BatchImportStudentRow {
   display_name: string
+  english_name?: string
   username: string
   phone?: string
   email?: string
