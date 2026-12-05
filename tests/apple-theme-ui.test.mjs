@@ -1,0 +1,162 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(__dirname, '..')
+
+test('src/index.css defines Apple editorial tokens and preserves Official CD IELTS .exam-shell intact', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'src', 'index.css'), 'utf8')
+
+  for (const token of [
+    '--color-brand-600: #0071e3',
+    '--color-brand-500: #0077ed',
+    '--color-brand-700: #0066cc',
+    '--color-surface-alt: #f5f5f7',
+    '--color-ink-900: #1d1d1f',
+    '--color-hairline: #d2d2d7',
+    'SF Pro Display',
+    '.apple-glass-nav',
+    '.apple-glass-dropdown',
+    '.apple-pill-primary',
+    '.apple-pill-outline',
+    '.apple-pill-outline-dark',
+  ]) {
+    assert.equal(css.includes(token), true, `src/index.css missing Apple theme token/class: ${token}`)
+  }
+
+  for (const examToken of [
+    '.exam-shell',
+    '.exam-theme-high-contrast',
+    '.exam-theme-yellow-on-black',
+    '.exam-text-standard',
+    '.exam-text-large',
+    '.exam-text-xlarge',
+    '.exam-highlight',
+  ]) {
+    assert.equal(css.includes(examToken), true, `src/index.css must preserve exam shell class: ${examToken}`)
+  }
+})
+
+test('Header.tsx implements single-row frosted-glass nav, mobile drawer, and preserves all routes & actions', () => {
+  const header = fs.readFileSync(path.join(ROOT, 'src', 'components', 'layout', 'Header.tsx'), 'utf8')
+
+  for (const token of [
+    'apple-glass-nav',
+    'apple-glass-dropdown',
+    'data-testid="link-teacher-platform"',
+    'data-testid="btn-student-homework"',
+    'data-testid="btn-mobile-menu"',
+    'data-testid="mobile-nav-drawer"',
+    '点对点英语学习网',
+    '首页',
+    '雅思语料库',
+    '口语题库',
+    '剑雅题库',
+    '机经题库',
+    '套题模考',
+    '听阅自学营',
+    '/corpus/listening',
+    '/corpus/reading',
+    '/corpus/listening-training',
+    '/speaking',
+    '/speaking/mock',
+    '/bank/listening',
+    '/bank/reading-a',
+    '/bank/reading-g',
+    '/bank/writing-a',
+    '/bank/writing-g',
+    '/bank/full-dictation',
+    '/jijing',
+    '/jijing/listening',
+    '/jijing/reading',
+    '/jijing/writing',
+    '/sets/practice-a',
+    '/sets/practice-g',
+    '/sets/full-mock-a',
+    '/sets/full-mock-g',
+    '/sets/generate',
+    '/sets/jijing-a',
+    '/self-study-camp',
+    '/admin',
+    '教学管理平台',
+    '机构/老师入驻',
+    '我的作业',
+  ]) {
+    assert.equal(header.includes(token), true, `Header.tsx missing expected token/route: ${token}`)
+  }
+})
+
+test('Layout.tsx supports full-bleed homepage and responsive constrained inner container', () => {
+  const layout = fs.readFileSync(path.join(ROOT, 'src', 'components', 'layout', 'Layout.tsx'), 'utf8')
+  assert.equal(layout.includes("location.pathname === '/'"), true)
+  assert.equal(layout.includes('max-w-[1240px]'), true)
+  assert.equal(layout.includes('px-[70px]'), false, 'Layout.tsx should not use rigid px-[70px] padding')
+})
+
+test('Home.tsx implements Apple editorial hero, color-blocked carousel, split band, and 2-up promo grid for all categories', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'Home.tsx'), 'utf8')
+
+  for (const token of [
+    'data-testid="home-hero"',
+    'data-testid="home-live-stats"',
+    'data-testid="home-editorial-carousel"',
+    'data-testid="carousel-toggle-play"',
+    'data-testid="carousel-dots"',
+    'data-testid="home-split-feature"',
+    'data-testid="home-promo-grid"',
+    'getHomeSummary',
+    '点对点雅思',
+    'apple-pill-primary',
+    'apple-pill-outline',
+    '/corpus/listening',
+    '/corpus/listening-training',
+    '/bank/listening',
+    '/bank/full-dictation',
+    '/bank/reading-a',
+    '/bank/reading-g',
+    '/bank/writing-a',
+    '/bank/writing-g',
+    '/speaking',
+    '/speaking/mock',
+    '/jijing',
+    '/jijing/listening',
+    '/sets/full-mock-a',
+    '/sets/generate',
+    '/self-study-camp',
+    '/admin',
+  ]) {
+    assert.equal(home.includes(token), true, `Home.tsx missing expected editorial section or route: ${token}`)
+  }
+})
+
+test('Footer.tsx implements Apple-style #f5f5f7 footnotes and 5-column directory with real links', () => {
+  const footer = fs.readFileSync(path.join(ROOT, 'src', 'components', 'layout', 'Footer.tsx'), 'utf8')
+
+  for (const token of [
+    'bg-surface-alt',
+    'border-hairline',
+    'lg:grid-cols-5',
+    '剑雅题库',
+    '雅思语料库',
+    '口语备考',
+    '机经题库',
+    '套题模考',
+    '自学与教学服务',
+    '关于点对点',
+    '粤ICP备14060018',
+    'eric@itongzhuo.com',
+    'to="/bank/listening"',
+    'to="/corpus/listening"',
+    'to="/speaking"',
+    'to="/jijing"',
+    'to="/sets/full-mock-a"',
+    'to="/self-study-camp"',
+    'to="/admin"',
+  ]) {
+    assert.equal(footer.includes(token), true, `Footer.tsx missing expected directory element: ${token}`)
+  }
+  assert.equal(footer.includes('bg-navy-900'), false, 'Footer.tsx should replace legacy dark navy background')
+})

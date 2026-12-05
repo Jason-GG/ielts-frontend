@@ -58,13 +58,14 @@ export function QuestionBankList({ title, books, types, scenes, loading }: Quest
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-xl font-bold text-ink-900">{title}</h1>
-        <span className="text-xs text-ink-400">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+        <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-ink-900">{title}</h1>
+        <span className="text-[12.5px] text-ink-500">
           共 {filteredBooks.length} 本真题册 · 点击任意题组进入在线做题与自动批改
         </span>
       </div>
-      <div className="mb-5 divide-y divide-ink-400/10 rounded-2xl border border-ink-400/15 bg-surface p-4 shadow-sm">
+
+      <div className="mb-5 divide-y divide-hairline/60 rounded-2xl border border-hairline/80 bg-surface px-5 py-2 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
         <FilterChips label="题型" options={typeOptions} value={typeFilter} onChange={setTypeFilter} />
         {sceneOptions && (
           <FilterChips label="场景" options={sceneOptions} value={sceneFilter} onChange={setSceneFilter} />
@@ -73,36 +74,43 @@ export function QuestionBankList({ title, books, types, scenes, loading }: Quest
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-ink-400/15 bg-surface p-8 text-center text-sm text-ink-400">
+        <div className="rounded-2xl border border-hairline/80 bg-surface p-10 text-center text-sm text-ink-500">
           正在从数据库加载真题题库...
         </div>
       ) : filteredBooks.length === 0 ? (
-        <div className="rounded-2xl border border-ink-400/15 bg-surface p-8 text-center text-sm text-ink-400">
+        <div className="rounded-2xl border border-hairline/80 bg-surface p-10 text-center text-sm text-ink-500">
           当前筛选条件下暂无匹配题目，请切换筛选标签重试。
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3.5">
           {filteredBooks.map((book, i) => (
             <Accordion
               key={book.id}
               defaultOpen={i === 0}
               header={
-                <span>
-                  <span className="font-bold">{book.title}</span>
-                  <span className="ml-2 text-xs text-brand-600/70">{book.subtitle}</span>
+                <span className="flex flex-wrap items-baseline gap-2">
+                  <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink-900">
+                    {book.title}
+                  </span>
+                  {book.subtitle && (
+                    <span className="text-[12px] font-normal text-ink-500">{book.subtitle}</span>
+                  )}
                 </span>
               }
             >
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
                 {book.tests.map((test) => (
-                  <div key={test.id} className="rounded-xl bg-surface-alt/60 p-3">
-                    <div className="mb-2 flex items-center justify-between">
-                      <h4 className="text-sm font-semibold text-ink-800">{test.title}</h4>
+                  <div
+                    key={test.id}
+                    className="rounded-2xl border border-hairline/60 bg-surface-alt/70 p-3.5"
+                  >
+                    <div className="mb-2.5 flex items-center justify-between gap-2">
+                      <h4 className="text-[13.5px] font-semibold text-ink-900">{test.title}</h4>
                       {test.testId && (
                         <button
                           type="button"
                           onClick={() => navigate(`/practice/test/${test.testId}`)}
-                          className="text-[11px] font-medium text-brand-600 hover:underline"
+                          className="text-[11.5px] font-medium text-brand-700 transition-colors hover:text-brand-600 hover:underline"
                         >
                           整套模考 ›
                         </button>
@@ -110,8 +118,14 @@ export function QuestionBankList({ title, books, types, scenes, loading }: Quest
                     </div>
                     <div className="flex flex-col gap-2">
                       {test.parts.map((part) => (
-                        <div key={part.id} className="rounded-lg border border-ink-400/15 bg-surface p-2.5">
-                          <div className="mb-1.5 truncate text-xs font-medium text-ink-600" title={part.title}>
+                        <div
+                          key={part.id}
+                          className="rounded-xl border border-hairline/70 bg-surface p-2.5"
+                        >
+                          <div
+                            className="mb-1.5 truncate text-[12px] font-medium text-ink-700"
+                            title={part.title}
+                          >
                             {part.title}
                           </div>
                           <div className="flex flex-col gap-1.5">
@@ -120,10 +134,14 @@ export function QuestionBankList({ title, books, types, scenes, loading }: Quest
                                 key={item.id}
                                 type="button"
                                 onClick={() => handleItemClick(item, test.testId, part.sectionId)}
-                                className="flex items-center justify-between rounded-full bg-surface-alt px-3 py-1.5 text-xs transition hover:bg-brand-50"
+                                className="flex items-center justify-between gap-2 rounded-full bg-surface-alt px-3 py-1.5 text-[12px] text-ink-900 transition-colors hover:bg-brand-50 hover:text-brand-700"
                               >
-                                <span>
-                                  {item.type && <span className="mr-1 font-medium text-brand-600">{item.type}</span>}
+                                <span className="truncate">
+                                  {item.type && (
+                                    <span className="mr-1.5 font-medium text-brand-600">
+                                      {item.type}
+                                    </span>
+                                  )}
                                   {item.label}
                                 </span>
                                 <StatusPill status={item.status} />

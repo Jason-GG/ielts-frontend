@@ -7,9 +7,9 @@ interface FilterChipsProps {
 
 export function FilterChips({ label, options, value, onChange }: FilterChipsProps) {
   return (
-    <div className="flex flex-wrap items-center gap-2 py-1.5">
-      <span className="w-20 shrink-0 text-sm text-ink-600">{label}</span>
-      <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap items-center gap-2 py-2.5">
+      <span className="w-16 shrink-0 text-[13px] font-medium text-ink-500 sm:w-20">{label}</span>
+      <div className="flex flex-wrap gap-1.5">
         {options.map((option) => {
           const active = option === value
           return (
@@ -19,8 +19,8 @@ export function FilterChips({ label, options, value, onChange }: FilterChipsProp
               onClick={() => onChange(option)}
               className={
                 active
-                  ? 'rounded-full bg-brand-600 px-3 py-1 text-xs text-white'
-                  : 'rounded-full bg-surface-alt px-3 py-1 text-xs text-ink-600 hover:bg-brand-50'
+                  ? 'rounded-full bg-brand-600 px-3.5 py-1 text-[12px] font-medium text-white shadow-xs transition-colors'
+                  : 'rounded-full bg-surface-alt px-3.5 py-1 text-[12px] font-normal text-ink-700 transition-colors hover:bg-[#e8e8ed] hover:text-ink-900'
               }
             >
               {option}

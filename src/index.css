@@ -1,41 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  /* violet-based brand palette (no pure black surfaces) */
-  --color-brand-50: #f5f3ff;
-  --color-brand-100: #ebe7fd;
-  --color-brand-200: #d4c9fa;
-  --color-brand-300: #b3a0f3;
-  --color-brand-400: #9579ec;
-  --color-brand-500: #7c6cf0;
-  --color-brand-600: #6952e0;
-  --color-brand-700: #5640c0;
-  --color-brand-800: #43339a;
-  --color-brand-900: #2e2470;
+  /* Apple-inspired minimalist editorial palette */
+  --color-brand-50: #f0f7ff;
+  --color-brand-100: #e0f0ff;
+  --color-brand-200: #b8dcff;
+  --color-brand-300: #80c0ff;
+  --color-brand-400: #2997ff;
+  --color-brand-500: #0077ed;
+  --color-brand-600: #0071e3;
+  --color-brand-700: #0066cc;
+  --color-brand-800: #004f9e;
+  --color-brand-900: #003a75;
 
-  --color-ink-900: #1f1f29;
-  --color-ink-800: #33333f;
-  --color-ink-600: #5e5e6b;
-  --color-ink-400: #8f8f9a;
+  --color-ink-900: #1d1d1f;
+  --color-ink-800: #2d2d30;
+  --color-ink-700: #424245;
+  --color-ink-600: #515154;
+  --color-ink-500: #6e6e73;
+  --color-ink-400: #86868b;
+  --color-ink-300: #d2d2d7;
 
   --color-surface: #ffffff;
-  --color-surface-alt: #f0f0f0;
+  --color-surface-alt: #f5f5f7;
+  --color-hairline: #d2d2d7;
+  --color-obsidian: #1d1d1f;
 
-  /* landing-page accent set: orange CTA, lavender hero panel, violet decorative circles */
-  --color-accent-50: #fff4ec;
-  --color-accent-100: #ffe3cc;
-  --color-accent-500: #f97316;
-  --color-accent-600: #ea580c;
+  /* Harmonized CTA accent tokens mapped to Apple signature blue */
+  --color-accent-50: #eff6ff;
+  --color-accent-100: #dbeafe;
+  --color-accent-500: #0071e3;
+  --color-accent-600: #0077ed;
 
-  --color-lavender-50: #f5f3ff;
-  --color-lavender-100: #ebe7fd;
-  --color-violet-300: #c4b8f7;
-  --color-violet-500: #7c6cf0;
-  --color-violet-600: #6952e0;
+  /* Legacy alias tokens mapped harmoniously to Apple neutrals */
+  --color-lavender-50: #f5f5f7;
+  --color-lavender-100: #ebebf0;
+  --color-navy-900: #1d1d1f;
 
-  --color-navy-900: #19152e;
-
-  --font-sans: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
 }
 
 html,
@@ -47,8 +49,82 @@ body,
 
 body {
   background-color: var(--color-surface-alt);
-  color: var(--color-ink-800);
+  color: var(--color-ink-900);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Apple-inspired frosted glass & editorial utilities */
+.apple-glass-nav {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-glass-dropdown {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+}
+
+.apple-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #0071e3;
+  color: #ffffff;
+  font-weight: 500;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.apple-pill-primary:hover {
+  background-color: #0077ed;
+}
+
+.apple-pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid #0071e3;
+  background-color: transparent;
+  color: #0071e3;
+  font-weight: 500;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.apple-pill-outline:hover {
+  background-color: #0071e3;
+  color: #ffffff;
+}
+
+.apple-pill-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid #2997ff;
+  background-color: transparent;
+  color: #2997ff;
+  font-weight: 500;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.apple-pill-outline-dark:hover {
+  background-color: #2997ff;
+  color: #ffffff;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* ==========================================================================
