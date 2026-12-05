@@ -20,6 +20,18 @@ function loadExamHelpers() {
   return cachedHelpersPromise
 }
 
+let cachedAutoplayPromise = null
+function loadListeningAutoplay() {
+  if (!cachedAutoplayPromise) {
+    const tsPath = path.join(ROOT, 'src', 'components', 'exam', 'listeningAutoplay.ts')
+    const source = fs.readFileSync(tsPath, 'utf8')
+    const stripped = stripTypeScriptTypes(source)
+    const encoded = Buffer.from(stripped, 'utf8').toString('base64')
+    cachedAutoplayPromise = import(`data:text/javascript;base64,${encoded}`)
+  }
+  return cachedAutoplayPromise
+}
+
 test('App.tsx renders /practice/test/:testId and /practice/generated/:setId outside marketing <Layout />', () => {
   const appSource = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8')
   const layoutStart = appSource.indexOf('<Route element={<Layout />}>')
@@ -222,4 +234,379 @@ test('countdown durations, TFNG normalization, and duplicate number stripping wo
   const norm = helpers.normalizeTfngOptionLabel('TRUE', 'TRUE — if the statement agrees with the information')
   assert.equal(norm.shortLabel, 'TRUE')
   assert.equal(norm.legend, 'if the statement agrees with the information')
+})
+
+function createMockAudio(opts = {}) {
+  const listeners = new Map()
+  let playCount = 0
+  let pauseCount = 0
+  let loadCount = 0
+
+  const audio = {
+    readyState: opts.readyState ?? 4,
+    networkState: opts.networkState,
+    paused: opts.paused ?? true,
+    currentTime: opts.currentTime ?? 0,
+    playbackRate: 1.0,
+    volume: 1.0,
+    play() {
+      playCount += 1
+      if (opts.onPlayCall) {
+        return opts.onPlayCall(playCount, audio)
+      }
+      audio.paused = false
+      return Promise.resolve()
+    },
+    pause() {
+      pauseCount += 1
+      audio.paused = true
+    },
+    load() {
+      loadCount += 1
+      audio.readyState = 0
+      audio.paused = true
+      audio.currentTime = 0
+    },
+    addEventListener(type, fn) {
+      if (!listeners.has(type)) listeners.set(type, new Set())
+      listeners.get(type).add(fn)
+    },
+    removeEventListener(type, fn) {
+      listeners.get(type)?.delete(fn)
+    },
+    emit(type) {
+      for (const fn of Array.from(listeners.get(type) || [])) {
+        fn()
+      }
+    },
+    getCounts() {
+      return {
+        playCount,
+        pauseCount,
+        loadCount,
+        listenerCount: Array.from(listeners.values()).reduce((sum, s) => sum + s.size, 0),
+      }
+    },
+  }
+  return audio
+}
+
+test('shouldAutoTriggerListeningAudio enforces listening-only, valid URL, and pause/result suppression', async () => {
+  const autoplay = await loadListeningAutoplay()
+
+  assert.equal(
+    autoplay.shouldAutoTriggerListeningAudio({
+      isListening: true,
+      audioStreamUrl: '/api/sections/18/audio',
+      audioExists: true,
+      isPaused: false,
+      hasResult: false,
+    }),
+    true,
+  )
+  // Allowed when audioExists is omitted (undefined) as long as stream URL is valid
+  assert.equal(
+    autoplay.shouldAutoTriggerListeningAudio({
+      isListening: true,
+      audioStreamUrl: '/api/sections/18/audio',
+      isPaused: false,
+      hasResult: false,
+    }),
+    true,
+  )
+  // Suppressed when paused
+  assert.equal(
+    autoplay.shouldAutoTriggerListeningAudio({
+      isListening: true,
+      audioStreamUrl: '/api/sections/18/audio',
+      audioExists: true,
+      isPaused: true,
+      hasResult: false,
+    }),
+    false,
+  )
+  // Suppressed in post-submission review mode
+  assert.equal(
+    autoplay.shouldAutoTriggerListeningAudio({
+      isListening: true,
+      audioStreamUrl: '/api/sections/18/audio',
+      audioExists: true,
+      isPaused: false,
+      hasResult: true,
+    }),
+    false,
+  )
+  // Suppressed for non-listening sections or missing audio URL/file
+  assert.equal(
+    autoplay.shouldAutoTriggerListeningAudio({
+      isListening: false,
+      audioStreamUrl: '/api/sections/18/audio',
+      audioExists: true,
+      isPaused: false,
+      hasResult: false,
+    }),
+    false,
+  )
+  assert.equal(
+    autoplay.shouldAutoTriggerListeningAudio({
+      isListening: true,
+      audioStreamUrl: '   ',
+      audioExists: true,
+      isPaused: false,
+      hasResult: false,
+    }),
+    false,
+  )
+  assert.equal(
+    autoplay.shouldAutoTriggerListeningAudio({
+      isListening: true,
+      audioStreamUrl: '/api/sections/18/audio',
+      audioExists: false,
+      isPaused: false,
+      hasResult: false,
+    }),
+    false,
+  )
+})
+
+test('startListeningAutoplay triggers immediately when ready and defers cleanly on readyState 0 without duplicate play() calls', async () => {
+  const autoplay = await loadListeningAutoplay()
+
+  // Immediate trigger when metadata/data already loaded (e.g., cached audio or restart)
+  const readyAudio = createMockAudio({ readyState: 4, currentTime: 42, paused: false })
+  let startedCount = 0
+  let blockedCount = 0
+  let errorCount = 0
+
+  autoplay.startListeningAutoplay(readyAudio, {
+    resetToStart: true,
+    playbackRate: 1.25,
+    volume: 0.8,
+    onStarted: () => {
+      startedCount += 1
+    },
+    onBlocked: () => {
+      blockedCount += 1
+    },
+    onError: () => {
+      errorCount += 1
+    },
+  })
+  await Promise.resolve()
+
+  assert.equal(readyAudio.currentTime, 0)
+  assert.equal(readyAudio.playbackRate, 1.25)
+  assert.equal(readyAudio.volume, 0.8)
+  assert.equal(readyAudio.getCounts().playCount, 1)
+  assert.equal(startedCount, 1)
+  assert.equal(blockedCount, 0)
+  assert.equal(errorCount, 0)
+
+  // Deferred trigger when readyState === 0: waits for loadedmetadata/canplay and never double-plays
+  let resolveDeferredPlay
+  const loadingAudio = createMockAudio({
+    readyState: 0,
+    onPlayCall: () =>
+      new Promise((resolve) => {
+        resolveDeferredPlay = resolve
+      }),
+  })
+  let deferredStarted = 0
+
+  autoplay.startListeningAutoplay(loadingAudio, {
+    resetToStart: true,
+    onStarted: () => {
+      deferredStarted += 1
+    },
+    onBlocked: () => {
+      throw new Error('should not be blocked')
+    },
+    onError: () => {
+      throw new Error('should not error')
+    },
+  })
+
+  assert.equal(loadingAudio.getCounts().playCount, 0, 'play() must wait until media is ready')
+  loadingAudio.readyState = 1
+  loadingAudio.emit('loadedmetadata')
+  loadingAudio.readyState = 3
+  loadingAudio.emit('canplay')
+
+  assert.equal(loadingAudio.getCounts().playCount, 1, 'loadedmetadata + canplay must not cause duplicate play() calls')
+  resolveDeferredPlay()
+  await Promise.resolve()
+  assert.equal(deferredStarted, 1)
+  assert.equal(loadingAudio.getCounts().listenerCount, 0, 'ready listeners must be cleaned up after playback starts')
+})
+
+test('startListeningAutoplay handles NotAllowedError without flagging audioError and ignores cancelled rapid section switches', async () => {
+  const autoplay = await loadListeningAutoplay()
+
+  // Browser autoplay restriction (NotAllowedError) -> calls onBlocked, NOT onError
+  const blockedAudio = createMockAudio({
+    readyState: 3,
+    onPlayCall: () => Promise.reject(Object.assign(new Error('play() failed because the user did not interact'), { name: 'NotAllowedError' })),
+  })
+  let blockedCalls = 0
+  let errorCalls = 0
+  autoplay.startListeningAutoplay(blockedAudio, {
+    resetToStart: true,
+    onStarted: () => {
+      throw new Error('should not start')
+    },
+    onBlocked: () => {
+      blockedCalls += 1
+    },
+    onError: () => {
+      errorCalls += 1
+    },
+  })
+  await new Promise((r) => setTimeout(r, 0))
+  assert.equal(blockedCalls, 1)
+  assert.equal(errorCalls, 0, 'NotAllowedError must never be reported as a media audioError')
+
+  // Genuine media/decode error -> calls onError, NOT onBlocked
+  const brokenAudio = createMockAudio({
+    readyState: 3,
+    onPlayCall: () => Promise.reject(Object.assign(new Error('The element has no supported sources.'), { name: 'NotSupportedError' })),
+  })
+  let realErrorCalls = 0
+  let realBlockedCalls = 0
+  autoplay.startListeningAutoplay(brokenAudio, {
+    resetToStart: true,
+    onStarted: () => {},
+    onBlocked: () => {
+      realBlockedCalls += 1
+    },
+    onError: () => {
+      realErrorCalls += 1
+    },
+  })
+  await new Promise((r) => setTimeout(r, 0))
+  assert.equal(realErrorCalls, 1)
+  assert.equal(realBlockedCalls, 0)
+
+  // Rapid section switch cancellation ignores stale AbortError and detaches listeners
+  let rejectPending
+  const rapidAudio = createMockAudio({
+    readyState: 0,
+    onPlayCall: () =>
+      new Promise((_, reject) => {
+        rejectPending = reject
+      }),
+  })
+  let staleCallbacks = 0
+  const cancelPart1 = autoplay.startListeningAutoplay(rapidAudio, {
+    resetToStart: true,
+    onStarted: () => {
+      staleCallbacks += 1
+    },
+    onBlocked: () => {
+      staleCallbacks += 1
+    },
+    onError: () => {
+      staleCallbacks += 1
+    },
+  })
+  rapidAudio.emit('loadedmetadata')
+  cancelPart1()
+  rejectPending(Object.assign(new Error('The play() request was interrupted by a new load request.'), { name: 'AbortError' }))
+  await new Promise((r) => setTimeout(r, 0))
+  assert.equal(staleCallbacks, 0)
+  assert.equal(rapidAudio.getCounts().listenerCount, 0)
+})
+
+test('attachFirstInteractionAudioUnlock unlocks once on click/keydown while ignoring modifier keys and audio/exam control buttons', async () => {
+  const autoplay = await loadListeningAutoplay()
+  const registered = new Map()
+  const fakeWindow = {
+    addEventListener(type, fn) {
+      if (!registered.has(type)) registered.set(type, new Set())
+      registered.get(type).add(fn)
+    },
+    removeEventListener(type, fn) {
+      registered.get(type)?.delete(fn)
+    },
+    dispatch(type, event) {
+      for (const fn of Array.from(registered.get(type) || [])) {
+        fn({ type, ...event })
+      }
+    },
+  }
+
+  let unlockCount = 0
+  autoplay.attachFirstInteractionAudioUnlock(fakeWindow, () => {
+    unlockCount += 1
+  })
+
+  // Modifier keys and ignored buttons should not trigger unlock
+  fakeWindow.dispatch('keydown', { key: 'Shift' })
+  fakeWindow.dispatch('keydown', { key: 'Escape' })
+  fakeWindow.dispatch('click', {
+    target: { closest: (sel) => (sel === '[data-audio-unlock-ignore="true"]' ? {} : null) },
+  })
+  assert.equal(unlockCount, 0)
+
+  // First normal interaction unlocks once and cleans up all listeners
+  fakeWindow.dispatch('pointerdown', {
+    target: { closest: () => null },
+  })
+  assert.equal(unlockCount, 1)
+
+  fakeWindow.dispatch('click', { target: { closest: () => null } })
+  fakeWindow.dispatch('keydown', { key: 'Enter' })
+  assert.equal(unlockCount, 1)
+  const remainingListeners = Array.from(registered.values()).reduce((sum, s) => sum + s.size, 0)
+  assert.equal(remainingListeners, 0)
+})
+
+test('getNextListeningSectionIndex auto-advances across multi-part listening exams only while active', async () => {
+  const autoplay = await loadListeningAutoplay()
+
+  const fourPartListening = {
+    id: 1,
+    module: 'listening',
+    sections: [
+      { id: 101, section_number: 1, audio_exists: true, audio_stream_url: '/api/sections/101/audio' },
+      { id: 102, section_number: 2, audio_exists: true, audio_stream_url: '/api/sections/102/audio' },
+      { id: 103, section_number: 3, audio_exists: true, audio_stream_url: '/api/sections/103/audio' },
+      { id: 104, section_number: 4, audio_exists: true, audio_stream_url: '/api/sections/104/audio' },
+    ],
+  }
+
+  assert.equal(autoplay.getNextListeningSectionIndex(fourPartListening, 0, { isPaused: false, hasResult: false }), 1)
+  assert.equal(autoplay.getNextListeningSectionIndex(fourPartListening, 2, { isPaused: false, hasResult: false }), 3)
+  assert.equal(autoplay.getNextListeningSectionIndex(fourPartListening, 3, { isPaused: false, hasResult: false }), null)
+  assert.equal(autoplay.getNextListeningSectionIndex(fourPartListening, 0, { isPaused: true, hasResult: false }), null)
+  assert.equal(autoplay.getNextListeningSectionIndex(fourPartListening, 0, { isPaused: false, hasResult: true }), null)
+
+  // Mixed 3-skill exam: never auto-advance from Listening into Reading
+  const mixedExam = {
+    id: 2,
+    module: 'mixed',
+    is_mixed_exam: true,
+    sections: [
+      { id: 201, section_number: 1, section_subject: 'listening', audio_exists: true, audio_stream_url: '/api/sections/201/audio' },
+      { id: 202, section_number: 1, section_subject: 'reading', audio_exists: false, audio_stream_url: '' },
+      { id: 203, section_number: 1, section_subject: 'writing', audio_exists: false, audio_stream_url: '' },
+    ],
+  }
+  assert.equal(autoplay.getNextListeningSectionIndex(mixedExam, 0, { isPaused: false, hasResult: false }), null)
+})
+
+test('ExamTopBar and ExamPracticePage wire listening autoplay, restart nonce, fallback banner, and multi-part advance', () => {
+  const topBarSource = fs.readFileSync(path.join(ROOT, 'src', 'components', 'exam', 'ExamTopBar.tsx'), 'utf8')
+  const practiceSource = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'practice', 'ExamPracticePage.tsx'), 'utf8')
+
+  assert.equal(topBarSource.includes('startListeningAutoplay'), true)
+  assert.equal(topBarSource.includes('shouldAutoTriggerListeningAudio'), true)
+  assert.equal(topBarSource.includes('attachFirstInteractionAudioUnlock'), true)
+  assert.equal(topBarSource.includes('getNextListeningSectionIndex'), true)
+  assert.equal(topBarSource.includes('preload="auto"'), true)
+  assert.equal(topBarSource.includes('data-testid="listening-autoplay-banner"'), true)
+  assert.equal(topBarSource.includes('data-audio-unlock-ignore="true"'), true)
+
+  assert.equal(practiceSource.includes('audioRestartNonce={examRunId}'), true)
+  assert.equal(practiceSource.includes('activeSecIdx={activeSecIdx}'), true)
+  assert.equal(practiceSource.includes('onAutoAdvanceListeningSection={handleAutoAdvanceListeningSection}'), true)
 })

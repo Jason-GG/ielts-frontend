@@ -75,6 +75,7 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
   const [flaggedKeys, setFlaggedKeys] = useState<Set<string>>(() => new Set())
   const [elapsed, setElapsed] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
+  const [examRunId, setExamRunId] = useState(0)
   const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true))
 
   const [loading, setLoading] = useState(true)
@@ -191,6 +192,7 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
         if (cancelled) return
         setExam(data)
         setActiveSecIdx(0)
+        setExamRunId((n) => n + 1)
         const flat = flattenExamQuestions(data.sections, usesQuestionIdKey)
         setActiveQuestionKey(flat[0]?.answerKey ?? null)
         if (data.saved_draft?.answers_json) {
@@ -450,6 +452,25 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
     }
   }
 
+  const handleAutoAdvanceListeningSection = useCallback(
+    (nextSecIdx: number) => {
+      if (!exam) return
+      const curSec = exam.sections[activeSecIdx]
+      const nextSec = exam.sections[nextSecIdx]
+      if (!nextSec) return
+      handleSelectSection(nextSecIdx)
+      const curLabel = curSec ? `Part ${curSec.section_number}` : '当前部分'
+      const nextLabel = `Part ${nextSec.section_number}`
+      setToastNotice(`${curLabel} 音频播放完毕，已自动切换至 ${nextLabel}`)
+      window.setTimeout(() => {
+        setToastNotice((cur) =>
+          cur === `${curLabel} 音频播放完毕，已自动切换至 ${nextLabel}` ? null : cur,
+        )
+      }, 3200)
+    },
+    [exam, activeSecIdx, handleSelectSection],
+  )
+
   function handleRestartExam() {
     setResult(null)
     setScoreModalOpen(false)
@@ -459,6 +480,7 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
     setIsPaused(false)
     setActiveSecIdx(0)
     setActiveQuestionKey(flatQuestions[0]?.answerKey ?? null)
+    setExamRunId((n) => n + 1)
   }
 
   // Highlight & Note callbacks
@@ -600,6 +622,8 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
       <ExamTopBar
         exam={exam}
         activeSection={activeSection}
+        activeSecIdx={activeSecIdx}
+        audioRestartNonce={examRunId}
         user={user}
         isListening={isListening}
         isGeneratedSet={usesQuestionIdKey}
@@ -616,6 +640,7 @@ export function ExamPracticePage({ isGeneratedSet = false, isJijingPart = false 
         onSaveAndExit={handleSaveAndExit}
         onExitDirectly={handleExitBack}
         onRestartExam={handleRestartExam}
+        onAutoAdvanceListeningSection={handleAutoAdvanceListeningSection}
         onOpenOptions={() => setOptionsOpen(true)}
         onToggleNotes={() => setNotesOpen((v) => !v)}
         onOpenScoreModal={() => {

@@ -1,10 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ExamSection, ExamTestDetail, PlatformUser, SubmitExamResponse } from '../../types'
 import { formatCountdownLabel, formatTimeMMSS, getModuleLabelZh } from './examTypes'
+import {
+  attachFirstInteractionAudioUnlock,
+  classifyAudioPlayError,
+  getNextListeningSectionIndex,
+  hasValidAudioSource,
+  shouldAutoTriggerListeningAudio,
+  startListeningAutoplay,
+} from './listeningAutoplay'
 
 interface ExamTopBarProps {
   exam: ExamTestDetail
   activeSection: ExamSection
+  activeSecIdx: number
+  audioRestartNonce?: number
   user: PlatformUser | null
   isListening: boolean
   isGeneratedSet: boolean
@@ -21,6 +31,7 @@ interface ExamTopBarProps {
   onSaveAndExit: () => void
   onExitDirectly: () => void
   onRestartExam: () => void
+  onAutoAdvanceListeningSection?: (nextSecIdx: number) => void
   onOpenOptions: () => void
   onToggleNotes: () => void
   onOpenScoreModal: () => void
@@ -32,6 +43,8 @@ const SPEED_OPTIONS = [0.75, 1.0, 1.25, 1.5]
 export function ExamTopBar({
   exam,
   activeSection,
+  activeSecIdx,
+  audioRestartNonce = 0,
   user,
   isListening,
   isGeneratedSet,
@@ -48,6 +61,7 @@ export function ExamTopBar({
   onSaveAndExit,
   onExitDirectly,
   onRestartExam,
+  onAutoAdvanceListeningSection,
   onOpenOptions,
   onToggleNotes,
   onOpenScoreModal,
@@ -57,6 +71,12 @@ export function ExamTopBar({
 
   // Inline listening audio player state
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const lastAudioSrcRef = useRef<string | null>(null)
+  const activeAutoplayCancelRef = useRef<(() => void) | null>(null)
+  const autoplayPendingRef = useRef(false)
+  const resumeAudioAfterPauseRef = useRef(false)
+  const prevIsPausedRef = useRef(isPaused)
+
   const [isPlaying, setIsPlaying] = useState(false)
   const [audioCurrent, setAudioCurrent] = useState(0)
   const [audioDuration, setAudioDuration] = useState(0)
@@ -64,61 +84,331 @@ export function ExamTopBar({
   const [volume, setVolume] = useState(1.0)
   const [muted, setMuted] = useState(false)
   const [audioError, setAudioError] = useState(false)
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false)
 
-  // Reset audio playback cleanly when switching sections
+  const hasResult = Boolean(result)
+  const hasAudioSource = hasValidAudioSource(activeSection.audio_stream_url, activeSection.audio_exists)
+
+  // Mutable refs keep latest controls & flags visible inside lifecycle callbacks without forcing audio resets
+  const playbackRateRef = useRef(playbackRate)
+  const volumeRef = useRef(volume)
+  const mutedRef = useRef(muted)
+  const isPausedRef = useRef(isPaused)
+  const hasResultRef = useRef(hasResult)
+  const autoplayBlockedRef = useRef(autoplayBlocked)
+
   useEffect(() => {
-    setIsPlaying(false)
-    setAudioCurrent(0)
-    setAudioDuration(0)
-    setAudioError(false)
-    const audio = audioRef.current
-    if (audio) {
-      audio.pause()
-      audio.currentTime = 0
-      audio.playbackRate = playbackRate
-      audio.volume = muted ? 0 : volume
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeSection.id])
+    isPausedRef.current = isPaused
+    hasResultRef.current = hasResult
+    autoplayBlockedRef.current = autoplayBlocked
+  }, [isPaused, hasResult, autoplayBlocked])
 
   // Sync playbackRate & volume
   useEffect(() => {
+    playbackRateRef.current = playbackRate
     if (audioRef.current) {
       audioRef.current.playbackRate = playbackRate
     }
   }, [playbackRate])
 
   useEffect(() => {
+    volumeRef.current = volume
+    mutedRef.current = muted
     if (audioRef.current) {
       audioRef.current.volume = muted ? 0 : volume
     }
   }, [volume, muted])
 
-  // Pause audio automatically when exam is paused
+  // Auto-trigger listening playback on mount, section switch, and exam restart
   useEffect(() => {
-    if (isPaused && audioRef.current && !audioRef.current.paused) {
-      audioRef.current.pause()
+    activeAutoplayCancelRef.current?.()
+    activeAutoplayCancelRef.current = null
+    autoplayPendingRef.current = false
+    resumeAudioAfterPauseRef.current = false
+
+    setIsPlaying(false)
+    setAudioCurrent(0)
+    setAudioDuration(0)
+    setAudioError(false)
+    setAutoplayBlocked(false)
+
+    if (!isListening || !hasAudioSource) {
+      lastAudioSrcRef.current = null
+      return
+    }
+
+    const audio = audioRef.current
+    if (!audio) return
+
+    const nextSrc = activeSection.audio_stream_url
+    const srcChangedOnReusedElement = lastAudioSrcRef.current !== null && lastAudioSrcRef.current !== nextSrc
+    lastAudioSrcRef.current = nextSrc
+
+    audio.playbackRate = playbackRateRef.current
+    audio.volume = mutedRef.current ? 0 : volumeRef.current
+
+    if (srcChangedOnReusedElement) {
+      audio.load()
+    }
+
+    const canAutoplay = shouldAutoTriggerListeningAudio({
+      isListening,
+      audioStreamUrl: nextSrc,
+      audioExists: activeSection.audio_exists,
+      isPaused: isPausedRef.current,
+      hasResult: hasResultRef.current,
+    })
+
+    if (!canAutoplay) {
+      if (!audio.paused) {
+        audio.pause()
+      }
+      try {
+        audio.currentTime = 0
+      } catch {
+        // ignore InvalidStateError before metadata loads
+      }
+      if (isPausedRef.current && !hasResultRef.current) {
+        resumeAudioAfterPauseRef.current = true
+      }
+      return () => {
+        if (!audio.paused) {
+          audio.pause()
+        }
+      }
+    }
+
+    autoplayPendingRef.current = true
+    const cancel = startListeningAutoplay(audio, {
+      resetToStart: true,
+      playbackRate: playbackRateRef.current,
+      volume: mutedRef.current ? 0 : volumeRef.current,
+      onStarted: () => {
+        autoplayPendingRef.current = false
+        setIsPlaying(true)
+        setAutoplayBlocked(false)
+        setAudioError(false)
+      },
+      onBlocked: () => {
+        autoplayPendingRef.current = false
+        setIsPlaying(false)
+        setAutoplayBlocked(true)
+        setAudioError(false)
+      },
+      onError: () => {
+        autoplayPendingRef.current = false
+        setIsPlaying(false)
+        setAutoplayBlocked(false)
+        setAudioError(true)
+      },
+    })
+    activeAutoplayCancelRef.current = cancel
+
+    return () => {
+      cancel()
+      if (activeAutoplayCancelRef.current === cancel) {
+        activeAutoplayCancelRef.current = null
+      }
+      autoplayPendingRef.current = false
+      if (!audio.paused) {
+        audio.pause()
+      }
+    }
+  }, [
+    activeSection.id,
+    activeSection.audio_stream_url,
+    activeSection.audio_exists,
+    isListening,
+    hasAudioSource,
+    audioRestartNonce,
+  ])
+
+  // Pause audio automatically when exam is paused, and resume cleanly from the same timestamp
+  useEffect(() => {
+    const wasPaused = prevIsPausedRef.current
+    prevIsPausedRef.current = isPaused
+    if (wasPaused === isPaused) return
+
+    const audio = audioRef.current
+    if (isPaused) {
+      const shouldResumeLater = Boolean(
+        (audio && !audio.paused) || autoplayPendingRef.current || autoplayBlockedRef.current,
+      )
+      activeAutoplayCancelRef.current?.()
+      activeAutoplayCancelRef.current = null
+      autoplayPendingRef.current = false
+      setAutoplayBlocked(false)
+
+      if (shouldResumeLater) {
+        resumeAudioAfterPauseRef.current = true
+      }
+      if (audio && !audio.paused) {
+        audio.pause()
+        setIsPlaying(false)
+      }
+      return
+    }
+
+    if (
+      resumeAudioAfterPauseRef.current &&
+      audio &&
+      shouldAutoTriggerListeningAudio({
+        isListening,
+        audioStreamUrl: activeSection.audio_stream_url,
+        audioExists: activeSection.audio_exists,
+        isPaused: false,
+        hasResult: hasResultRef.current,
+      })
+    ) {
+      resumeAudioAfterPauseRef.current = false
+      autoplayPendingRef.current = true
+      const cancel = startListeningAutoplay(audio, {
+        resetToStart: false,
+        playbackRate: playbackRateRef.current,
+        volume: mutedRef.current ? 0 : volumeRef.current,
+        onStarted: () => {
+          autoplayPendingRef.current = false
+          setIsPlaying(true)
+          setAutoplayBlocked(false)
+          setAudioError(false)
+        },
+        onBlocked: () => {
+          autoplayPendingRef.current = false
+          setIsPlaying(false)
+          setAutoplayBlocked(true)
+          setAudioError(false)
+        },
+        onError: () => {
+          autoplayPendingRef.current = false
+          setIsPlaying(false)
+          setAutoplayBlocked(false)
+          setAudioError(true)
+        },
+      })
+      activeAutoplayCancelRef.current = cancel
+    }
+  }, [isPaused, isListening, activeSection.audio_stream_url, activeSection.audio_exists])
+
+  // Stop autoplay and pause active audio cleanly once exam is submitted (review mode)
+  useEffect(() => {
+    if (!hasResult) return
+    activeAutoplayCancelRef.current?.()
+    activeAutoplayCancelRef.current = null
+    autoplayPendingRef.current = false
+    resumeAudioAfterPauseRef.current = false
+    setAutoplayBlocked(false)
+
+    const audio = audioRef.current
+    if (audio && !audio.paused) {
+      audio.pause()
       setIsPlaying(false)
     }
-  }, [isPaused])
+  }, [hasResult])
+
+  // Cancel any leftover autoplay handle on unmount
+  useEffect(() => {
+    return () => {
+      activeAutoplayCancelRef.current?.()
+      activeAutoplayCancelRef.current = null
+    }
+  }, [])
+
+  function startPlayFromUserAction() {
+    const audio = audioRef.current
+    if (!audio || !hasAudioSource) return
+    activeAutoplayCancelRef.current?.()
+    activeAutoplayCancelRef.current = null
+    autoplayPendingRef.current = false
+    resumeAudioAfterPauseRef.current = false
+    setAutoplayBlocked(false)
+    setAudioError(false)
+    audio.playbackRate = playbackRateRef.current
+    audio.volume = mutedRef.current ? 0 : volumeRef.current
+
+    let playResult: Promise<void> | undefined
+    try {
+      playResult = audio.play()
+    } catch (syncErr) {
+      const kind = classifyAudioPlayError(syncErr)
+      setIsPlaying(false)
+      if (kind === 'not_allowed') setAutoplayBlocked(true)
+      else if (kind === 'media_error') setAudioError(true)
+      return
+    }
+
+    if (playResult && typeof playResult.then === 'function') {
+      playResult
+        .then(() => {
+          setIsPlaying(true)
+          setAutoplayBlocked(false)
+          setAudioError(false)
+        })
+        .catch((err) => {
+          const kind = classifyAudioPlayError(err)
+          setIsPlaying(false)
+          if (kind === 'not_allowed') {
+            setAutoplayBlocked(true)
+          } else if (kind === 'media_error') {
+            setAudioError(true)
+          }
+        })
+    } else {
+      setIsPlaying(true)
+    }
+  }
+
+  // Unlock autoplay automatically on first user click/keydown when browser blocks initial autoplay
+  useEffect(() => {
+    if (!autoplayBlocked) return
+    if (
+      !shouldAutoTriggerListeningAudio({
+        isListening,
+        audioStreamUrl: activeSection.audio_stream_url,
+        audioExists: activeSection.audio_exists,
+        isPaused,
+        hasResult,
+      })
+    ) {
+      return
+    }
+    return attachFirstInteractionAudioUnlock(window, () => {
+      startPlayFromUserAction()
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    autoplayBlocked,
+    isPaused,
+    hasResult,
+    isListening,
+    activeSection.id,
+    activeSection.audio_stream_url,
+    activeSection.audio_exists,
+  ])
 
   function toggleAudioPlay() {
     const audio = audioRef.current
-    if (!audio) return
+    if (!audio || !hasAudioSource) return
     if (audio.paused) {
-      audio
-        .play()
-        .then(() => {
-          setIsPlaying(true)
-          setAudioError(false)
-        })
-        .catch(() => {
-          setIsPlaying(false)
-          setAudioError(true)
-        })
+      startPlayFromUserAction()
     } else {
+      activeAutoplayCancelRef.current?.()
+      activeAutoplayCancelRef.current = null
+      autoplayPendingRef.current = false
+      resumeAudioAfterPauseRef.current = false
+      setAutoplayBlocked(false)
       audio.pause()
       setIsPlaying(false)
+    }
+  }
+
+  function handleAudioEnded() {
+    setIsPlaying(false)
+    const nextIdx = getNextListeningSectionIndex(exam, activeSecIdx, {
+      isPaused: isPausedRef.current,
+      hasResult: hasResultRef.current,
+    })
+    if (nextIdx !== null && onAutoAdvanceListeningSection) {
+      onAutoAdvanceListeningSection(nextIdx)
     }
   }
 
@@ -140,14 +430,15 @@ export function ExamTopBar({
   const isCriticalTime = !result && remainingSeconds <= 60
 
   return (
-    <header
-      className="flex h-[56px] shrink-0 items-center justify-between gap-2 border-b px-3 lg:px-4"
-      style={{
-        backgroundColor: 'var(--exam-bar-bg)',
-        borderColor: 'var(--exam-border)',
-        color: 'var(--exam-text)',
-      }}
-    >
+    <>
+      <header
+        className="flex h-[56px] shrink-0 items-center justify-between gap-2 border-b px-3 lg:px-4"
+        style={{
+          backgroundColor: 'var(--exam-bar-bg)',
+          borderColor: 'var(--exam-border)',
+          color: 'var(--exam-text)',
+        }}
+      >
       {/* Left: Brand logo + Candidate ID & Test Name + Countdown */}
       <div className="flex min-w-0 items-center gap-2.5 lg:gap-3.5">
         <div className="flex shrink-0 items-center gap-1.5 select-none" title="点对点 IELTS Computer-Delivered Mode">
@@ -208,27 +499,49 @@ export function ExamTopBar({
             borderColor: 'var(--exam-border)',
           }}
         >
-          <audio
-            ref={audioRef}
-            src={activeSection.audio_stream_url}
-            preload="metadata"
-            onLoadedMetadata={(e) => {
-              const dur = e.currentTarget.duration
-              if (Number.isFinite(dur)) setAudioDuration(dur)
-            }}
-            onTimeUpdate={(e) => setAudioCurrent(e.currentTarget.currentTime)}
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            onEnded={() => setIsPlaying(false)}
-            onError={() => setAudioError(true)}
-          />
+          {hasAudioSource && (
+            <audio
+              ref={audioRef}
+              src={activeSection.audio_stream_url}
+              preload="auto"
+              onLoadedMetadata={(e) => {
+                const dur = e.currentTarget.duration
+                if (Number.isFinite(dur)) setAudioDuration(dur)
+              }}
+              onTimeUpdate={(e) => setAudioCurrent(e.currentTarget.currentTime)}
+              onPlay={() => {
+                setIsPlaying(true)
+                setAutoplayBlocked(false)
+                setAudioError(false)
+              }}
+              onPause={() => setIsPlaying(false)}
+              onEnded={handleAudioEnded}
+              onError={() => {
+                setIsPlaying(false)
+                setAutoplayBlocked(false)
+                setAudioError(true)
+              }}
+            />
+          )}
 
           <button
             type="button"
+            data-audio-unlock-ignore="true"
+            disabled={!hasAudioSource}
             onClick={toggleAudioPlay}
             aria-label={isPlaying ? 'Pause audio' : 'Play audio'}
-            title={isPlaying ? '暂停播放' : '播放听力音频'}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1d4ed8] text-white transition hover:bg-[#1e40af]"
+            title={
+              !hasAudioSource
+                ? '本节暂无音频文件'
+                : autoplayBlocked
+                  ? '浏览器阻止自动播放，点击播放听力音频'
+                  : isPlaying
+                    ? '暂停播放'
+                    : '播放听力音频'
+            }
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1d4ed8] text-white transition hover:bg-[#1e40af] disabled:opacity-40 ${
+              autoplayBlocked ? 'animate-pulse ring-2 ring-amber-400 ring-offset-1' : ''
+            }`}
           >
             {isPlaying ? (
               <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -279,6 +592,7 @@ export function ExamTopBar({
           <div className="hidden items-center gap-1 lg:flex">
             <button
               type="button"
+              data-audio-unlock-ignore="true"
               onClick={() => setMuted((m) => !m)}
               aria-label={muted ? 'Unmute' : 'Mute'}
               title={muted ? '取消静音' : '静音'}
@@ -328,6 +642,7 @@ export function ExamTopBar({
           <>
             <button
               type="button"
+              data-audio-unlock-ignore="true"
               onClick={onTogglePause}
               className="rounded border px-2.5 py-1 text-xs font-medium transition hover:opacity-85"
               style={{
@@ -340,6 +655,7 @@ export function ExamTopBar({
 
             <button
               type="button"
+              data-audio-unlock-ignore="true"
               disabled={submitting}
               onClick={onRequestSubmit}
               className="rounded bg-[#111827] px-3 py-1 text-xs font-semibold text-white transition hover:bg-[#1d4ed8] disabled:opacity-50"
@@ -349,6 +665,7 @@ export function ExamTopBar({
 
             <button
               type="button"
+              data-audio-unlock-ignore="true"
               disabled={savingDraft}
               onClick={isGeneratedSet ? onExitDirectly : onSaveAndExit}
               className="rounded border px-2.5 py-1 text-xs font-medium transition hover:opacity-85 disabled:opacity-50"
@@ -467,5 +784,33 @@ export function ExamTopBar({
         </button>
       </div>
     </header>
+
+      {/* Non-intrusive Autoplay Fallback Banner when Browser Blocks Initial Autoplay */}
+      {isListening && hasAudioSource && autoplayBlocked && !isPaused && !hasResult && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="listening-autoplay-banner"
+          className="flex shrink-0 flex-wrap items-center justify-center gap-2.5 border-b px-4 py-1.5 text-xs"
+          style={{
+            backgroundColor: 'var(--exam-accent-soft)',
+            borderColor: 'var(--exam-border)',
+            color: 'var(--exam-text)',
+          }}
+        >
+          <span className="font-medium">
+            浏览器限制音频自动播放，点击页面任意位置或右侧按钮即可立即播放听力音频
+          </span>
+          <button
+            type="button"
+            data-audio-unlock-ignore="true"
+            onClick={startPlayFromUserAction}
+            className="rounded bg-[#1d4ed8] px-2.5 py-0.5 text-[11px] font-semibold text-white transition hover:bg-[#1e40af]"
+          >
+            立即播放听力
+          </button>
+        </div>
+      )}
+    </>
   )
 }
